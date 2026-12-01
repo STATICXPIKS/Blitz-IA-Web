@@ -87,7 +87,6 @@
     .bg-neon-soft { background-color: rgba(var(--accent-rgb), 0.14); }
     .bg-neon-solid { background-color: var(--accent); }
 
-    /* TEMAS DINÁMICOS DE LA PANTALLA DE ACCESO (4 MASCOTAS) */
     .lock-card {
       --lock-hex: #10b981;
       --lock-rgb: 16, 185, 129;
@@ -182,9 +181,8 @@
     </div>
   </div>
 
-  <!-- ==================== 2. HUB CARRUSEL DE 1 TARJETA GRANDE CON MARCA DE AGUA DE CANCHA ==================== -->
+  <!-- ==================== 2. HUB CARRUSEL DE 1 TARJETA GRANDE CON ESCUDO DIFUMINADO ==================== -->
   <div id="hub-screen" class="hidden min-h-screen flex flex-col justify-between px-4 py-6 select-none relative overflow-hidden">
-    <!-- Halo ambiental dinámico que ilumina todo el fondo según el deporte -->
     <div id="hub-ambient-glow" class="pointer-events-none fixed inset-0 transition-all duration-700" style="background: radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.16) 0%, transparent 65%);"></div>
 
     <div class="relative z-10 mx-auto w-full max-w-5xl">
@@ -200,7 +198,6 @@
         <p class="text-xs sm:text-sm text-slate-300 mt-1.5">Usa las flechas laterales o desliza con tu dedo para cambiar de deporte.</p>
       </div>
 
-      <!-- CONTENEDOR DEL CARRUSEL -->
       <div class="relative flex items-center justify-center gap-3 sm:gap-6 my-2">
         <button onclick="prevSportCard()" aria-label="Anterior" class="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/20 bg-[#121b2e]/90 hover:bg-white/15 hover:scale-105 text-xl font-black text-white shadow-xl transition">
           ◀
@@ -213,7 +210,6 @@
         </button>
       </div>
 
-      <!-- INDICADORES INFERIORES + BOTONES MÓVILES -->
       <div class="mt-6 flex flex-col items-center gap-4">
         <div id="carousel-dots" class="flex items-center gap-2.5"></div>
         <div class="flex sm:hidden items-center gap-4">
@@ -600,51 +596,24 @@
     });
     function lockApp() { sessionStorage.removeItem("lmp_sports_auth"); location.reload(); }
 
-    // ==================== MARCAS DE AGUA SVG DE CANCHAS REALES POR DEPORTE ====================
-    const COURT_WATERMARKS = {
-      nhl: `
-        <svg viewBox="0 0 400 300" class="w-full h-full opacity-[0.14]" fill="none" stroke="#10b981" stroke-width="2">
-          <rect x="16" y="16" width="368" height="268" rx="54" stroke-width="3"/>
-          <line x1="200" y1="16" x2="200" y2="284" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 4"/>
-          <line x1="142" y1="16" x2="142" y2="284" stroke="#38bdf8" stroke-width="2.5"/>
-          <line x1="258" y1="16" x2="258" y2="284" stroke="#38bdf8" stroke-width="2.5"/>
-          <circle cx="200" cy="150" r="36" stroke="#38bdf8" stroke-width="2.5"/>
-          <circle cx="85" cy="85" r="24"/><circle cx="85" cy="215" r="24"/>
-          <circle cx="315" cy="85" r="24"/><circle cx="315" cy="215" r="24"/>
-          <path d="M44 134 A16 16 0 0 1 44 166" stroke-width="2.5"/>
-          <path d="M356 134 A16 16 0 0 0 356 166" stroke-width="2.5"/>
-        </svg>`,
-      nfl: `
-        <svg viewBox="0 0 400 300" class="w-full h-full opacity-[0.14]" fill="none" stroke="#29b6f6" stroke-width="2">
-          <rect x="16" y="24" width="368" height="252" rx="14" stroke-width="3"/>
-          <line x1="56" y1="24" x2="56" y2="276" stroke-width="2.5"/>
-          <line x1="344" y1="24" x2="344" y2="276" stroke-width="2.5"/>
-          <line x1="104" y1="24" x2="104" y2="276"/><line x1="152" y1="24" x2="152" y2="276"/>
-          <line x1="200" y1="24" x2="200" y2="276" stroke-width="3"/>
-          <line x1="248" y1="24" x2="248" y2="276"/><line x1="296" y1="24" x2="296" y2="276"/>
-          <line x1="56" y1="115" x2="344" y2="115" stroke-dasharray="4 6"/>
-          <line x1="56" y1="185" x2="344" y2="185" stroke-dasharray="4 6"/>
-          <ellipse cx="200" cy="150" rx="22" ry="12" stroke-width="2"/>
-        </svg>`,
-      nba: `
-        <svg viewBox="0 0 400 300" class="w-full h-full opacity-[0.14]" fill="none" stroke="#ff6d00" stroke-width="2">
-          <rect x="16" y="24" width="368" height="252" rx="12" stroke-width="3"/>
-          <line x1="200" y1="24" x2="200" y2="276" stroke-width="2.5"/>
-          <circle cx="200" cy="150" r="34" stroke-width="2.5"/>
-          <rect x="16" y="106" width="68" height="88"/><circle cx="84" cy="150" r="24"/>
-          <path d="M16 54 H65 A98 98 0 0 1 65 246 H16" stroke-width="2.5"/>
-          <rect x="316" y="106" width="68" height="88"/><circle cx="316" cy="150" r="24"/>
-          <path d="M384 54 H335 A98 98 0 0 0 335 246 H384" stroke-width="2.5"/>
-        </svg>`,
-      mlb: `
-        <svg viewBox="0 0 400 300" class="w-full h-full opacity-[0.14]" fill="none" stroke="#facc15" stroke-width="2">
-          <path d="M200 268 L52 135 A190 190 0 0 1 348 135 Z" stroke-width="2.5"/>
-          <polygon points="200,256 262,194 200,132 138,194" stroke-width="2.5"/>
-          <circle cx="200" cy="196" r="14" stroke-width="2"/>
-          <rect x="195" y="127" width="10" height="10" transform="rotate(45 200 132)"/>
-          <rect x="257" y="189" width="10" height="10" transform="rotate(45 262 194)"/>
-          <rect x="133" y="189" width="10" height="10" transform="rotate(45 138 194)"/>
-        </svg>`
+    // ==================== MARCAS DE AGUA CON ESCUDOS OFICIALES DE CADA LIGA ====================
+    const LEAGUE_WATERMARKS = {
+      nhl: {
+        logo: "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png",
+        filter: "drop-shadow(0 0 28px rgba(16, 185, 129, 0.85)) sepia(1) hue-rotate(105deg) saturate(4)"
+      },
+      nfl: {
+        logo: "https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png",
+        filter: "drop-shadow(0 0 28px rgba(41, 182, 246, 0.85)) sepia(1) hue-rotate(165deg) saturate(4)"
+      },
+      nba: {
+        logo: "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
+        filter: "drop-shadow(0 0 28px rgba(255, 109, 0, 0.85)) sepia(1) hue-rotate(345deg) saturate(5)"
+      },
+      mlb: {
+        logo: "https://a.espncdn.com/i/teamlogos/leagues/500/mlb.png",
+        filter: "drop-shadow(0 0 28px rgba(250, 204, 21, 0.85)) sepia(1) hue-rotate(15deg) saturate(5)"
+      }
     };
 
     // ==================== CARRUSEL INTERACTIVO DE 1 TARJETA GRANDE A LA VEZ ====================
@@ -766,14 +735,15 @@
 
     function renderCarouselCard() {
       const c = SPORT_CARDS[carouselIndex];
+      const wm = LEAGUE_WATERMARKS[c.id];
       document.getElementById("hub-ia-accent").className = `${c.iaTextClass} transition-colors duration-300`;
       document.getElementById("hub-ambient-glow").style.background = c.ambientBg;
 
       touchZone.innerHTML = `
         <div style="background: ${c.cardBg}" class="relative overflow-hidden rounded-3xl border-2 ${c.borderGlow} p-7 sm:p-9 transition-all duration-300">
-          <!-- MARCA DE AGUA DE LA CANCHA DEL DEPORTE EN EL FONDO -->
-          <div class="pointer-events-none absolute inset-0 flex items-center justify-center p-3">
-            ${COURT_WATERMARKS[c.id] || ""}
+          <!-- MARCA DE AGUA CON EL ESCUDO OFICIAL DE LA LIGA DIFUMINADO -->
+          <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
+            <img src="${wm.logo}" alt="" style="filter: ${wm.filter};" class="w-72 h-72 sm:w-80 sm:h-80 object-contain opacity-[0.15] blur-[1px] scale-110 select-none">
           </div>
 
           <div class="relative z-10 text-center">
@@ -788,19 +758,19 @@
             </div>
 
             <div class="grid grid-cols-2 gap-3 text-center">
-              <div class="rounded-2xl bg-[#0d1424]/85 backdrop-blur-sm border border-white/10 p-3.5">
+              <div class="rounded-2xl bg-[#0d1424]/80 backdrop-blur-md border border-white/10 p-3.5">
                 <div class="mono text-[10px] text-slate-400">MOTOR</div>
                 <div class="mono text-xs sm:text-sm font-black text-white mt-0.5">${c.modelTag}</div>
               </div>
-              <div class="rounded-2xl bg-[#0d1424]/85 backdrop-blur-sm border border-white/10 p-3.5">
+              <div class="rounded-2xl bg-[#0d1424]/80 backdrop-blur-md border border-white/10 p-3.5">
                 <div class="mono text-[10px] text-slate-400">MONTE CARLO</div>
                 <div class="mono text-xs sm:text-sm font-black text-white mt-0.5">25,000</div>
               </div>
-              <div class="rounded-2xl backdrop-blur-sm border ${c.statBox} p-3.5">
+              <div class="rounded-2xl backdrop-blur-md border ${c.statBox} p-3.5">
                 <div class="mono text-[10px] opacity-85">EQUIPOS</div>
                 <div class="mono text-sm sm:text-base font-black mt-0.5">${c.active ? '32' : '30'}</div>
               </div>
-              <div class="rounded-2xl bg-[#0d1424]/85 backdrop-blur-sm border border-white/10 p-3.5">
+              <div class="rounded-2xl bg-[#0d1424]/80 backdrop-blur-md border border-white/10 p-3.5">
                 <div class="mono text-[10px] text-slate-400">ESTADO</div>
                 <div class="mono text-xs sm:text-sm font-black mt-0.5 ${c.active ? 'text-white' : 'text-slate-400'}">${c.active ? 'EN VIVO' : 'PRONTO'}</div>
               </div>
