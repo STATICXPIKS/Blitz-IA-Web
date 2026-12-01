@@ -73,37 +73,84 @@
     .bg-neon-soft { background-color: rgba(var(--accent-rgb), 0.14); }
     .bg-neon-solid { background-color: var(--accent); }
 
-    .pin-key { background-color: #0d1118; border: 1px solid rgba(41, 182, 246, 0.24); color: #f8fafc; transition: all 0.12s ease; }
-    .pin-key:hover { border-color: #29b6f6; background-color: rgba(41, 182, 246, 0.14); box-shadow: 0 0 14px rgba(41, 182, 246, 0.4); color: #38bdf8; }
-    .pin-key:active, .pin-key-flash { background-color: #29b6f6 !important; color: #030712 !important; box-shadow: 0 0 24px #29b6f6 !important; transform: scale(0.95); }
+    /* TEMAS DINÁMICOS DE LA PANTALLA DE ACCESO (4 MASCOTAS) */
+    .lock-card {
+      --lock-hex: #10b981;
+      --lock-rgb: 16, 185, 129;
+      background-color: #0a0d12;
+      border: 1.5px solid rgba(var(--lock-rgb), 0.55);
+      box-shadow: 0 0 40px rgba(var(--lock-rgb), 0.18);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .pin-key {
+      background-color: #0d1118;
+      border: 1px solid rgba(var(--lock-rgb), 0.28);
+      color: #f8fafc;
+      transition: all 0.18s ease;
+    }
+    .pin-key:hover {
+      border-color: var(--lock-hex);
+      background-color: rgba(var(--lock-rgb), 0.16);
+      box-shadow: 0 0 16px rgba(var(--lock-rgb), 0.45);
+      color: var(--lock-hex);
+    }
+    .pin-key:active, .pin-key-flash {
+      background-color: var(--lock-hex) !important;
+      color: #030712 !important;
+      box-shadow: 0 0 24px var(--lock-hex) !important;
+      transform: scale(0.95);
+    }
+
     .stat-pill { background-color: #111620; border: 1px solid rgba(255, 255, 255, 0.08); }
     .elite-glow { background: linear-gradient(90deg, var(--accent-grad-1), var(--accent-grad-2)); color: #030712; box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.65); }
-
     .gridiron-field { background: repeating-linear-gradient(90deg, #050a12 0%, #050a12 10%, #070e19 10%, #070e19 20%); }
     .ice-rink-field { background: radial-gradient(circle at center, rgba(16, 185, 129, 0.08) 0%, #050c0a 75%); }
   </style>
 </head>
 <body class="theme-nfl min-h-screen antialiased">
 
-  <!-- ==================== 1. PANTALLA DE ACCESO (PIN) ==================== -->
+  <!-- ==================== 1. PANTALLA DE ACCESO (4 MASCOTAS + COLOR CAMBIANTE) ==================== -->
   <div id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#040507] px-4">
-    <div class="w-full max-w-[380px] rounded-3xl bg-[#0a0d12] border border-sky-400/40 shadow-[0_0_35px_rgba(41,182,246,0.14)] p-7 text-center relative overflow-hidden">
-      <div class="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 h-40 w-40 rounded-full bg-sky-500/20 blur-3xl"></div>
-      <div class="mb-2 inline-block rounded-full border border-sky-400/40 bg-sky-500/10 px-3.5 py-1 text-[10px] font-extrabold tracking-widest text-sky-400 uppercase">LA MAÑA PICKS · MULTI-SPORT IA</div>
-      <h1 class="text-2xl font-black tracking-tight text-white">MODELOS CUANTITATIVOS</h1>
-      <p class="text-[11px] text-slate-400 mt-0.5 mb-3">NHL · NFL · NBA · MLB · Monte Carlo 25,000 Sims</p>
-      <div class="relative mx-auto mb-3 h-32 w-32 flex items-center justify-center">
-        <img src="mascota-nfl.png" class="h-full w-full object-contain drop-shadow-[0_0_18px_rgba(41,182,246,0.45)]" onerror="this.outerHTML='<div class=\'text-5xl\'>🏆</div>'">
+    <div id="lock-card" class="lock-card w-full max-w-[430px] rounded-3xl p-6 sm:p-7 text-center relative overflow-hidden">
+      <div id="lock-glow-orb" class="pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 h-44 w-56 rounded-full bg-emerald-500/20 blur-3xl transition-colors duration-500"></div>
+
+      <div id="lock-badge" class="mb-2 inline-block rounded-full border border-emerald-400/50 bg-emerald-500/10 px-3.5 py-1 text-[10px] font-extrabold tracking-widest text-emerald-400 uppercase transition-colors duration-300">
+        LA MAÑA PICKS · MULTI-SPORT IA
       </div>
+      <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">MODELOS CUANTITATIVOS</h1>
+      <p class="text-[11px] text-slate-400 mt-0.5 mb-4">NHL · NFL · NBA · MLB · Monte Carlo 25,000 Sims</p>
+
+      <!-- LAS 4 MASCOTAS JUNTAS -->
+      <div class="relative mx-auto mb-4 grid grid-cols-4 items-end gap-1 px-1">
+        <div class="flex flex-col items-center">
+          <img src="mascota-nhl.png" alt="NHL" class="h-24 sm:h-28 w-full object-contain drop-shadow-[0_0_12px_rgba(16,185,129,0.55)] hover:scale-105 transition" onerror="this.outerHTML='<div class=\'text-3xl py-4\'>🏒</div>'">
+          <span class="mono text-[9px] font-extrabold text-emerald-400 mt-1">NHL</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <img src="mascota-nfl.png" alt="NFL" class="h-24 sm:h-28 w-full object-contain drop-shadow-[0_0_12px_rgba(41,182,246,0.55)] hover:scale-105 transition" onerror="this.outerHTML='<div class=\'text-3xl py-4\'>🏈</div>'">
+          <span class="mono text-[9px] font-extrabold text-sky-400 mt-1">NFL</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <img src="mascota-nba.png" alt="NBA" class="h-24 sm:h-28 w-full object-contain drop-shadow-[0_0_12px_rgba(255,109,0,0.55)] hover:scale-105 transition" onerror="this.outerHTML='<div class=\'text-3xl py-4\'>🏀</div>'">
+          <span class="mono text-[9px] font-extrabold text-orange-400 mt-1">NBA</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <img src="mascota-mlb.png" alt="MLB" class="h-24 sm:h-28 w-full object-contain drop-shadow-[0_0_12px_rgba(250,204,21,0.55)] hover:scale-105 transition" onerror="this.outerHTML='<div class=\'text-3xl py-4\'>⚾</div>'">
+          <span class="mono text-[9px] font-extrabold text-yellow-300 mt-1">MLB</span>
+        </div>
+      </div>
+
       <p class="text-[11px] font-bold tracking-widest text-slate-300 uppercase mb-3">INGRESA CÓDIGO DE ACCESO</p>
+
       <div id="pin-dots" class="mb-2 flex justify-center gap-3.5">
-        <span class="h-3 w-3 rounded-full bg-slate-900 border border-sky-500/40 transition-all"></span>
-        <span class="h-3 w-3 rounded-full bg-slate-900 border border-sky-500/40 transition-all"></span>
-        <span class="h-3 w-3 rounded-full bg-slate-900 border border-sky-500/40 transition-all"></span>
-        <span class="h-3 w-3 rounded-full bg-slate-900 border border-sky-500/40 transition-all"></span>
+        <span class="h-3 w-3 rounded-full bg-slate-900 border border-white/30 transition-all"></span>
+        <span class="h-3 w-3 rounded-full bg-slate-900 border border-white/30 transition-all"></span>
+        <span class="h-3 w-3 rounded-full bg-slate-900 border border-white/30 transition-all"></span>
+        <span class="h-3 w-3 rounded-full bg-slate-900 border border-white/30 transition-all"></span>
       </div>
       <p id="pin-error" class="h-4 text-[11px] font-extrabold tracking-wider text-rose-500 opacity-0 transition-opacity mb-2">CÓDIGO INCORRECTO</p>
-      <div class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto">
+
+      <div class="grid grid-cols-3 gap-2.5 max-w-[270px] mx-auto">
         <button id="key-1" onclick="pressPin('1', this)" class="pin-key h-12 rounded-xl font-extrabold text-lg">1</button>
         <button id="key-2" onclick="pressPin('2', this)" class="pin-key h-12 rounded-xl font-extrabold text-lg">2</button>
         <button id="key-3" onclick="pressPin('3', this)" class="pin-key h-12 rounded-xl font-extrabold text-lg">3</button>
@@ -115,154 +162,55 @@
         <button id="key-9" onclick="pressPin('9', this)" class="pin-key h-12 rounded-xl font-extrabold text-lg">9</button>
         <button onclick="clearPin()" class="pin-key h-12 rounded-xl text-[11px] font-bold text-slate-400">BORRAR</button>
         <button id="key-0" onclick="pressPin('0', this)" class="pin-key h-12 rounded-xl font-extrabold text-lg">0</button>
-        <button onclick="submitPinManual()" class="h-12 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-[11px] font-extrabold text-sky-300 shadow-[0_0_12px_rgba(41,182,246,0.25)] transition">ENTRAR</button>
+        <button id="key-enter" onclick="submitPinManual()" class="h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-[11px] font-extrabold text-emerald-300 transition-colors duration-300">ENTRAR</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 2. HUB MULTI-DEPORTE (IDÉNTICO A IMAGEN 3) ==================== -->
-  <div id="hub-screen" class="hidden min-h-screen flex flex-col justify-between bg-[#050608] px-4 py-8">
-    <div class="mx-auto w-full max-w-[1380px]">
-      <div class="flex items-center justify-between mb-6">
+  <!-- ==================== 2. HUB CARRUSEL DE 1 TARJETA GRANDE A LA VEZ ==================== -->
+  <div id="hub-screen" class="hidden min-h-screen flex flex-col justify-between bg-[#050608] px-4 py-6 select-none">
+    <div class="mx-auto w-full max-w-5xl">
+      <div class="flex items-center justify-between mb-4">
         <div class="mono text-xs font-extrabold tracking-widest text-slate-400 uppercase">LA MAÑA PICKS · SUITE CUANTITATIVA</div>
-        <button onclick="lockApp()" class="rounded-full border border-white/15 bg-white/5 hover:border-sky-400/50 px-4 py-1.5 text-xs font-bold text-slate-300 transition">🔒 Bloquear</button>
+        <button onclick="lockApp()" class="rounded-full border border-white/15 bg-white/5 hover:border-white/40 px-4 py-1.5 text-xs font-bold text-slate-300 transition">🔒 Bloquear</button>
       </div>
 
-      <div class="text-center mb-10">
+      <div class="text-center mb-6">
         <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white uppercase">
-          MODELOS CUANTITATIVOS <span class="bg-gradient-to-r from-emerald-400 via-sky-400 to-amber-400 bg-clip-text text-transparent">IA</span>
+          MODELOS CUANTITATIVOS <span id="hub-ia-accent" class="text-emerald-400 transition-colors duration-300">IA</span>
         </h1>
-        <p class="text-xs sm:text-sm text-slate-400 mt-2">Selecciona el simulador en vivo del deporte que deseas analizar (25,000 iteraciones Monte Carlo + LightGBM).</p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Usa las flechas laterales o desliza con tu dedo para cambiar de deporte.</p>
       </div>
 
-      <!-- 4 TARJETAS DE DEPORTES CON SUS COLORES DE MASCOTA -->
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
-        <!-- 1. NHL · FROST-IA (VERDE NEÓN) -->
-        <div class="rounded-3xl bg-[#0a0f14] border border-emerald-500/50 shadow-[0_0_30px_rgba(16,185,129,0.14)] p-6 flex flex-col justify-between">
-          <div>
-            <div class="text-center">
-              <span class="inline-block rounded-full border border-emerald-400/40 bg-emerald-500/10 px-3.5 py-1 text-[10px] font-extrabold tracking-widest text-emerald-400 uppercase">NHL · HOCKEY</span>
-              <h2 class="text-2xl font-black text-white mt-2">FROST-IA</h2>
-              <p class="text-xs text-slate-400 mt-0.5">xG, Porteros SV%, PP/PK y Totales.</p>
-            </div>
-            <div class="my-5 grid grid-cols-2 items-center gap-3">
-              <div class="h-40 flex items-center justify-center">
-                <img src="mascota-nhl.png" alt="FROST-IA" class="h-full w-full object-contain drop-shadow-[0_0_18px_rgba(16,185,129,0.5)]" onerror="this.outerHTML='<div class=\'text-6xl\'>🏒</div>'">
-              </div>
-              <div class="grid grid-cols-2 gap-2 text-center">
-                <div class="rounded-xl bg-[#0f1620] border border-white/5 p-2.5">
-                  <div class="mono text-[9px] text-slate-400">MODELO</div>
-                  <div class="mono text-sm font-black text-emerald-400">xG+LGB</div>
-                </div>
-                <div class="rounded-xl bg-[#0f1620] border border-white/5 p-2.5">
-                  <div class="mono text-[9px] text-slate-400">SIMS</div>
-                  <div class="mono text-sm font-black text-white">25K</div>
-                </div>
-                <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-2.5">
-                  <div class="mono text-[9px] text-emerald-300">EQUIPOS</div>
-                  <div class="mono text-sm font-black text-emerald-400">32</div>
-                </div>
-                <div class="rounded-xl bg-[#0f1620] border border-white/5 p-2.5">
-                  <div class="mono text-[9px] text-slate-400">ESTADO</div>
-                  <div class="mono text-xs font-black text-emerald-400">LIVE</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <button onclick="enterSport('nhl')" class="w-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 py-3.5 text-xs font-black tracking-wider text-slate-950 uppercase shadow-[0_0_22px_rgba(16,185,129,0.5)] hover:brightness-110 transition">
-            ENTRAR AL HIELO 🏒
-          </button>
+      <!-- CONTENEDOR DEL CARRUSEL (FLECHA IZQ + TARJETA ÚNICA GRANDE + FLECHA DER) -->
+      <div class="relative flex items-center justify-center gap-3 sm:gap-6 my-2">
+        <!-- BOTÓN IZQUIERDA (WEB) -->
+        <button onclick="prevSportCard()" aria-label="Anterior" class="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0b0f17] hover:bg-white/10 hover:scale-105 text-xl font-black text-white shadow-xl transition">
+          ◀
+        </button>
+
+        <!-- ZONA TÁCTIL (SWIPE HORIZONTAL EN MÓVIL) -->
+        <div id="carousel-touch-zone" class="w-full max-w-[460px] transition-all duration-300">
+          <!-- Aquí se renderiza dinámicamente 1 tarjeta gigante iluminada con su color neón -->
         </div>
 
-        <!-- 2. NFL · BLITZ-IA (AZUL NEÓN) -->
-        <div class="rounded-3xl bg-[#0a0f14] border border-sky-500/50 shadow-[0_0_30px_rgba(41,182,246,0.14)] p-6 flex flex-col justify-between">
-          <div>
-            <div class="text-center">
-              <span class="inline-block rounded-full border border-sky-400/40 bg-sky-500/10 px-3.5 py-1 text-[10px] font-extrabold tracking-widest text-sky-400 uppercase">NFL · FÚTBOL AMERICANO</span>
-              <h2 class="text-2xl font-black text-white mt-2">BLITZ-IA</h2>
-              <p class="text-xs text-slate-400 mt-0.5">EPA/Play, QB-Adj, Clima y Spreads.</p>
-            </div>
-            <div class="my-5 grid grid-cols-2 items-center gap-3">
-              <div class="h-40 flex items-center justify-center">
-                <img src="mascota-nfl.png" alt="BLITZ-IA" class="h-full w-full object-contain drop-shadow-[0_0_18px_rgba(41,182,246,0.5)]" onerror="this.outerHTML='<div class=\'text-6xl\'>🏈</div>'">
-              </div>
-              <div class="grid grid-cols-2 gap-2 text-center">
-                <div class="rounded-xl bg-[#0f1620] border border-white/5 p-2.5">
-                  <div class="mono text-[9px] text-slate-400">MODELO</div>
-                  <div class="mono text-sm font-black text-sky-400">EPA+LGB</div>
-                </div>
-                <div class="rounded-xl bg-[#0f1620] border border-white/5 p-2.5">
-                  <div class="mono text-[9px] text-slate-400">SIMS</div>
-                  <div class="mono text-sm font-black text-white">25K</div>
-                </div>
-                <div class="rounded-xl bg-sky-500/10 border border-sky-500/30 p-2.5">
-                  <div class="mono text-[9px] text-sky-300">EQUIPOS</div>
-                  <div class="mono text-sm font-black text-sky-400">32</div>
-                </div>
-                <div class="rounded-xl bg-[#0f1620] border border-white/5 p-2.5">
-                  <div class="mono text-[9px] text-slate-400">ESTADO</div>
-                  <div class="mono text-xs font-black text-sky-400">LIVE</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <button onclick="enterSport('nfl')" class="w-full rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 py-3.5 text-xs font-black tracking-wider text-slate-950 uppercase shadow-[0_0_22px_rgba(41,182,246,0.5)] hover:brightness-110 transition">
-            ENTRAR AL EMPARRILLADO 🏈
-          </button>
-        </div>
+        <!-- BOTÓN DERECHA (WEB) -->
+        <button onclick="nextSportCard()" aria-label="Siguiente" class="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0b0f17] hover:bg-white/10 hover:scale-105 text-xl font-black text-white shadow-xl transition">
+          ▶
+        </button>
+      </div>
 
-        <!-- 3. NBA · DUNK-IA (NARANJA NEÓN) -->
-        <div class="rounded-3xl bg-[#0a0f14] border border-orange-500/45 shadow-[0_0_25px_rgba(255,109,0,0.1)] p-6 flex flex-col justify-between opacity-90">
-          <div>
-            <div class="text-center">
-              <span class="inline-block rounded-full border border-orange-400/40 bg-orange-500/10 px-3.5 py-1 text-[10px] font-extrabold tracking-widest text-orange-400 uppercase">NBA · BALONCESTO</span>
-              <h2 class="text-2xl font-black text-white mt-2">DUNK-IA</h2>
-              <p class="text-xs text-slate-400 mt-0.5">Pace L10, ORtg/DRtg, Bajas y Props.</p>
-            </div>
-            <div class="my-5 grid grid-cols-2 items-center gap-3">
-              <div class="h-40 flex items-center justify-center">
-                <img src="mascota-nba.png" alt="DUNK-IA" class="h-full w-full object-contain drop-shadow-[0_0_18px_rgba(255,109,0,0.45)]" onerror="this.outerHTML='<div class=\'text-6xl\'>🏀</div>'">
-              </div>
-              <div class="space-y-2 text-center">
-                <div class="rounded-xl bg-[#0f1620] border border-white/5 p-3">
-                  <div class="mono text-[10px] text-orange-400 font-bold">MÓDULO EN CALIBRACIÓN</div>
-                  <div class="text-[11px] text-slate-400 mt-1">Próxima integración</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <button disabled class="w-full rounded-full bg-gradient-to-r from-orange-500/40 to-amber-500/40 py-3.5 text-xs font-black tracking-wider text-orange-200 uppercase cursor-not-allowed">
-            PRÓXIMAMENTE 🏀
-          </button>
-        </div>
-
-        <!-- 4. MLB · SLUGGER-IA (AMARILLO NEÓN) -->
-        <div class="rounded-3xl bg-[#0a0f14] border border-yellow-400/45 shadow-[0_0_25px_rgba(250,204,21,0.1)] p-6 flex flex-col justify-between opacity-90">
-          <div>
-            <div class="text-center">
-              <span class="inline-block rounded-full border border-yellow-400/40 bg-yellow-400/10 px-3.5 py-1 text-[10px] font-extrabold tracking-widest text-yellow-300 uppercase">MLB · BÉISBOL</span>
-              <h2 class="text-2xl font-black text-white mt-2">SLUGGER-IA</h2>
-              <p class="text-xs text-slate-400 mt-0.5">xERA, Platoon Splits, NRFI y Ponches.</p>
-            </div>
-            <div class="my-5 grid grid-cols-2 items-center gap-3">
-              <div class="h-40 flex items-center justify-center">
-                <img src="mascota-mlb.png" alt="SLUGGER-IA" class="h-full w-full object-contain drop-shadow-[0_0_18px_rgba(250,204,21,0.45)]" onerror="this.outerHTML='<div class=\'text-6xl\'>⚾</div>'">
-              </div>
-              <div class="space-y-2 text-center">
-                <div class="rounded-xl bg-[#0f1620] border border-white/5 p-3">
-                  <div class="mono text-[10px] text-yellow-300 font-bold">MÓDULO EN CALIBRACIÓN</div>
-                  <div class="text-[11px] text-slate-400 mt-1">Próxima integración</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <button disabled class="w-full rounded-full bg-gradient-to-r from-yellow-400/40 to-amber-300/40 py-3.5 text-xs font-black tracking-wider text-yellow-100 uppercase cursor-not-allowed">
-            PRÓXIMAMENTE ⚾
-          </button>
+      <!-- INDICADORES INFERIORES + BOTONES MÓVILES -->
+      <div class="mt-6 flex flex-col items-center gap-4">
+        <div id="carousel-dots" class="flex items-center gap-2.5"></div>
+        <div class="flex sm:hidden items-center gap-4">
+          <button onclick="prevSportCard()" class="rounded-full border border-white/15 bg-[#0b0f17] px-5 py-2 text-xs font-extrabold text-white">◀ Anterior</button>
+          <button onclick="nextSportCard()" class="rounded-full border border-white/15 bg-[#0b0f17] px-5 py-2 text-xs font-extrabold text-white">Siguiente ▶</button>
         </div>
       </div>
     </div>
-    <div class="text-center mono text-[11px] text-slate-600 mt-8">LA MAÑA PICKS · QUANTITATIVE SPORTS ENGINE</div>
+
+    <div class="text-center mono text-[11px] text-slate-600 mt-6">LA MAÑA PICKS · QUANTITATIVE SPORTS ENGINE</div>
   </div>
 
   <!-- ==================== 3. INTERFAZ DEL DEPORTE ACTIVO (NHL / NFL) ==================== -->
@@ -313,7 +261,7 @@
         <div id="games-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
-      <!-- TAB 2: SIMULADOR (IDÉNTICO A IMAGEN 1) -->
+      <!-- TAB 2: SIMULADOR -->
       <section id="view-simulador" class="hidden space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="lmp-card rounded-2xl p-4">
@@ -536,8 +484,42 @@
     let currentReportContext = null;
     let animTimer = null;
 
-    // ==================== PIN ====================
+    // ==================== TEMAS DE COLOR DE LAS 4 MASCOTAS EN LOGIN ====================
+    const LOCK_THEMES = [
+      { hex: "#10b981", rgb: "16, 185, 129", badgeClass: "border-emerald-400/50 bg-emerald-500/10 text-emerald-400", orbClass: "bg-emerald-500/20", enterClass: "bg-emerald-500/20 border-emerald-400/50 text-emerald-300" },
+      { hex: "#29b6f6", rgb: "41, 182, 246", badgeClass: "border-sky-400/50 bg-sky-500/10 text-sky-400", orbClass: "bg-sky-500/20", enterClass: "bg-sky-500/20 border-sky-400/50 text-sky-300" },
+      { hex: "#ff6d00", rgb: "255, 109, 0", badgeClass: "border-orange-400/50 bg-orange-500/10 text-orange-400", orbClass: "bg-orange-500/20", enterClass: "bg-orange-500/20 border-orange-400/50 text-orange-300" },
+      { hex: "#facc15", rgb: "250, 204, 21", badgeClass: "border-yellow-400/50 bg-yellow-400/10 text-yellow-300", orbClass: "bg-yellow-400/20", enterClass: "bg-yellow-400/20 border-yellow-400/50 text-yellow-200" }
+    ];
+    let lockThemeIdx = 0;
+
+    function cycleLockTheme(step = 1) {
+      lockThemeIdx = (lockThemeIdx + step) % LOCK_THEMES.length;
+      const t = LOCK_THEMES[lockThemeIdx];
+      const card = document.getElementById("lock-card");
+      card.style.setProperty("--lock-hex", t.hex);
+      card.style.setProperty("--lock-rgb", t.rgb);
+
+      const badge = document.getElementById("lock-badge");
+      badge.className = `mb-2 inline-block rounded-full border px-3.5 py-1 text-[10px] font-extrabold tracking-widest uppercase transition-colors duration-300 ${t.badgeClass}`;
+
+      const orb = document.getElementById("lock-glow-orb");
+      orb.className = `pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 h-44 w-56 rounded-full blur-3xl transition-colors duration-500 ${t.orbClass}`;
+
+      const enterBtn = document.getElementById("key-enter");
+      enterBtn.className = `h-12 rounded-xl border text-[11px] font-extrabold transition-colors duration-300 ${t.enterClass}`;
+      updatePinDots();
+    }
+
+    // Rotación suave cada 2.8s en pantalla de bloqueo y al tocar cada tecla
+    setInterval(() => {
+      if (!document.getElementById("lock-screen").classList.contains("hidden") && currentPin.length === 0) {
+        cycleLockTheme(1);
+      }
+    }, 2800);
+
     function pressPin(digit, btnEl) {
+      cycleLockTheme(1);
       if (btnEl) {
         btnEl.classList.add("pin-key-flash");
         setTimeout(() => btnEl.classList.remove("pin-key-flash"), 160);
@@ -548,7 +530,7 @@
       if (currentPin.length === 4) {
         if (currentPin === ACCESS_PIN) {
           sessionStorage.setItem("lmp_sports_auth", "1");
-          setTimeout(openHub, 150);
+          setTimeout(openHub, 160);
         } else {
           const err = document.getElementById("pin-error");
           err.style.opacity = "1";
@@ -566,30 +548,199 @@
       }
     }
     function updatePinDots() {
+      const t = LOCK_THEMES[lockThemeIdx];
       const dots = document.getElementById("pin-dots").children;
       for (let i = 0; i < 4; i++) {
-        dots[i].className = i < currentPin.length
-          ? "h-3 w-3 rounded-full bg-sky-400 shadow-[0_0_12px_#29b6f6] scale-110 transition-all"
-          : "h-3 w-3 rounded-full bg-slate-900 border border-sky-500/40 transition-all";
+        if (i < currentPin.length) {
+          dots[i].style.backgroundColor = t.hex;
+          dots[i].style.boxShadow = `0 0 12px ${t.hex}`;
+          dots[i].style.borderColor = t.hex;
+          dots[i].classList.add("scale-110");
+        } else {
+          dots[i].style.backgroundColor = "#0f172a";
+          dots[i].style.boxShadow = "none";
+          dots[i].style.borderColor = "rgba(255,255,255,0.28)";
+          dots[i].classList.remove("scale-110");
+        }
       }
     }
     document.addEventListener("keydown", (e) => {
       if (!document.getElementById("lock-screen").classList.contains("hidden")) {
         if (e.key >= "0" && e.key <= "9") pressPin(e.key, document.getElementById(`key-${e.key}`));
         else if (e.key === "Backspace") clearPin();
+      } else if (!document.getElementById("hub-screen").classList.contains("hidden")) {
+        if (e.key === "ArrowRight") nextSportCard();
+        else if (e.key === "ArrowLeft") prevSportCard();
       }
     });
     function lockApp() { sessionStorage.removeItem("lmp_sports_auth"); location.reload(); }
+
+    // ==================== CARRUSEL INTERACTIVO DE 1 TARJETA GRANDE A LA VEZ ====================
+    const SPORT_CARDS = [
+      {
+        id: "nhl",
+        league: "NHL · HOCKEY",
+        title: "FROST-IA",
+        desc: "xG, Porteros SV%, PP/PK y Totales.",
+        mascot: "mascota-nhl.png",
+        fallbackEmoji: "🏒",
+        cta: "ENTRAR AL HIELO 🏒",
+        active: true,
+        hex: "#10b981",
+        borderGlow: "border-emerald-400/70 shadow-[0_0_45px_rgba(16,185,129,0.28)]",
+        badgeStyle: "border-emerald-400/50 bg-emerald-500/15 text-emerald-300",
+        mascotGlow: "drop-shadow-[0_0_24px_rgba(16,185,129,0.65)]",
+        statBox: "bg-emerald-500/10 border-emerald-400/35 text-emerald-400",
+        btnStyle: "bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 shadow-[0_0_26px_rgba(16,185,129,0.55)] hover:brightness-110",
+        dotColor: "bg-emerald-400 shadow-[0_0_10px_#10b981]",
+        iaTextClass: "text-emerald-400",
+        modelTag: "xG+LGB"
+      },
+      {
+        id: "nfl",
+        league: "NFL · FÚTBOL AMERICANO",
+        title: "BLITZ-IA",
+        desc: "EPA/Play, QB-Adj, Clima y Spreads.",
+        mascot: "mascota-nfl.png",
+        fallbackEmoji: "🏈",
+        cta: "ENTRAR AL EMPARRILLADO 🏈",
+        active: true,
+        hex: "#29b6f6",
+        borderGlow: "border-sky-400/70 shadow-[0_0_45px_rgba(41,182,246,0.28)]",
+        badgeStyle: "border-sky-400/50 bg-sky-500/15 text-sky-300",
+        mascotGlow: "drop-shadow-[0_0_24px_rgba(41,182,246,0.65)]",
+        statBox: "bg-sky-500/10 border-sky-400/35 text-sky-400",
+        btnStyle: "bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 shadow-[0_0_26px_rgba(41,182,246,0.55)] hover:brightness-110",
+        dotColor: "bg-sky-400 shadow-[0_0_10px_#29b6f6]",
+        iaTextClass: "text-sky-400",
+        modelTag: "EPA+LGB"
+      },
+      {
+        id: "nba",
+        league: "NBA · BALONCESTO",
+        title: "DUNK-IA",
+        desc: "Pace L10, ORtg/DRtg, Bajas y Props.",
+        mascot: "mascota-nba.png",
+        fallbackEmoji: "🏀",
+        cta: "PRÓXIMAMENTE 🏀",
+        active: false,
+        hex: "#ff6d00",
+        borderGlow: "border-orange-400/70 shadow-[0_0_45px_rgba(255,109,0,0.26)]",
+        badgeStyle: "border-orange-400/50 bg-orange-500/15 text-orange-300",
+        mascotGlow: "drop-shadow-[0_0_24px_rgba(255,109,0,0.65)]",
+        statBox: "bg-orange-500/10 border-orange-400/35 text-orange-400",
+        btnStyle: "bg-gradient-to-r from-orange-500/45 to-amber-500/45 text-orange-200 cursor-not-allowed",
+        dotColor: "bg-orange-400 shadow-[0_0_10px_#ff6d00]",
+        iaTextClass: "text-orange-400",
+        modelTag: "ORtg+LGB"
+      },
+      {
+        id: "mlb",
+        league: "MLB · BÉISBOL",
+        title: "SLUGGER-IA",
+        desc: "xERA, Platoon Splits, NRFI y Ponches.",
+        mascot: "mascota-mlb.png",
+        fallbackEmoji: "⚾",
+        cta: "PRÓXIMAMENTE ⚾",
+        active: false,
+        hex: "#facc15",
+        borderGlow: "border-yellow-400/70 shadow-[0_0_45px_rgba(250,204,21,0.26)]",
+        badgeStyle: "border-yellow-400/50 bg-yellow-400/15 text-yellow-200",
+        mascotGlow: "drop-shadow-[0_0_24px_rgba(250,204,21,0.65)]",
+        statBox: "bg-yellow-400/10 border-yellow-400/35 text-yellow-300",
+        btnStyle: "bg-gradient-to-r from-yellow-400/45 to-amber-300/45 text-yellow-100 cursor-not-allowed",
+        dotColor: "bg-yellow-400 shadow-[0_0_10px_#facc15]",
+        iaTextClass: "text-yellow-300",
+        modelTag: "xERA+LGB"
+      }
+    ];
+    let carouselIndex = 0;
+
     function openHub() {
       document.getElementById("lock-screen").classList.add("hidden");
       document.getElementById("sport-workspace").classList.add("hidden");
       document.getElementById("hub-screen").classList.remove("hidden");
+      renderCarouselCard();
     }
     if (sessionStorage.getItem("lmp_sports_auth") === "1") openHub();
+
+    function nextSportCard() {
+      carouselIndex = (carouselIndex + 1) % SPORT_CARDS.length;
+      renderCarouselCard();
+    }
+    function prevSportCard() {
+      carouselIndex = (carouselIndex - 1 + SPORT_CARDS.length) % SPORT_CARDS.length;
+      renderCarouselCard();
+    }
+    function goToSportCard(idx) {
+      carouselIndex = idx;
+      renderCarouselCard();
+    }
+
+    // Soporte táctil Swipe horizontal con el dedo en celular
+    let touchStartX = 0;
+    const touchZone = document.getElementById("carousel-touch-zone");
+    touchZone.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    touchZone.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        if (diff < 0) nextSportCard();
+        else prevSportCard();
+      }
+    }, { passive: true });
+
+    function renderCarouselCard() {
+      const c = SPORT_CARDS[carouselIndex];
+      document.getElementById("hub-ia-accent").className = `${c.iaTextClass} transition-colors duration-300`;
+
+      touchZone.innerHTML = `
+        <div class="rounded-3xl bg-[#0a0f14] border-2 ${c.borderGlow} p-7 sm:p-9 transition-all duration-300">
+          <div class="text-center">
+            <span class="inline-block rounded-full border ${c.badgeStyle} px-4 py-1 text-[11px] font-extrabold tracking-widest uppercase">${c.league}</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white mt-2.5">${c.title}</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">${c.desc}</p>
+          </div>
+
+          <div class="my-6 grid grid-cols-1 sm:grid-cols-2 items-center gap-5">
+            <div class="h-52 sm:h-60 flex items-center justify-center">
+              <img src="${c.mascot}" alt="${c.title}" class="h-full w-full object-contain ${c.mascotGlow} transition-transform duration-300 hover:scale-105" onerror="this.outerHTML='<div class=\'text-7xl\'>${c.fallbackEmoji}</div>'">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="rounded-2xl bg-[#0f1620] border border-white/10 p-3.5">
+                <div class="mono text-[10px] text-slate-400">MOTOR</div>
+                <div class="mono text-base font-black text-white mt-0.5">${c.modelTag}</div>
+              </div>
+              <div class="rounded-2xl bg-[#0f1620] border border-white/10 p-3.5">
+                <div class="mono text-[10px] text-slate-400">MONTE CARLO</div>
+                <div class="mono text-base font-black text-white mt-0.5">25,000</div>
+              </div>
+              <div class="rounded-2xl border ${c.statBox} p-3.5">
+                <div class="mono text-[10px] opacity-85">EQUIPOS</div>
+                <div class="mono text-base font-black mt-0.5">${c.active ? '32' : '30'}</div>
+              </div>
+              <div class="rounded-2xl bg-[#0f1620] border border-white/10 p-3.5">
+                <div class="mono text-[10px] text-slate-400">ESTADO</div>
+                <div class="mono text-sm font-black mt-0.5 ${c.active ? 'text-white' : 'text-slate-400'}">${c.active ? 'EN VIVO' : 'PRONTO'}</div>
+              </div>
+            </div>
+          </div>
+
+          <button ${c.active ? `onclick="enterSport('${c.id}')"` : 'disabled'} class="w-full rounded-full ${c.btnStyle} py-4 text-xs sm:text-sm font-black tracking-wider uppercase transition">
+            ${c.cta}
+          </button>
+        </div>
+      `;
+
+      document.getElementById("carousel-dots").innerHTML = SPORT_CARDS.map((item, idx) => `
+        <button onclick="goToSportCard(${idx})" class="h-2.5 rounded-full transition-all duration-300 ${idx === carouselIndex ? `w-8 ${item.dotColor}` : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>
+      `).join("");
+    }
 
     function backToHub() {
       document.getElementById("sport-workspace").classList.add("hidden");
       document.getElementById("hub-screen").classList.remove("hidden");
+      renderCarouselCard();
     }
 
     // ==================== ENTRAR A UN DEPORTE (NHL O NFL) ====================
@@ -719,7 +870,6 @@
       renderTeamsTable();
     }
 
-    // ==================== PARLAYS DESPLEGABLES POR DÍA (NHL) O SEMANA (NFL) ====================
     function toggleParlayDrawer(id) {
       const body = document.getElementById(`${id}-body`);
       const arrow = document.getElementById(`${id}-arrow`);
@@ -773,7 +923,6 @@
       let conf = null, arr = null;
 
       if (activeSport === "nhl") {
-        // En NHL elige el parlay del día seleccionado (HOY por defecto, o MAÑANA si filtra mañana)
         const daily = data.parlays || {};
         const todayStr = (data.games?.[0] && formatDayCompact(data.games[0].kickoff)) || "";
         const useTomorrow = selectedFilter !== "ALL" && selectedFilter !== todayStr && daily.tomorrow;
@@ -914,7 +1063,6 @@
       }).join("");
     }
 
-    // ==================== SIMULADOR ====================
     function populateSimulator() {
       const teams = sportData[activeSport]?.teams || [];
       const homeSel = document.getElementById("sim-home");
@@ -985,7 +1133,6 @@
       triggerGameAnalysis(away, home, customOdds, true);
     }
 
-    // ==================== ANÁLISIS EN VIVO (PISTA DE HIELO NHL O EMPARRILLADO NFL) ====================
     function parseAnyOddsToDecimal(val) {
       if (!val || val === "") return null;
       const s = String(val).replace("@", "").trim();
@@ -1256,7 +1403,6 @@
       `).join("");
     }
 
-    // ==================== AUDITORÍA (CON PARLAYS DIARIOS EN NHL Y SEMANALES EN NFL) ====================
     function renderParlayAuditTicket(parlay, isOrange) {
       if (!parlay) return "";
       const accentText = isOrange ? "text-neon-orange" : "text-neon-bright";
