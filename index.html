@@ -28,29 +28,43 @@
       --accent-grad-1: #0284c7;
       --accent-grad-2: #29b6f6;
     }
-    body { background-color: #050608; color: #f8fafc; font-family: 'Inter', sans-serif; }
+    body {
+      background-color: #0b111e;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(var(--accent-rgb), 0.14) 0%, transparent 58%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+    }
     .mono { font-family: 'JetBrains Mono', monospace; }
 
     .lmp-panel {
-      background-color: #0a0d12;
+      background: linear-gradient(160deg, rgba(17, 25, 40, 0.92), rgba(11, 17, 30, 0.96));
+      backdrop-filter: blur(12px);
       border: 1px solid rgba(var(--accent-rgb), 0.38);
-      box-shadow: 0 0 28px rgba(var(--accent-rgb), 0.09);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 28px rgba(var(--accent-rgb), 0.09);
     }
     .parlay-safe-panel {
-      background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.15) 0%, rgba(10, 13, 18, 0.96) 55%);
+      background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.16) 0%, rgba(16, 24, 39, 0.95) 55%);
       border: 1px solid rgba(var(--accent-rgb), 0.55);
       box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.16);
     }
     .parlay-orange-panel {
-      background: linear-gradient(90deg, rgba(234, 88, 12, 0.16) 0%, rgba(10, 13, 18, 0.96) 55%);
+      background: linear-gradient(90deg, rgba(234, 88, 12, 0.18) 0%, rgba(16, 24, 39, 0.95) 55%);
       border: 1px solid rgba(255, 109, 0, 0.58);
       box-shadow: 0 0 24px rgba(255, 109, 0, 0.16);
     }
     .text-neon-orange { color: #ff9100; text-shadow: 0 0 12px rgba(255, 109, 0, 0.5); }
-    .lmp-card { background-color: #0a0d12; border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.2s ease; }
+    .lmp-card {
+      background: linear-gradient(165deg, rgba(18, 27, 43, 0.9), rgba(12, 19, 32, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: all 0.2s ease;
+    }
     .lmp-card:hover { border-color: rgba(var(--accent-rgb), 0.48); box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.14); }
     .lmp-pick-box {
-      background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.09) 0%, rgba(10, 13, 18, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.11) 0%, rgba(13, 20, 34, 0.96) 100%);
       border: 1px solid rgba(var(--accent-rgb), 0.38);
     }
     .lmp-pill-active {
@@ -77,20 +91,21 @@
     .lock-card {
       --lock-hex: #10b981;
       --lock-rgb: 16, 185, 129;
-      background-color: #0a0d12;
+      background: linear-gradient(160deg, rgba(18, 27, 44, 0.94), rgba(11, 17, 30, 0.98));
+      backdrop-filter: blur(14px);
       border: 1.5px solid rgba(var(--lock-rgb), 0.55);
-      box-shadow: 0 0 40px rgba(var(--lock-rgb), 0.18);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 40px rgba(var(--lock-rgb), 0.18);
       transition: border-color 0.4s ease, box-shadow 0.4s ease;
     }
     .pin-key {
-      background-color: #0d1118;
-      border: 1px solid rgba(var(--lock-rgb), 0.28);
+      background-color: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(var(--lock-rgb), 0.3);
       color: #f8fafc;
       transition: all 0.18s ease;
     }
     .pin-key:hover {
       border-color: var(--lock-hex);
-      background-color: rgba(var(--lock-rgb), 0.16);
+      background-color: rgba(var(--lock-rgb), 0.18);
       box-shadow: 0 0 16px rgba(var(--lock-rgb), 0.45);
       color: var(--lock-hex);
     }
@@ -101,16 +116,16 @@
       transform: scale(0.95);
     }
 
-    .stat-pill { background-color: #111620; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .stat-pill { background-color: #162033; border: 1px solid rgba(255, 255, 255, 0.08); }
     .elite-glow { background: linear-gradient(90deg, var(--accent-grad-1), var(--accent-grad-2)); color: #030712; box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.65); }
-    .gridiron-field { background: repeating-linear-gradient(90deg, #050a12 0%, #050a12 10%, #070e19 10%, #070e19 20%); }
-    .ice-rink-field { background: radial-gradient(circle at center, rgba(16, 185, 129, 0.08) 0%, #050c0a 75%); }
+    .gridiron-field { background: repeating-linear-gradient(90deg, #0b1526 0%, #0b1526 10%, #0f1d33 10%, #0f1d33 20%); }
+    .ice-rink-field { background: radial-gradient(circle at center, rgba(16, 185, 129, 0.12) 0%, #0a1816 75%); }
   </style>
 </head>
 <body class="theme-nfl min-h-screen antialiased">
 
   <!-- ==================== 1. PANTALLA DE ACCESO (4 MASCOTAS + COLOR CAMBIANTE) ==================== -->
-  <div id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#040507] px-4">
+  <div id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#090e1a]/95 backdrop-blur-md px-4">
     <div id="lock-card" class="lock-card w-full max-w-[430px] rounded-3xl p-6 sm:p-7 text-center relative overflow-hidden">
       <div id="lock-glow-orb" class="pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 h-44 w-56 rounded-full bg-emerald-500/20 blur-3xl transition-colors duration-500"></div>
 
@@ -118,7 +133,7 @@
         LA MAÑA PICKS · MULTI-SPORT IA
       </div>
       <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">MODELOS CUANTITATIVOS</h1>
-      <p class="text-[11px] text-slate-400 mt-0.5 mb-4">NHL · NFL · NBA · MLB · Monte Carlo 25,000 Sims</p>
+      <p class="text-[11px] text-slate-300 mt-0.5 mb-4">NHL · NFL · NBA · MLB · Monte Carlo 25,000 Sims</p>
 
       <!-- LAS 4 MASCOTAS JUNTAS -->
       <div class="relative mx-auto mb-4 grid grid-cols-4 items-end gap-1 px-1">
@@ -140,7 +155,7 @@
         </div>
       </div>
 
-      <p class="text-[11px] font-bold tracking-widest text-slate-300 uppercase mb-3">INGRESA CÓDIGO DE ACCESO</p>
+      <p class="text-[11px] font-bold tracking-widest text-slate-200 uppercase mb-3">INGRESA CÓDIGO DE ACCESO</p>
 
       <div id="pin-dots" class="mb-2 flex justify-center gap-3.5">
         <span class="h-3 w-3 rounded-full bg-slate-900 border border-white/30 transition-all"></span>
@@ -167,35 +182,33 @@
     </div>
   </div>
 
-  <!-- ==================== 2. HUB CARRUSEL DE 1 TARJETA GRANDE A LA VEZ ==================== -->
-  <div id="hub-screen" class="hidden min-h-screen flex flex-col justify-between bg-[#050608] px-4 py-6 select-none">
-    <div class="mx-auto w-full max-w-5xl">
+  <!-- ==================== 2. HUB CARRUSEL DE 1 TARJETA GRANDE CON MARCA DE AGUA DE CANCHA ==================== -->
+  <div id="hub-screen" class="hidden min-h-screen flex flex-col justify-between px-4 py-6 select-none relative overflow-hidden">
+    <!-- Halo ambiental dinámico que ilumina todo el fondo según el deporte -->
+    <div id="hub-ambient-glow" class="pointer-events-none fixed inset-0 transition-all duration-700" style="background: radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.16) 0%, transparent 65%);"></div>
+
+    <div class="relative z-10 mx-auto w-full max-w-5xl">
       <div class="flex items-center justify-between mb-4">
-        <div class="mono text-xs font-extrabold tracking-widest text-slate-400 uppercase">LA MAÑA PICKS · SUITE CUANTITATIVA</div>
-        <button onclick="lockApp()" class="rounded-full border border-white/15 bg-white/5 hover:border-white/40 px-4 py-1.5 text-xs font-bold text-slate-300 transition">🔒 Bloquear</button>
+        <div class="mono text-xs font-extrabold tracking-widest text-slate-300 uppercase">LA MAÑA PICKS · SUITE CUANTITATIVA</div>
+        <button onclick="lockApp()" class="rounded-full border border-white/20 bg-slate-900/80 hover:border-white/50 px-4 py-1.5 text-xs font-bold text-slate-200 transition">🔒 Bloquear</button>
       </div>
 
       <div class="text-center mb-6">
-        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white uppercase">
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white uppercase drop-shadow-md">
           MODELOS CUANTITATIVOS <span id="hub-ia-accent" class="text-emerald-400 transition-colors duration-300">IA</span>
         </h1>
-        <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Usa las flechas laterales o desliza con tu dedo para cambiar de deporte.</p>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1.5">Usa las flechas laterales o desliza con tu dedo para cambiar de deporte.</p>
       </div>
 
-      <!-- CONTENEDOR DEL CARRUSEL (FLECHA IZQ + TARJETA ÚNICA GRANDE + FLECHA DER) -->
+      <!-- CONTENEDOR DEL CARRUSEL -->
       <div class="relative flex items-center justify-center gap-3 sm:gap-6 my-2">
-        <!-- BOTÓN IZQUIERDA (WEB) -->
-        <button onclick="prevSportCard()" aria-label="Anterior" class="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0b0f17] hover:bg-white/10 hover:scale-105 text-xl font-black text-white shadow-xl transition">
+        <button onclick="prevSportCard()" aria-label="Anterior" class="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/20 bg-[#121b2e]/90 hover:bg-white/15 hover:scale-105 text-xl font-black text-white shadow-xl transition">
           ◀
         </button>
 
-        <!-- ZONA TÁCTIL (SWIPE HORIZONTAL EN MÓVIL) -->
-        <div id="carousel-touch-zone" class="w-full max-w-[460px] transition-all duration-300">
-          <!-- Aquí se renderiza dinámicamente 1 tarjeta gigante iluminada con su color neón -->
-        </div>
+        <div id="carousel-touch-zone" class="w-full max-w-[470px] transition-all duration-300"></div>
 
-        <!-- BOTÓN DERECHA (WEB) -->
-        <button onclick="nextSportCard()" aria-label="Siguiente" class="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0b0f17] hover:bg-white/10 hover:scale-105 text-xl font-black text-white shadow-xl transition">
+        <button onclick="nextSportCard()" aria-label="Siguiente" class="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/20 bg-[#121b2e]/90 hover:bg-white/15 hover:scale-105 text-xl font-black text-white shadow-xl transition">
           ▶
         </button>
       </div>
@@ -204,21 +217,21 @@
       <div class="mt-6 flex flex-col items-center gap-4">
         <div id="carousel-dots" class="flex items-center gap-2.5"></div>
         <div class="flex sm:hidden items-center gap-4">
-          <button onclick="prevSportCard()" class="rounded-full border border-white/15 bg-[#0b0f17] px-5 py-2 text-xs font-extrabold text-white">◀ Anterior</button>
-          <button onclick="nextSportCard()" class="rounded-full border border-white/15 bg-[#0b0f17] px-5 py-2 text-xs font-extrabold text-white">Siguiente ▶</button>
+          <button onclick="prevSportCard()" class="rounded-full border border-white/20 bg-[#121b2e] px-5 py-2 text-xs font-extrabold text-white">◀ Anterior</button>
+          <button onclick="nextSportCard()" class="rounded-full border border-white/20 bg-[#121b2e] px-5 py-2 text-xs font-extrabold text-white">Siguiente ▶</button>
         </div>
       </div>
     </div>
 
-    <div class="text-center mono text-[11px] text-slate-600 mt-6">LA MAÑA PICKS · QUANTITATIVE SPORTS ENGINE</div>
+    <div class="relative z-10 text-center mono text-[11px] text-slate-400 mt-6">LA MAÑA PICKS · QUANTITATIVE SPORTS ENGINE</div>
   </div>
 
   <!-- ==================== 3. INTERFAZ DEL DEPORTE ACTIVO (NHL / NFL) ==================== -->
   <div id="sport-workspace" class="hidden">
-    <header class="sticky top-0 z-30 border-b border-white/10 bg-[#050608]/95 backdrop-blur-md">
+    <header class="sticky top-0 z-30 border-b border-white/10 bg-[#0b111e]/90 backdrop-blur-md">
       <div class="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div class="flex items-center gap-3">
-          <button onclick="backToHub()" class="rounded-full border border-white/15 bg-white/5 hover:border-neon px-3.5 py-1.5 text-xs font-extrabold text-slate-200 transition">
+          <button onclick="backToHub()" class="rounded-full border border-white/20 bg-white/5 hover:border-neon px-3.5 py-1.5 text-xs font-extrabold text-slate-200 transition">
             ← Hub
           </button>
           <div class="flex items-center gap-2.5">
@@ -232,10 +245,10 @@
         </div>
         <nav class="flex items-center gap-1.5 overflow-x-auto">
           <button onclick="switchTab('partidos')" id="tab-partidos" class="nav-pill lmp-pill-active rounded-full border border-transparent px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider transition">PARTIDOS</button>
-          <button onclick="switchTab('simulador')" id="tab-simulador" class="nav-pill rounded-full border border-transparent px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white transition">SIMULADOR</button>
-          <button onclick="switchTab('auditoria')" id="tab-auditoria" class="nav-pill rounded-full border border-transparent px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white transition">AUDITORÍA</button>
-          <button onclick="switchTab('noticias')" id="tab-noticias" class="nav-pill rounded-full border border-transparent px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white transition">NOTICIAS</button>
-          <button onclick="switchTab('equipos')" id="tab-equipos" class="nav-pill rounded-full border border-transparent px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white transition">EQUIPOS</button>
+          <button onclick="switchTab('simulador')" id="tab-simulador" class="nav-pill rounded-full border border-transparent px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white transition">SIMULADOR</button>
+          <button onclick="switchTab('auditoria')" id="tab-auditoria" class="nav-pill rounded-full border border-transparent px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white transition">AUDITORÍA</button>
+          <button onclick="switchTab('noticias')" id="tab-noticias" class="nav-pill rounded-full border border-transparent px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white transition">NOTICIAS</button>
+          <button onclick="switchTab('equipos')" id="tab-equipos" class="nav-pill rounded-full border border-transparent px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white transition">EQUIPOS</button>
         </nav>
       </div>
     </header>
@@ -254,7 +267,7 @@
         <div class="lmp-panel rounded-2xl p-4 sm:p-5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h2 id="ranking-title" class="mono text-[11px] sm:text-xs font-extrabold tracking-wider text-neon uppercase">RANKING · MEJORES PICKS MULTI-MERCADO</h2>
-            <span id="model-health-mini" class="mono text-[11px] text-slate-400"></span>
+            <span id="model-health-mini" class="mono text-[11px] text-slate-300"></span>
           </div>
           <div id="ranking-list" class="space-y-2"></div>
         </div>
@@ -266,11 +279,11 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="lmp-card rounded-2xl p-4">
             <label class="block text-[11px] font-extrabold text-neon uppercase mb-2">LOCAL 🏠</label>
-            <select id="sim-home" onchange="updateSimulatorPreview()" class="w-full rounded-xl bg-[#050608] border border-white/15 px-4 py-3 text-sm font-bold text-white focus:border-neon focus:outline-none"></select>
+            <select id="sim-home" onchange="updateSimulatorPreview()" class="w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-3 text-sm font-bold text-white focus:border-neon focus:outline-none"></select>
           </div>
           <div class="lmp-card rounded-2xl p-4">
             <label class="block text-[11px] font-extrabold text-neon uppercase mb-2">VISITANTE ✈️</label>
-            <select id="sim-away" onchange="updateSimulatorPreview()" class="w-full rounded-xl bg-[#050608] border border-white/15 px-4 py-3 text-sm font-bold text-white focus:border-neon focus:outline-none"></select>
+            <select id="sim-away" onchange="updateSimulatorPreview()" class="w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-3 text-sm font-bold text-white focus:border-neon focus:outline-none"></select>
           </div>
         </div>
         <div class="lmp-card rounded-2xl py-7 px-4">
@@ -278,13 +291,13 @@
             <div class="flex flex-col items-center">
               <img id="sim-home-logo" src="" class="h-16 w-16 sm:h-20 sm:w-20 object-contain mb-2">
               <div id="sim-home-name" class="text-sm sm:text-base font-black text-white">-</div>
-              <div id="sim-home-sub" class="mono text-[11px] text-slate-400 mt-0.5">-</div>
+              <div id="sim-home-sub" class="mono text-[11px] text-slate-300 mt-0.5">-</div>
             </div>
             <div class="text-2xl sm:text-3xl font-black italic text-neon-bright">VS</div>
             <div class="flex flex-col items-center">
               <img id="sim-away-logo" src="" class="h-16 w-16 sm:h-20 sm:w-20 object-contain mb-2">
               <div id="sim-away-name" class="text-sm sm:text-base font-black text-white">-</div>
-              <div id="sim-away-sub" class="mono text-[11px] text-slate-400 mt-0.5">-</div>
+              <div id="sim-away-sub" class="mono text-[11px] text-slate-300 mt-0.5">-</div>
             </div>
           </div>
         </div>
@@ -297,61 +310,61 @@
             <span class="mono text-[11px] text-neon">▲</span>
           </div>
           <div>
-            <div class="mono text-[11px] font-bold text-slate-400 uppercase mb-2">1. MONEYLINE (ML)</div>
+            <div class="mono text-[11px] font-bold text-slate-300 uppercase mb-2">1. MONEYLINE (ML)</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Cuota ML Local</label>
-                <input type="text" id="sim-ml-home" placeholder="ej. 1.85 o -118" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
+                <label class="block text-[11px] text-slate-300 mb-1">Cuota ML Local</label>
+                <input type="text" id="sim-ml-home" placeholder="ej. 1.85 o -118" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Cuota ML Visitante</label>
-                <input type="text" id="sim-ml-away" placeholder="ej. 2.00 o +100" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
+                <label class="block text-[11px] text-slate-300 mb-1">Cuota ML Visitante</label>
+                <input type="text" id="sim-ml-away" placeholder="ej. 2.00 o +100" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
               </div>
             </div>
           </div>
           <div>
-            <div id="sim-spread-section-title" class="mono text-[11px] font-bold text-slate-400 uppercase mb-2">2. POINT SPREAD / PUCK LINE</div>
+            <div id="sim-spread-section-title" class="mono text-[11px] font-bold text-slate-300 uppercase mb-2">2. POINT SPREAD / PUCK LINE</div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Línea Local</label>
-                <input type="number" step="0.5" id="sim-line-spread" oninput="syncAwaySpreadInput()" placeholder="-1.5" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-neon focus:border-neon focus:outline-none">
+                <label class="block text-[11px] text-slate-300 mb-1">Línea Local</label>
+                <input type="number" step="0.5" id="sim-line-spread" oninput="syncAwaySpreadInput()" placeholder="-1.5" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-neon focus:border-neon focus:outline-none">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Cuota Local</label>
-                <input type="text" id="sim-odds-spread-home" value="1.91" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
+                <label class="block text-[11px] text-slate-300 mb-1">Cuota Local</label>
+                <input type="text" id="sim-odds-spread-home" value="1.91" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Línea Visitante</label>
-                <input type="text" id="sim-line-spread-away" readonly placeholder="+1.5" class="mono w-full rounded-xl bg-[#0e131b]/60 border border-white/10 px-4 py-2.5 text-sm font-bold text-neon">
+                <label class="block text-[11px] text-slate-300 mb-1">Línea Visitante</label>
+                <input type="text" id="sim-line-spread-away" readonly placeholder="+1.5" class="mono w-full rounded-xl bg-[#0c1322]/60 border border-white/10 px-4 py-2.5 text-sm font-bold text-neon">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Cuota Visitante</label>
-                <input type="text" id="sim-odds-spread-away" value="1.91" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
+                <label class="block text-[11px] text-slate-300 mb-1">Cuota Visitante</label>
+                <input type="text" id="sim-odds-spread-away" value="1.91" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
               </div>
             </div>
           </div>
           <div>
-            <div id="sim-total-section-title" class="mono text-[11px] font-bold text-slate-400 uppercase mb-2">3. TOTAL DE GOLES / PUNTOS (OVER / UNDER)</div>
+            <div id="sim-total-section-title" class="mono text-[11px] font-bold text-slate-300 uppercase mb-2">3. TOTAL DE GOLES / PUNTOS (OVER / UNDER)</div>
             <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-4">
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Línea Total</label>
-                <input type="number" step="0.5" id="sim-line-total" placeholder="6.0" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-neon focus:border-neon focus:outline-none">
+                <label class="block text-[11px] text-slate-300 mb-1">Línea Total</label>
+                <input type="number" step="0.5" id="sim-line-total" placeholder="6.0" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-neon focus:border-neon focus:outline-none">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Cuota Over</label>
-                <input type="text" id="sim-odds-over" value="1.91" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
+                <label class="block text-[11px] text-slate-300 mb-1">Cuota Over</label>
+                <input type="text" id="sim-odds-over" value="1.91" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Cuota Under</label>
-                <input type="text" id="sim-odds-under" value="1.91" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
+                <label class="block text-[11px] text-slate-300 mb-1">Cuota Under</label>
+                <input type="text" id="sim-odds-under" value="1.91" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
               </div>
               <div>
-                <label id="sim-adj-home-lbl" class="block text-[11px] text-slate-400 mb-1">Ajuste Local</label>
-                <input type="number" step="0.25" id="sim-adj-home" value="0" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
+                <label id="sim-adj-home-lbl" class="block text-[11px] text-slate-300 mb-1">Ajuste Local</label>
+                <input type="number" step="0.25" id="sim-adj-home" value="0" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
               </div>
               <div>
-                <label id="sim-adj-away-lbl" class="block text-[11px] text-slate-400 mb-1">Ajuste Visita</label>
-                <input type="number" step="0.25" id="sim-adj-away" value="0" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
+                <label id="sim-adj-away-lbl" class="block text-[11px] text-slate-300 mb-1">Ajuste Visita</label>
+                <input type="number" step="0.25" id="sim-adj-away" value="0" class="mono w-full rounded-xl bg-[#0c1322] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
               </div>
             </div>
           </div>
@@ -362,7 +375,7 @@
       <!-- TAB 3: AUDITORÍA -->
       <section id="view-auditoria" class="hidden space-y-6">
         <div class="lmp-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <div id="audit-calibration-summary" class="mono text-xs text-slate-300"></div>
+          <div id="audit-calibration-summary" class="mono text-xs text-slate-200"></div>
           <button onclick="triggerRecalibration()" id="btn-recal" class="rounded-full border border-neon bg-neon-soft px-4 py-1.5 text-[11px] font-extrabold text-neon-bright transition">⚡ Recalibrar Modelo</button>
         </div>
         <div id="audit-blocks-container" class="space-y-8"></div>
@@ -370,7 +383,7 @@
           <h3 class="mono text-xs font-extrabold text-neon uppercase mb-3">🧠 BITÁCORA DE AUTO-CALIBRACIÓN Y REENTRENAMIENTO (LIGHTGBM + ELO)</h3>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-              <thead class="mono border-b border-white/10 text-[11px] text-slate-400">
+              <thead class="mono border-b border-white/10 text-[11px] text-slate-300">
                 <tr>
                   <th class="py-2 px-3">VERSIÓN</th><th class="py-2 px-3">FECHA</th><th class="py-2 px-3">PESO ESTRUCTURAL</th><th class="py-2 px-3">PESO LIGHTGBM</th><th class="py-2 px-3">MAE</th>
                 </tr>
@@ -385,7 +398,7 @@
       <section id="view-noticias" class="hidden space-y-5">
         <div class="lmp-panel rounded-2xl p-5">
           <h2 id="news-header-title" class="text-base font-black text-white uppercase">NOTICIAS Y ALERTAS EXTRA-CANCHA (ESPAÑOL)</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Reporte oficial de lesionados con impacto estimado y titulares recientes.</p>
+          <p class="text-xs text-slate-300 mt-0.5">Reporte oficial de lesionados con impacto estimado y titulares recientes.</p>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="lg:col-span-2 space-y-3" id="news-list"></div>
@@ -401,7 +414,7 @@
         <div class="lmp-card rounded-2xl overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-              <thead id="teams-table-head" class="mono border-b border-white/10 bg-[#080a0f] text-[11px] font-extrabold text-neon"></thead>
+              <thead id="teams-table-head" class="mono border-b border-white/10 bg-[#0d1526] text-[11px] font-extrabold text-neon"></thead>
               <tbody id="teams-table-body" class="divide-y divide-white/5"></tbody>
             </table>
           </div>
@@ -411,7 +424,7 @@
   </div>
 
   <!-- ==================== MODAL 1: CANCHA / PISTA ANIMADA EN TIEMPO REAL ==================== -->
-  <div id="live-sim-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/90 backdrop-blur-sm p-4">
+  <div id="live-sim-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-[#060a14]/90 backdrop-blur-md p-4">
     <div class="lmp-panel w-full max-w-2xl rounded-3xl p-6 sm:p-8 relative">
       <div class="flex items-center justify-between mb-4">
         <span id="anim-header-label" class="mono text-xs font-extrabold tracking-widest text-neon uppercase">ANALIZANDO EN TIEMPO REAL · LIVE</span>
@@ -423,25 +436,25 @@
       <div class="h-2 w-full rounded-full bg-slate-900 overflow-hidden mb-5">
         <div id="anim-progress-bar" class="h-full bg-neon-solid transition-all duration-500" style="width: 10%"></div>
       </div>
-      <div id="anim-console-logs" class="mono space-y-1.5 text-[11px] sm:text-xs text-slate-300 min-h-[145px]"></div>
+      <div id="anim-console-logs" class="mono space-y-1.5 text-[11px] sm:text-xs text-slate-200 min-h-[145px]"></div>
       <div class="mt-5 text-center">
-        <button onclick="skipAnimationAndShowReport()" class="rounded-full border border-white/15 bg-white/5 hover:border-neon px-5 py-2 text-xs font-extrabold text-slate-300 uppercase transition">SALTAR ▸</button>
+        <button onclick="skipAnimationAndShowReport()" class="rounded-full border border-white/20 bg-white/5 hover:border-neon px-5 py-2 text-xs font-extrabold text-slate-200 uppercase transition">SALTAR ▸</button>
       </div>
     </div>
   </div>
 
   <!-- ==================== MODAL 2: REPORTE COMPLETO + ELITE BET / VALUE BET ==================== -->
-  <div id="analysis-report-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/90 backdrop-blur-sm p-3 sm:p-6">
-    <div class="mx-auto max-w-4xl rounded-3xl bg-[#080b10] border border-neon overflow-hidden">
-      <div class="flex items-center justify-between border-b border-white/10 px-6 py-4 bg-[#050608]">
+  <div id="analysis-report-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#060a14]/90 backdrop-blur-md p-3 sm:p-6">
+    <div class="mx-auto max-w-4xl rounded-3xl bg-[#0e1525] border border-neon overflow-hidden">
+      <div class="flex items-center justify-between border-b border-white/10 px-6 py-4 bg-[#0a101d]">
         <h2 id="rep-title" class="text-base sm:text-lg font-black text-white">Matchup</h2>
-        <button onclick="closeReportModal()" class="rounded-lg border border-white/15 bg-white/5 hover:border-neon px-3 py-1.5 text-xs font-extrabold text-slate-200">✕ CERRAR</button>
+        <button onclick="closeReportModal()" class="rounded-lg border border-white/20 bg-white/5 hover:border-neon px-3 py-1.5 text-xs font-extrabold text-slate-200">✕ CERRAR</button>
       </div>
       <div class="p-5 sm:p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div id="rep-subtitle" class="mono text-xs font-extrabold text-neon uppercase">LA MAÑA PICKS · MONTE CARLO 25,000 SIMS</div>
-            <div id="rep-metrics-line" class="mono text-xs text-slate-400 mt-1"></div>
+            <div id="rep-metrics-line" class="mono text-xs text-slate-300 mt-1"></div>
           </div>
           <div class="flex items-center gap-2.5">
             <img id="rep-home-logo" src="" class="h-8 w-8 object-contain">
@@ -451,11 +464,11 @@
             <img id="rep-away-logo" src="" class="h-8 w-8 object-contain">
           </div>
         </div>
-        <div id="rep-context-box" class="rounded-2xl bg-[#050608] border border-white/10 p-4 space-y-1.5 text-xs"></div>
+        <div id="rep-context-box" class="rounded-2xl bg-[#0a101d] border border-white/10 p-4 space-y-1.5 text-xs"></div>
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h3 class="mono text-xs font-extrabold text-neon uppercase">PROBABILIDADES REALES DEL MODELO VS. VALOR DE MERCADO</h3>
-            <span class="text-[11px] text-slate-400">Haz clic en <strong class="text-neon">justa X.XX</strong> para escribir la cuota de tu casino</span>
+            <span class="text-[11px] text-slate-300">Haz clic en <strong class="text-neon">justa X.XX</strong> para escribir la cuota de tu casino</span>
           </div>
           <div id="rep-markets-rows" class="divide-y divide-white/5 border-t border-b border-white/10"></div>
         </div>
@@ -463,10 +476,10 @@
           <div id="rep-safest-card" class="lmp-panel rounded-2xl p-5 flex items-center justify-between"></div>
           <div id="rep-best-ev-card" class="lmp-card rounded-2xl p-5 flex items-center justify-between"></div>
         </div>
-        <div class="rounded-2xl bg-[#050608] border border-white/10 p-4">
+        <div class="rounded-2xl bg-[#0a101d] border border-white/10 p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="text-xs font-bold text-slate-300">Marcadores Exactos Más Probables (Top 8):</span>
-            <span id="rep-extra-notes" class="mono text-[11px] text-slate-400"></span>
+            <span class="text-xs font-bold text-slate-200">Marcadores Exactos Más Probables (Top 8):</span>
+            <span id="rep-extra-notes" class="mono text-[11px] text-slate-300"></span>
           </div>
           <div id="rep-exact-scores" class="flex flex-wrap gap-2"></div>
         </div>
@@ -484,6 +497,21 @@
     let currentReportContext = null;
     let animTimer = null;
 
+    // Pre-calentamiento silencioso en segundo plano al abrir la página
+    (async function prewarmEngines() {
+      try {
+        fetch(`${API_BASE}/`).catch(() => {});
+        const [resNhl, resNfl] = await Promise.all([
+          fetch(`${API_BASE}/api/nhl/dashboard`),
+          fetch(`${API_BASE}/api/nfl/dashboard`)
+        ]);
+        const dNhl = await resNhl.json();
+        const dNfl = await resNfl.json();
+        if (dNhl?.ready) sportData.nhl = dNhl;
+        if (dNfl?.ready) sportData.nfl = dNfl;
+      } catch (e) {}
+    })();
+
     // ==================== TEMAS DE COLOR DE LAS 4 MASCOTAS EN LOGIN ====================
     const LOCK_THEMES = [
       { hex: "#10b981", rgb: "16, 185, 129", badgeClass: "border-emerald-400/50 bg-emerald-500/10 text-emerald-400", orbClass: "bg-emerald-500/20", enterClass: "bg-emerald-500/20 border-emerald-400/50 text-emerald-300" },
@@ -500,18 +528,15 @@
       card.style.setProperty("--lock-hex", t.hex);
       card.style.setProperty("--lock-rgb", t.rgb);
 
-      const badge = document.getElementById("lock-badge");
-      badge.className = `mb-2 inline-block rounded-full border px-3.5 py-1 text-[10px] font-extrabold tracking-widest uppercase transition-colors duration-300 ${t.badgeClass}`;
-
-      const orb = document.getElementById("lock-glow-orb");
-      orb.className = `pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 h-44 w-56 rounded-full blur-3xl transition-colors duration-500 ${t.orbClass}`;
-
-      const enterBtn = document.getElementById("key-enter");
-      enterBtn.className = `h-12 rounded-xl border text-[11px] font-extrabold transition-colors duration-300 ${t.enterClass}`;
+      document.getElementById("lock-badge").className =
+        `mb-2 inline-block rounded-full border px-3.5 py-1 text-[10px] font-extrabold tracking-widest uppercase transition-colors duration-300 ${t.badgeClass}`;
+      document.getElementById("lock-glow-orb").className =
+        `pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 h-44 w-56 rounded-full blur-3xl transition-colors duration-500 ${t.orbClass}`;
+      document.getElementById("key-enter").className =
+        `h-12 rounded-xl border text-[11px] font-extrabold transition-colors duration-300 ${t.enterClass}`;
       updatePinDots();
     }
 
-    // Rotación suave cada 2.8s en pantalla de bloqueo y al tocar cada tecla
     setInterval(() => {
       if (!document.getElementById("lock-screen").classList.contains("hidden") && currentPin.length === 0) {
         cycleLockTheme(1);
@@ -575,6 +600,53 @@
     });
     function lockApp() { sessionStorage.removeItem("lmp_sports_auth"); location.reload(); }
 
+    // ==================== MARCAS DE AGUA SVG DE CANCHAS REALES POR DEPORTE ====================
+    const COURT_WATERMARKS = {
+      nhl: `
+        <svg viewBox="0 0 400 300" class="w-full h-full opacity-[0.14]" fill="none" stroke="#10b981" stroke-width="2">
+          <rect x="16" y="16" width="368" height="268" rx="54" stroke-width="3"/>
+          <line x1="200" y1="16" x2="200" y2="284" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 4"/>
+          <line x1="142" y1="16" x2="142" y2="284" stroke="#38bdf8" stroke-width="2.5"/>
+          <line x1="258" y1="16" x2="258" y2="284" stroke="#38bdf8" stroke-width="2.5"/>
+          <circle cx="200" cy="150" r="36" stroke="#38bdf8" stroke-width="2.5"/>
+          <circle cx="85" cy="85" r="24"/><circle cx="85" cy="215" r="24"/>
+          <circle cx="315" cy="85" r="24"/><circle cx="315" cy="215" r="24"/>
+          <path d="M44 134 A16 16 0 0 1 44 166" stroke-width="2.5"/>
+          <path d="M356 134 A16 16 0 0 0 356 166" stroke-width="2.5"/>
+        </svg>`,
+      nfl: `
+        <svg viewBox="0 0 400 300" class="w-full h-full opacity-[0.14]" fill="none" stroke="#29b6f6" stroke-width="2">
+          <rect x="16" y="24" width="368" height="252" rx="14" stroke-width="3"/>
+          <line x1="56" y1="24" x2="56" y2="276" stroke-width="2.5"/>
+          <line x1="344" y1="24" x2="344" y2="276" stroke-width="2.5"/>
+          <line x1="104" y1="24" x2="104" y2="276"/><line x1="152" y1="24" x2="152" y2="276"/>
+          <line x1="200" y1="24" x2="200" y2="276" stroke-width="3"/>
+          <line x1="248" y1="24" x2="248" y2="276"/><line x1="296" y1="24" x2="296" y2="276"/>
+          <line x1="56" y1="115" x2="344" y2="115" stroke-dasharray="4 6"/>
+          <line x1="56" y1="185" x2="344" y2="185" stroke-dasharray="4 6"/>
+          <ellipse cx="200" cy="150" rx="22" ry="12" stroke-width="2"/>
+        </svg>`,
+      nba: `
+        <svg viewBox="0 0 400 300" class="w-full h-full opacity-[0.14]" fill="none" stroke="#ff6d00" stroke-width="2">
+          <rect x="16" y="24" width="368" height="252" rx="12" stroke-width="3"/>
+          <line x1="200" y1="24" x2="200" y2="276" stroke-width="2.5"/>
+          <circle cx="200" cy="150" r="34" stroke-width="2.5"/>
+          <rect x="16" y="106" width="68" height="88"/><circle cx="84" cy="150" r="24"/>
+          <path d="M16 54 H65 A98 98 0 0 1 65 246 H16" stroke-width="2.5"/>
+          <rect x="316" y="106" width="68" height="88"/><circle cx="316" cy="150" r="24"/>
+          <path d="M384 54 H335 A98 98 0 0 0 335 246 H384" stroke-width="2.5"/>
+        </svg>`,
+      mlb: `
+        <svg viewBox="0 0 400 300" class="w-full h-full opacity-[0.14]" fill="none" stroke="#facc15" stroke-width="2">
+          <path d="M200 268 L52 135 A190 190 0 0 1 348 135 Z" stroke-width="2.5"/>
+          <polygon points="200,256 262,194 200,132 138,194" stroke-width="2.5"/>
+          <circle cx="200" cy="196" r="14" stroke-width="2"/>
+          <rect x="195" y="127" width="10" height="10" transform="rotate(45 200 132)"/>
+          <rect x="257" y="189" width="10" height="10" transform="rotate(45 262 194)"/>
+          <rect x="133" y="189" width="10" height="10" transform="rotate(45 138 194)"/>
+        </svg>`
+    };
+
     // ==================== CARRUSEL INTERACTIVO DE 1 TARJETA GRANDE A LA VEZ ====================
     const SPORT_CARDS = [
       {
@@ -586,11 +658,12 @@
         fallbackEmoji: "🏒",
         cta: "ENTRAR AL HIELO 🏒",
         active: true,
-        hex: "#10b981",
+        ambientBg: "radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.20) 0%, transparent 65%)",
+        cardBg: "linear-gradient(160deg, rgba(16, 40, 34, 0.92) 0%, rgba(12, 20, 32, 0.96) 100%)",
         borderGlow: "border-emerald-400/70 shadow-[0_0_45px_rgba(16,185,129,0.28)]",
         badgeStyle: "border-emerald-400/50 bg-emerald-500/15 text-emerald-300",
         mascotGlow: "drop-shadow-[0_0_24px_rgba(16,185,129,0.65)]",
-        statBox: "bg-emerald-500/10 border-emerald-400/35 text-emerald-400",
+        statBox: "bg-emerald-500/15 border-emerald-400/40 text-emerald-300",
         btnStyle: "bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 shadow-[0_0_26px_rgba(16,185,129,0.55)] hover:brightness-110",
         dotColor: "bg-emerald-400 shadow-[0_0_10px_#10b981]",
         iaTextClass: "text-emerald-400",
@@ -605,11 +678,12 @@
         fallbackEmoji: "🏈",
         cta: "ENTRAR AL EMPARRILLADO 🏈",
         active: true,
-        hex: "#29b6f6",
+        ambientBg: "radial-gradient(circle at 50% 45%, rgba(41, 182, 246, 0.20) 0%, transparent 65%)",
+        cardBg: "linear-gradient(160deg, rgba(14, 33, 52, 0.92) 0%, rgba(12, 20, 32, 0.96) 100%)",
         borderGlow: "border-sky-400/70 shadow-[0_0_45px_rgba(41,182,246,0.28)]",
         badgeStyle: "border-sky-400/50 bg-sky-500/15 text-sky-300",
         mascotGlow: "drop-shadow-[0_0_24px_rgba(41,182,246,0.65)]",
-        statBox: "bg-sky-500/10 border-sky-400/35 text-sky-400",
+        statBox: "bg-sky-500/15 border-sky-400/40 text-sky-300",
         btnStyle: "bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 shadow-[0_0_26px_rgba(41,182,246,0.55)] hover:brightness-110",
         dotColor: "bg-sky-400 shadow-[0_0_10px_#29b6f6]",
         iaTextClass: "text-sky-400",
@@ -624,11 +698,12 @@
         fallbackEmoji: "🏀",
         cta: "PRÓXIMAMENTE 🏀",
         active: false,
-        hex: "#ff6d00",
+        ambientBg: "radial-gradient(circle at 50% 45%, rgba(255, 109, 0, 0.18) 0%, transparent 65%)",
+        cardBg: "linear-gradient(160deg, rgba(44, 25, 14, 0.92) 0%, rgba(15, 21, 34, 0.96) 100%)",
         borderGlow: "border-orange-400/70 shadow-[0_0_45px_rgba(255,109,0,0.26)]",
         badgeStyle: "border-orange-400/50 bg-orange-500/15 text-orange-300",
         mascotGlow: "drop-shadow-[0_0_24px_rgba(255,109,0,0.65)]",
-        statBox: "bg-orange-500/10 border-orange-400/35 text-orange-400",
+        statBox: "bg-orange-500/15 border-orange-400/40 text-orange-300",
         btnStyle: "bg-gradient-to-r from-orange-500/45 to-amber-500/45 text-orange-200 cursor-not-allowed",
         dotColor: "bg-orange-400 shadow-[0_0_10px_#ff6d00]",
         iaTextClass: "text-orange-400",
@@ -643,11 +718,12 @@
         fallbackEmoji: "⚾",
         cta: "PRÓXIMAMENTE ⚾",
         active: false,
-        hex: "#facc15",
+        ambientBg: "radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.18) 0%, transparent 65%)",
+        cardBg: "linear-gradient(160deg, rgba(42, 37, 14, 0.92) 0%, rgba(15, 21, 34, 0.96) 100%)",
         borderGlow: "border-yellow-400/70 shadow-[0_0_45px_rgba(250,204,21,0.26)]",
         badgeStyle: "border-yellow-400/50 bg-yellow-400/15 text-yellow-200",
         mascotGlow: "drop-shadow-[0_0_24px_rgba(250,204,21,0.65)]",
-        statBox: "bg-yellow-400/10 border-yellow-400/35 text-yellow-300",
+        statBox: "bg-yellow-400/15 border-yellow-400/40 text-yellow-200",
         btnStyle: "bg-gradient-to-r from-yellow-400/45 to-amber-300/45 text-yellow-100 cursor-not-allowed",
         dotColor: "bg-yellow-400 shadow-[0_0_10px_#facc15]",
         iaTextClass: "text-yellow-300",
@@ -677,7 +753,6 @@
       renderCarouselCard();
     }
 
-    // Soporte táctil Swipe horizontal con el dedo en celular
     let touchStartX = 0;
     const touchZone = document.getElementById("carousel-touch-zone");
     touchZone.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
@@ -692,48 +767,54 @@
     function renderCarouselCard() {
       const c = SPORT_CARDS[carouselIndex];
       document.getElementById("hub-ia-accent").className = `${c.iaTextClass} transition-colors duration-300`;
+      document.getElementById("hub-ambient-glow").style.background = c.ambientBg;
 
       touchZone.innerHTML = `
-        <div class="rounded-3xl bg-[#0a0f14] border-2 ${c.borderGlow} p-7 sm:p-9 transition-all duration-300">
-          <div class="text-center">
-            <span class="inline-block rounded-full border ${c.badgeStyle} px-4 py-1 text-[11px] font-extrabold tracking-widest uppercase">${c.league}</span>
-            <h2 class="text-3xl sm:text-4xl font-black text-white mt-2.5">${c.title}</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">${c.desc}</p>
+        <div style="background: ${c.cardBg}" class="relative overflow-hidden rounded-3xl border-2 ${c.borderGlow} p-7 sm:p-9 transition-all duration-300">
+          <!-- MARCA DE AGUA DE LA CANCHA DEL DEPORTE EN EL FONDO -->
+          <div class="pointer-events-none absolute inset-0 flex items-center justify-center p-3">
+            ${COURT_WATERMARKS[c.id] || ""}
           </div>
 
-          <div class="my-6 grid grid-cols-1 sm:grid-cols-2 items-center gap-5">
+          <div class="relative z-10 text-center">
+            <span class="inline-block rounded-full border ${c.badgeStyle} px-4 py-1 text-[11px] font-extrabold tracking-widest uppercase backdrop-blur-sm">${c.league}</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white mt-2.5 drop-shadow">${c.title}</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">${c.desc}</p>
+          </div>
+
+          <div class="relative z-10 my-6 grid grid-cols-1 sm:grid-cols-2 items-center gap-5">
             <div class="h-52 sm:h-60 flex items-center justify-center">
               <img src="${c.mascot}" alt="${c.title}" class="h-full w-full object-contain ${c.mascotGlow} transition-transform duration-300 hover:scale-105" onerror="this.outerHTML='<div class=\'text-7xl\'>${c.fallbackEmoji}</div>'">
             </div>
 
             <div class="grid grid-cols-2 gap-3 text-center">
-              <div class="rounded-2xl bg-[#0f1620] border border-white/10 p-3.5">
+              <div class="rounded-2xl bg-[#0d1424]/85 backdrop-blur-sm border border-white/10 p-3.5">
                 <div class="mono text-[10px] text-slate-400">MOTOR</div>
-                <div class="mono text-base font-black text-white mt-0.5">${c.modelTag}</div>
+                <div class="mono text-xs sm:text-sm font-black text-white mt-0.5">${c.modelTag}</div>
               </div>
-              <div class="rounded-2xl bg-[#0f1620] border border-white/10 p-3.5">
+              <div class="rounded-2xl bg-[#0d1424]/85 backdrop-blur-sm border border-white/10 p-3.5">
                 <div class="mono text-[10px] text-slate-400">MONTE CARLO</div>
-                <div class="mono text-base font-black text-white mt-0.5">25,000</div>
+                <div class="mono text-xs sm:text-sm font-black text-white mt-0.5">25,000</div>
               </div>
-              <div class="rounded-2xl border ${c.statBox} p-3.5">
+              <div class="rounded-2xl backdrop-blur-sm border ${c.statBox} p-3.5">
                 <div class="mono text-[10px] opacity-85">EQUIPOS</div>
-                <div class="mono text-base font-black mt-0.5">${c.active ? '32' : '30'}</div>
+                <div class="mono text-sm sm:text-base font-black mt-0.5">${c.active ? '32' : '30'}</div>
               </div>
-              <div class="rounded-2xl bg-[#0f1620] border border-white/10 p-3.5">
+              <div class="rounded-2xl bg-[#0d1424]/85 backdrop-blur-sm border border-white/10 p-3.5">
                 <div class="mono text-[10px] text-slate-400">ESTADO</div>
-                <div class="mono text-sm font-black mt-0.5 ${c.active ? 'text-white' : 'text-slate-400'}">${c.active ? 'EN VIVO' : 'PRONTO'}</div>
+                <div class="mono text-xs sm:text-sm font-black mt-0.5 ${c.active ? 'text-white' : 'text-slate-400'}">${c.active ? 'EN VIVO' : 'PRONTO'}</div>
               </div>
             </div>
           </div>
 
-          <button ${c.active ? `onclick="enterSport('${c.id}')"` : 'disabled'} class="w-full rounded-full ${c.btnStyle} py-4 text-xs sm:text-sm font-black tracking-wider uppercase transition">
+          <button ${c.active ? `onclick="enterSport('${c.id}')"` : 'disabled'} class="relative z-10 w-full rounded-full ${c.btnStyle} py-4 text-xs sm:text-sm font-black tracking-wider uppercase transition">
             ${c.cta}
           </button>
         </div>
       `;
 
       document.getElementById("carousel-dots").innerHTML = SPORT_CARDS.map((item, idx) => `
-        <button onclick="goToSportCard(${idx})" class="h-2.5 rounded-full transition-all duration-300 ${idx === carouselIndex ? `w-8 ${item.dotColor}` : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>
+        <button onclick="goToSportCard(${idx})" class="h-2.5 rounded-full transition-all duration-300 ${idx === carouselIndex ? `w-8 ${item.dotColor}` : 'w-2.5 bg-slate-600 hover:bg-slate-400'}"></button>
       `).join("");
     }
 
@@ -781,14 +862,25 @@
     }
 
     async function loadSportDashboard(sport) {
+      if (sportData[sport]?.ready) {
+        document.getElementById("loading-banner").classList.add("hidden");
+        document.getElementById("view-partidos").classList.remove("hidden");
+        renderWorkspace();
+        return;
+      }
       try {
         const res = await fetch(`${API_BASE}/api/${sport}/dashboard`);
-        sportData[sport] = await res.json();
+        const json = await res.json();
+        if (json.ready === false) {
+          setTimeout(() => loadSportDashboard(sport), 3000);
+          return;
+        }
+        sportData[sport] = json;
         document.getElementById("loading-banner").classList.add("hidden");
         document.getElementById("view-partidos").classList.remove("hidden");
         renderWorkspace();
       } catch (e) {
-        setTimeout(() => loadSportDashboard(sport), 8000);
+        setTimeout(() => loadSportDashboard(sport), 4000);
       }
     }
 
@@ -798,6 +890,7 @@
       btn.disabled = true;
       try {
         await fetch(`${API_BASE}/api/${activeSport}/recalibrate`, { method: "POST" });
+        sportData[activeSport] = null;
         await loadSportDashboard(activeSport);
       } finally {
         btn.textContent = "⚡ Recalibrar Modelo";
@@ -809,12 +902,12 @@
       document.querySelectorAll("main > section").forEach(sec => sec.classList.add("hidden"));
       document.querySelectorAll(".nav-pill").forEach(btn => {
         btn.classList.remove("lmp-pill-active");
-        btn.classList.add("text-slate-400");
+        btn.classList.add("text-slate-300");
       });
       document.getElementById(`view-${tab}`).classList.remove("hidden");
       const active = document.getElementById(`tab-${tab}`);
       active.classList.add("lmp-pill-active");
-      active.classList.remove("text-slate-400");
+      active.classList.remove("text-slate-300");
     }
 
     function getLogo(abbr) {
@@ -888,19 +981,19 @@
       const badgeBg = isOrange ? "bg-orange-500/15 text-orange-300" : "bg-neon-soft text-neon-bright";
 
       return `
-        <button onclick="toggleParlayDrawer('${drawerId}')" class="w-full px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:bg-white/[0.02] transition">
+        <button onclick="toggleParlayDrawer('${drawerId}')" class="w-full px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:bg-white/[0.03] transition">
           <div class="flex items-center gap-3">
             <span class="rounded-full ${pillBg} px-3 py-0.5 text-[10px] font-black text-slate-950 uppercase tracking-wider">${icon} ${parlay.count} PICKS</span>
             <span class="text-xs sm:text-sm font-black tracking-wide ${titleClass} uppercase">${parlay.name}</span>
           </div>
           <div class="flex items-center gap-4">
-            <span class="mono text-xs text-slate-300">Prob. Combinada: <strong class="${titleClass}">${parlay.combined_prob}%</strong> · Momio Justo: <strong class="text-white">${parlay.fair_american}</strong></span>
+            <span class="mono text-xs text-slate-200">Prob. Combinada: <strong class="${titleClass}">${parlay.combined_prob}%</strong> · Momio Justo: <strong class="text-white">${parlay.fair_american}</strong></span>
             <span id="${drawerId}-arrow" class="mono text-[11px] font-extrabold ${titleClass}">▾ DESPLEGAR</span>
           </div>
         </button>
-        <div id="${drawerId}-body" class="hidden border-t border-white/10 px-5 py-4 bg-[#070a10] space-y-2.5">
+        <div id="${drawerId}-body" class="hidden border-t border-white/10 px-5 py-4 bg-[#0b1220] space-y-2.5">
           ${parlay.legs.map((l, i) => `
-            <div onclick="triggerGameAnalysis('${l.away_team}', '${l.home_team}', null, true)" class="cursor-pointer rounded-xl bg-[#0c111a] ${hoverBorder} border border-white/10 px-4 py-2.5 flex items-center justify-between gap-3 transition">
+            <div onclick="triggerGameAnalysis('${l.away_team}', '${l.home_team}', null, true)" class="cursor-pointer rounded-xl bg-[#111b2e] ${hoverBorder} border border-white/10 px-4 py-2.5 flex items-center justify-between gap-3 transition">
               <div class="flex items-center gap-3">
                 <span class="mono text-xs font-black ${titleClass}">#${i+1}</span>
                 <img src="${l.home_logo}" class="h-6 w-6 object-contain">
@@ -951,20 +1044,20 @@
 
       const prefix = activeSport === "nhl" ? "NHL" : `S${games[0].week}`;
       let html = `
-        <button onclick="setDayFilter('ALL')" class="rounded-full border px-3 py-1 text-[11px] font-extrabold uppercase transition ${selectedFilter === 'ALL' ? 'lmp-pill-active' : 'bg-[#0a0d12] border-white/10 text-slate-300 hover:border-neon'}">
+        <button onclick="setDayFilter('ALL')" class="rounded-full border px-3 py-1 text-[11px] font-extrabold uppercase transition ${selectedFilter === 'ALL' ? 'lmp-pill-active' : 'bg-[#11192b] border-white/10 text-slate-200 hover:border-neon'}">
           PRÓX · ${prefix} · ${games.length}
         </button>
       `;
       Object.entries(daysMap).forEach(([day, count]) => {
         const active = selectedFilter === day;
         html += `
-          <button onclick="setDayFilter('${day}')" class="rounded-full border px-3 py-1 text-[11px] font-extrabold uppercase transition ${active ? 'lmp-pill-active' : 'bg-[#0a0d12] border-white/10 text-slate-300 hover:border-neon'}">
+          <button onclick="setDayFilter('${day}')" class="rounded-full border px-3 py-1 text-[11px] font-extrabold uppercase transition ${active ? 'lmp-pill-active' : 'bg-[#11192b] border-white/10 text-slate-200 hover:border-neon'}">
             ${day} · ${count}
           </button>
         `;
       });
       html += `
-        <button onclick="switchTab('auditoria')" class="rounded-full border border-white/10 bg-[#0a0d12] hover:border-neon px-3 py-1 text-[11px] font-extrabold text-slate-300 uppercase transition">
+        <button onclick="switchTab('auditoria')" class="rounded-full border border-white/10 bg-[#11192b] hover:border-neon px-3 py-1 text-[11px] font-extrabold text-slate-200 uppercase transition">
           AUDITORÍA POR JORNADA
         </button>
       `;
@@ -991,13 +1084,13 @@
       rankList.innerHTML = games.map(g => {
         const tag = activeSport === "nhl" ? formatDayCompact(g.kickoff) : `S${g.week}`;
         return `
-          <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="cursor-pointer rounded-xl bg-[#0e131b] hover:bg-[#131a26] border border-white/5 hover:border-neon px-4 py-3 flex items-center justify-between gap-3 transition">
+          <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="cursor-pointer rounded-xl bg-[#131d31] hover:bg-[#18253e] border border-white/5 hover:border-neon px-4 py-3 flex items-center justify-between gap-3 transition">
             <div>
               <div class="flex items-center gap-2">
                 <span class="text-xs sm:text-sm font-black text-white">${g.home_team} vs ${g.away_team}</span>
                 <span class="mono text-[11px] font-extrabold text-neon">${tag}</span>
               </div>
-              <div class="text-[10px] font-semibold tracking-wider text-slate-400 uppercase mt-0.5">
+              <div class="text-[10px] font-semibold tracking-wider text-slate-300 uppercase mt-0.5">
                 ${g.best_pick.market} · PROYECCIÓN MONTE CARLO 25,000 SIMULACIONES
               </div>
             </div>
@@ -1027,7 +1120,7 @@
                   <img src="${g.home_logo}" class="h-8 w-8 object-contain" onerror="this.style.display='none'">
                   <div>
                     <div class="text-sm font-black text-white leading-tight">${g.home_team}</div>
-                    <div class="mono text-[10px] text-slate-400">LOCAL · ${s.prob_home_win}%</div>
+                    <div class="mono text-[10px] text-slate-300">LOCAL · ${s.prob_home_win}%</div>
                   </div>
                 </div>
                 <div class="text-center">
@@ -1037,16 +1130,16 @@
                 <div class="flex items-center gap-2.5 text-right">
                   <div>
                     <div class="text-sm font-black text-white leading-tight">${g.away_team}</div>
-                    <div class="mono text-[10px] text-slate-400">VISITA · ${s.prob_away_win}%</div>
+                    <div class="mono text-[10px] text-slate-300">VISITA · ${s.prob_away_win}%</div>
                   </div>
                   <img src="${g.away_logo}" class="h-8 w-8 object-contain" onerror="this.style.display='none'">
                 </div>
               </div>
-              <div class="mono flex items-center justify-between text-[11px] text-slate-400 mb-2.5">
+              <div class="mono flex items-center justify-between text-[11px] text-slate-300 mb-2.5">
                 <span>${formatDayCompact(g.kickoff)} · ${formatCDMX(g.kickoff)}</span>
                 <span>Proy <strong class="text-white">${projStr}</strong></span>
               </div>
-              <div class="mono rounded-lg bg-[#050608] border border-white/5 px-3 py-2 flex items-center justify-between text-[11px] text-slate-300 mb-3">
+              <div class="mono rounded-lg bg-[#0b1220] border border-white/10 px-3 py-2 flex items-center justify-between text-[11px] text-slate-200 mb-3">
                 ${lineStr}
               </div>
               <div class="lmp-pick-box rounded-xl p-3.5 mb-3">
@@ -1057,7 +1150,7 @@
                 </div>
               </div>
             </div>
-            <button onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="w-full rounded-xl border border-white/10 bg-[#0d1118] hover:border-neon hover:bg-neon-soft py-2.5 text-[11px] font-extrabold tracking-widest text-neon uppercase transition">ANALIZAR ▸</button>
+            <button onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="w-full rounded-xl border border-white/10 bg-[#121c30] hover:border-neon hover:bg-neon-soft py-2.5 text-[11px] font-extrabold tracking-widest text-neon uppercase transition">ANALIZAR ▸</button>
           </div>
         `;
       }).join("");
@@ -1325,12 +1418,12 @@
       const aInj = sim.away_injuries_top?.length ? sim.away_injuries_top.join(", ") : "Sin bajas confirmadas";
 
       document.getElementById("rep-context-box").innerHTML = isNhl ? `
-        <div class="text-slate-200">🏒 <strong>Bajas ${hObj.name}:</strong> <span class="text-slate-400">${hInj}</span> ${sim.home_b2b ? '<span class="text-rose-400 font-bold">(⚠️ Back-to-Back hoy)</span>' : ''}</div>
-        <div class="text-slate-200">🏒 <strong>Bajas ${aObj.name}:</strong> <span class="text-slate-400">${aInj}</span> ${sim.away_b2b ? '<span class="text-rose-400 font-bold">(⚠️ Back-to-Back hoy)</span>' : ''}</div>
+        <div class="text-slate-200">🏒 <strong>Bajas ${hObj.name}:</strong> <span class="text-slate-300">${hInj}</span> ${sim.home_b2b ? '<span class="text-rose-400 font-bold">(⚠️ Back-to-Back hoy)</span>' : ''}</div>
+        <div class="text-slate-200">🏒 <strong>Bajas ${aObj.name}:</strong> <span class="text-slate-300">${aInj}</span> ${sim.away_b2b ? '<span class="text-rose-400 font-bold">(⚠️ Back-to-Back hoy)</span>' : ''}</div>
         <div class="text-neon">🥅 <strong>Porteros & xG:</strong> ${home} (xGF ${hObj.xgf_pg} · SV% ${hObj.sv_pct}) vs ${away} (xGF ${aObj.xgf_pg} · SV% ${aObj.sv_pct})</div>
       ` : `
-        <div class="text-slate-200">🏈 <strong>Bajas ${hObj.name}:</strong> <span class="text-slate-400">${hInj} (-${sim.home_injury_pts} pts)</span></div>
-        <div class="text-slate-200">🏈 <strong>Bajas ${aObj.name}:</strong> <span class="text-slate-400">${aInj} (-${sim.away_injury_pts} pts)</span></div>
+        <div class="text-slate-200">🏈 <strong>Bajas ${hObj.name}:</strong> <span class="text-slate-300">${hInj} (-${sim.home_injury_pts} pts)</span></div>
+        <div class="text-slate-200">🏈 <strong>Bajas ${aObj.name}:</strong> <span class="text-slate-300">${aInj} (-${sim.away_injury_pts} pts)</span></div>
         <div class="text-amber-400">🏟️ <strong>Clima Estadio:</strong> ${sim.weather.roof} · ${sim.weather.temp_c}°C · Viento ${sim.weather.wind_kmh} km/h</div>
       `;
 
@@ -1340,7 +1433,7 @@
       document.getElementById("rep-markets-rows").innerHTML = markets.map((m, idx) => {
         if (m.prob > safestMarket.prob) safestMarket = m;
         const fairOdds = (100 / Math.max(m.prob, 1)).toFixed(2);
-        let badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono rounded-full border border-white/15 bg-[#0e131b] hover:border-neon px-3.5 py-1 text-[11px] font-bold text-slate-300 transition">justa ${fairOdds}</button>`;
+        let badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono rounded-full border border-white/15 bg-[#121c30] hover:border-neon px-3.5 py-1 text-[11px] font-bold text-slate-200 transition">justa ${fairOdds}</button>`;
         let subLine = `Cuota justa: <strong class="text-white">${fairOdds}</strong>`;
 
         if (m.casinoOdds) {
@@ -1350,14 +1443,14 @@
 
           if (ev >= 8.0) badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono elite-glow rounded-full px-3.5 py-1 text-[11px] font-black">ELITE BET 💎 (+${ev.toFixed(1)}% EV)</button>`;
           else if (ev > 0) badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono rounded-full border border-neon bg-neon-soft px-3.5 py-1 text-[11px] font-extrabold text-neon-bright">VALUE BET ✅ (+${ev.toFixed(1)}% EV)</button>`;
-          else badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono rounded-full border border-white/10 bg-[#0e131b] px-3.5 py-1 text-[11px] font-bold text-slate-400">NO BET / PASAR ⛔ (${ev.toFixed(1)}% EV)</button>`;
+          else badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono rounded-full border border-white/10 bg-[#121c30] px-3.5 py-1 text-[11px] font-bold text-slate-400">NO BET / PASAR ⛔ (${ev.toFixed(1)}% EV)</button>`;
         }
 
         return `
           <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="sm:w-5/12">
               <div class="text-xs sm:text-sm font-black text-white">${m.label}</div>
-              <div class="mono text-[11px] text-slate-400 mt-0.5">${subLine}</div>
+              <div class="mono text-[11px] text-slate-300 mt-0.5">${subLine}</div>
             </div>
             <div class="sm:w-4/12 flex items-center gap-3">
               <div class="h-2 flex-1 rounded-full bg-slate-900 overflow-hidden">
@@ -1375,7 +1468,7 @@
         <div>
           <div class="mono text-[10px] font-extrabold text-neon uppercase mb-1">🛡️ APUESTA MÁS SEGURA</div>
           <div class="text-base font-black text-white">${safestMarket.label}</div>
-          <div class="mono text-[11px] text-slate-400 mt-1">Cuota mínima recomendada: @${safestFair}</div>
+          <div class="mono text-[11px] text-slate-300 mt-1">Cuota mínima recomendada: @${safestFair}</div>
         </div>
         <div class="mono text-2xl font-black text-neon-bright">${safestMarket.prob}%</div>
       `;
@@ -1384,13 +1477,13 @@
         <div>
           <div class="mono text-[10px] font-extrabold text-neon uppercase mb-1">💎 MEJOR VALOR EN TU CASINO</div>
           <div class="text-base font-black text-white">${bestEvMarket.label}</div>
-          <div class="mono text-[11px] text-slate-400 mt-1">Prob: ${bestEvMarket.prob}% · Cuota: @${bestEvMarket.casinoOdds.toFixed(2)}</div>
+          <div class="mono text-[11px] text-slate-300 mt-1">Prob: ${bestEvMarket.prob}% · Cuota: @${bestEvMarket.casinoOdds.toFixed(2)}</div>
         </div>
         <div class="mono text-2xl font-black text-neon-bright">+${bestEvMarket.ev.toFixed(1)}% EV</div>
       ` : `
         <div>
           <div class="mono text-[10px] font-extrabold text-amber-400 uppercase mb-1">💡 DETECTA VALOR (+EV)</div>
-          <div class="text-xs text-slate-400 mt-1">Haz clic en cualquier botón <strong class="text-white">justa X.XX</strong> arriba para ingresar tus momios y detectar <strong class="text-neon">ELITE BET 💎</strong> o <strong class="text-neon-bright">VALUE BET ✅</strong>.</div>
+          <div class="text-xs text-slate-300 mt-1">Haz clic en cualquier botón <strong class="text-white">justa X.XX</strong> arriba para ingresar tus momios y detectar <strong class="text-neon">ELITE BET 💎</strong> o <strong class="text-neon-bright">VALUE BET ✅</strong>.</div>
         </div>
       `;
 
@@ -1399,7 +1492,7 @@
         : `Números Clave: 3 (${sim.key_numbers.margin_3_pct}%) · 7 (${sim.key_numbers.margin_7_pct}%)`;
 
       document.getElementById("rep-exact-scores").innerHTML = (sim.top_scores || []).map(sc => `
-        <span class="mono rounded-lg border border-neon bg-[#0e131b] px-3 py-1.5 text-xs font-bold text-neon">${sc.score} <span class="text-slate-400">(${sc.pct}%)</span></span>
+        <span class="mono rounded-lg border border-neon bg-[#121c30] px-3 py-1.5 text-xs font-bold text-neon">${sc.score} <span class="text-slate-300">(${sc.pct}%)</span></span>
       `).join("");
     }
 
@@ -1418,7 +1511,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5 mb-2.5">
             <div>
               <span class="text-xs font-black ${accentText} uppercase">${icon} ${parlay.name}</span>
-              <div class="mono text-[10px] text-slate-400">Prob. Combinada: ${parlay.combined_prob}% · Momio Justo: ${parlay.fair_american}</div>
+              <div class="mono text-[10px] text-slate-300">Prob. Combinada: ${parlay.combined_prob}% · Momio Justo: ${parlay.fair_american}</div>
             </div>
             ${statusBadge}
           </div>
@@ -1426,7 +1519,7 @@
             ${parlay.legs.map(l => {
               const legIcon = l.status === "WIN" ? `<span class="text-emerald-400 font-black">✓ ${l.final_score}</span>`
                 : l.status === "LOSS" ? `<span class="text-rose-400 font-black">✗ ${l.final_score}</span>`
-                : `<span class="text-slate-400">⏳</span>`;
+                : `<span class="text-slate-300">⏳</span>`;
               return `
                 <div class="flex items-center justify-between text-xs py-1.5 border-b border-white/5 last:border-0">
                   <div class="flex items-center gap-2">
@@ -1435,7 +1528,7 @@
                     <span class="text-slate-400">·</span>
                     <span class="font-extrabold ${accentText}">${l.pick_label}</span>
                   </div>
-                  <div class="mono text-[11px] flex items-center gap-2"><span class="text-slate-400">(${l.prob}%)</span>${legIcon}</div>
+                  <div class="mono text-[11px] flex items-center gap-2"><span class="text-slate-300">(${l.prob}%)</span>${legIcon}</div>
                 </div>
               `;
             }).join("")}
@@ -1472,7 +1565,7 @@
             <div class="lmp-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <span class="rounded-full bg-neon-solid px-3.5 py-1 text-xs font-black text-slate-950 uppercase">${title}</span>
-                <span class="mono rounded-full border border-white/15 bg-white/5 px-3 py-0.5 text-[10px] font-bold text-slate-300">${tag}</span>
+                <span class="mono rounded-full border border-white/15 bg-white/5 px-3 py-0.5 text-[10px] font-bold text-slate-200">${tag}</span>
               </div>
               ${headerRight}
             </div>
@@ -1491,15 +1584,15 @@
                 else if (g.audit_status === "LOSS") { borderC = "border-rose-500/45"; stTag = `<span class="mono text-[11px] font-extrabold text-rose-400">✗ FALLADO (${g.home_score}–${g.away_score})</span>`; }
 
                 return `
-                  <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, false)" class="cursor-pointer rounded-2xl bg-[#0a0d12] border ${borderC} p-4 hover:border-neon transition">
+                  <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, false)" class="cursor-pointer rounded-2xl bg-[#101829] border ${borderC} p-4 hover:border-neon transition">
                     <div class="flex items-center justify-between mb-3">
-                      <div class="flex items-center gap-2"><img src="${g.home_logo}" class="h-7 w-7 object-contain"><div><div class="text-xs font-black text-white">${g.home_team}</div><div class="mono text-[9px] text-slate-400">LOCAL</div></div></div>
+                      <div class="flex items-center gap-2"><img src="${g.home_logo}" class="h-7 w-7 object-contain"><div><div class="text-xs font-black text-white">${g.home_team}</div><div class="mono text-[9px] text-slate-300">LOCAL</div></div></div>
                       <div class="h-3 w-3 rounded-full border-2 border-neon"></div>
-                      <div class="flex items-center gap-2 text-right"><div><div class="text-xs font-black text-white">${g.away_team}</div><div class="mono text-[9px] text-slate-400">VISITA</div></div><img src="${g.away_logo}" class="h-7 w-7 object-contain"></div>
+                      <div class="flex items-center gap-2 text-right"><div><div class="text-xs font-black text-white">${g.away_team}</div><div class="mono text-[9px] text-slate-300">VISITA</div></div><img src="${g.away_logo}" class="h-7 w-7 object-contain"></div>
                     </div>
-                    <div class="mono flex justify-between text-[10px] text-slate-400 mb-2.5"><span>${formatDayCompact(g.kickoff)}</span><span>Proy ${proj}</span></div>
+                    <div class="mono flex justify-between text-[10px] text-slate-300 mb-2.5"><span>${formatDayCompact(g.kickoff)}</span><span>Proy ${proj}</span></div>
                     <div class="lmp-pick-box rounded-xl p-3">
-                      <div class="mono flex justify-between text-[10px] mb-1"><span class="font-extrabold text-neon">PICK (${bp.prob}%)</span><span class="text-slate-400">${g.status === 'post' ? 'FINAL' : 'PRE-JUEGO'}</span></div>
+                      <div class="mono flex justify-between text-[10px] mb-1"><span class="font-extrabold text-neon">PICK (${bp.prob}%)</span><span class="text-slate-300">${g.status === 'post' ? 'FINAL' : 'PRE-JUEGO'}</span></div>
                       <div class="flex items-center justify-between gap-2"><span class="text-xs font-black text-white">${bp.label}</span>${stTag}</div>
                     </div>
                   </div>
@@ -1514,7 +1607,7 @@
       document.getElementById("calibration-table").innerHTML = logs.map(l => `
         <tr>
           <td class="py-2.5 px-3 font-extrabold text-neon">${l.version}</td>
-          <td class="py-2.5 px-3 text-slate-300">${new Date(l.timestamp).toLocaleString("es-MX")}</td>
+          <td class="py-2.5 px-3 text-slate-200">${new Date(l.timestamp).toLocaleString("es-MX")}</td>
           <td class="py-2.5 px-3 text-white">${Math.round(l.w_struct*100)}%</td>
           <td class="py-2.5 px-3 text-neon-bright">${Math.round(l.w_ml*100)}%</td>
           <td class="py-2.5 px-3 font-bold text-white">${l.spread_mae}</td>
@@ -1527,7 +1620,7 @@
       document.getElementById("news-list").innerHTML = (data.news || []).map(n => `
         <a href="${n.link}" target="_blank" class="lmp-card block rounded-2xl p-4">
           <h3 class="text-sm font-black text-white mb-1">${n.headline}</h3>
-          <p class="text-xs text-slate-400 line-clamp-2">${n.description || ""}</p>
+          <p class="text-xs text-slate-300 line-clamp-2">${n.description || ""}</p>
         </a>
       `).join("");
 
@@ -1536,7 +1629,7 @@
       allInj.sort((a, b) => b.impact_pts - a.impact_pts);
 
       document.getElementById("injuries-list").innerHTML = allInj.slice(0, 40).map(i => `
-        <div class="rounded-xl bg-[#050608] border border-white/5 px-3 py-2.5 flex items-center justify-between">
+        <div class="rounded-xl bg-[#0c1322] border border-white/10 px-3 py-2.5 flex items-center justify-between">
           <div>
             <div class="flex items-center gap-2"><span class="mono rounded bg-neon-soft px-1.5 py-0.5 text-[10px] font-extrabold text-neon">${i.team}</span><span class="text-xs font-bold text-white">${i.player} (${i.pos})</span></div>
             <span class="mono text-[10px] text-rose-400">${i.status}</span>
@@ -1554,8 +1647,8 @@
       if (activeSport === "nhl") {
         head.innerHTML = `<tr><th class="py-3.5 px-4">POS · EQUIPO</th><th class="py-3.5 px-3 text-center">RÉCORD</th><th class="py-3.5 px-3 text-center">GF/J</th><th class="py-3.5 px-3 text-center">GC/J</th><th class="py-3.5 px-3 text-center">xGF/J</th><th class="py-3.5 px-3 text-center">SV%</th><th class="py-3.5 px-3 text-center">PP% / PK%</th><th class="py-3.5 px-3 text-center">ELO</th><th class="py-3.5 px-4 text-right">PYTH %</th></tr>`;
         body.innerHTML = teams.map((t, idx) => `
-          <tr class="hover:bg-white/[0.03] transition">
-            <td class="py-3 px-4"><div class="flex items-center gap-3"><span class="mono w-5 text-xs font-bold text-slate-500">${idx+1}</span><img src="${getLogo(t.abbr)}" class="h-6 w-6 object-contain"><span class="font-black text-white">${t.abbr}</span><span class="text-slate-400 hidden sm:inline">${t.name}</span></div></td>
+          <tr class="hover:bg-white/[0.04] transition">
+            <td class="py-3 px-4"><div class="flex items-center gap-3"><span class="mono w-5 text-xs font-bold text-slate-400">${idx+1}</span><img src="${getLogo(t.abbr)}" class="h-6 w-6 object-contain"><span class="font-black text-white">${t.abbr}</span><span class="text-slate-300 hidden sm:inline">${t.name}</span></div></td>
             <td class="mono py-3 px-3 text-center font-bold text-slate-200">${t.record}</td>
             <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.gf_pg}</span></td>
             <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.ga_pg}</span></td>
@@ -1569,14 +1662,14 @@
       } else {
         head.innerHTML = `<tr><th class="py-3.5 px-4">POS · EQUIPO</th><th class="py-3.5 px-3 text-center">RÉCORD</th><th class="py-3.5 px-3 text-center">PF/J</th><th class="py-3.5 px-3 text-center">PC/J</th><th class="py-3.5 px-3 text-center">OFF EPA</th><th class="py-3.5 px-3 text-center">DEF EPA</th><th class="py-3.5 px-3">QB TITULAR</th><th class="py-3.5 px-3 text-center">ELO</th><th class="py-3.5 px-4 text-right">PYTH %</th></tr>`;
         body.innerHTML = teams.map((t, idx) => `
-          <tr class="hover:bg-white/[0.03] transition">
-            <td class="py-3 px-4"><div class="flex items-center gap-3"><span class="mono w-5 text-xs font-bold text-slate-500">${idx+1}</span><img src="${getLogo(t.abbr)}" class="h-6 w-6 object-contain"><span class="font-black text-white">${t.abbr}</span><span class="text-slate-400 hidden sm:inline">${t.name}</span></div></td>
+          <tr class="hover:bg-white/[0.04] transition">
+            <td class="py-3 px-4"><div class="flex items-center gap-3"><span class="mono w-5 text-xs font-bold text-slate-400">${idx+1}</span><img src="${getLogo(t.abbr)}" class="h-6 w-6 object-contain"><span class="font-black text-white">${t.abbr}</span><span class="text-slate-300 hidden sm:inline">${t.name}</span></div></td>
             <td class="mono py-3 px-3 text-center font-bold text-slate-200">${t.record}</td>
             <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.pf_pg}</span></td>
             <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.pa_pg}</span></td>
             <td class="mono py-3 px-3 text-center font-bold ${t.off_epa >= 0 ? 'text-neon' : 'text-rose-400'}">${t.off_epa >= 0 ? '+' : ''}${t.off_epa}</td>
             <td class="mono py-3 px-3 text-center font-bold ${t.def_epa <= 0 ? 'text-neon' : 'text-rose-400'}">${t.def_epa >= 0 ? '+' : ''}${t.def_epa}</td>
-            <td class="py-3 px-3 text-xs font-semibold text-slate-300">${t.qb_name}</td>
+            <td class="py-3 px-3 text-xs font-semibold text-slate-200">${t.qb_name}</td>
             <td class="mono py-3 px-3 text-center font-black text-neon-bright">${t.elo}</td>
             <td class="mono py-3 px-4 text-right font-extrabold text-white">${t.pyth_pct}%</td>
           </tr>
