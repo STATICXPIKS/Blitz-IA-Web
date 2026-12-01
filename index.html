@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLITZ-IA · Modelos Cuantitativos NFL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #06090f;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(9, 14, 26, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.14);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+    }
+    .neon-green {
+      color: #10b981;
+      text-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+    }
+    .neon-border {
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.12);
+    }
+    .tab-active {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.12));
+      border-color: #10b981;
+      color: #34d399;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #06090f; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- PANTALLA DE BLOQUEO (MISMO ESTILO LA MAÑA PICKS) -->
+  <div id="lock-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#05080e] px-4">
+    <div class="glass-card neon-border w-full max-w-sm rounded-2xl p-8 text-center">
+      <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-3xl">
+        🏈
+      </div>
+      <div class="mono text-xs tracking-widest text-emerald-400 uppercase mb-1">LA MAÑA PICKS · GRIDIRON DIVISION</div>
+      <h1 class="text-2xl font-black tracking-tight text-white mb-1">BLITZ-IA</h1>
+      <p class="text-xs text-slate-400 mb-6">INGRESA CÓDIGO DE ACCESO (PIN: 2026)</p>
+
+      <div id="pin-dots" class="mb-4 flex justify-center gap-3">
+        <span class="h-3 w-3 rounded-full bg-slate-800 border border-slate-600 transition-all"></span>
+        <span class="h-3 w-3 rounded-full bg-slate-800 border border-slate-600 transition-all"></span>
+        <span class="h-3 w-3 rounded-full bg-slate-800 border border-slate-600 transition-all"></span>
+        <span class="h-3 w-3 rounded-full bg-slate-800 border border-slate-600 transition-all"></span>
+      </div>
+      <p id="pin-error" class="h-5 text-xs font-bold text-rose-500 opacity-0 transition-opacity mb-2">CÓDIGO INCORRECTO</p>
+
+      <div class="grid grid-cols-3 gap-2.5 max-w-[240px] mx-auto">
+        <button onclick="pressPin('1')" class="h-12 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 font-bold text-lg text-white active:scale-95 transition">1</button>
+        <button onclick="pressPin('2')" class="h-12 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 font-bold text-lg text-white active:scale-95 transition">2</button>
+        <button onclick="pressPin('3')" class="h-12 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 font-bold text-lg text-white active:scale-95 transition">3</button>
+        <button onclick="pressPin('4')" class="h-12 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 font-bold text-lg text-white active:scale-95 transition">4</button>
+        <button onclick="pressPin('5')" class="h-12 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 font-bold text-lg text-white active:scale-95 transition">5</button>
+        <button onclick="pressPin('6')" class="h-12 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 font-bold text-lg text-white active:scale-95 transition">6</button>
+        <button onclick="pressPin('7')" class="h-12 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 font-bold text-lg text-white active:scale-95 transition">7</button>
+        <button onclick="pressPin('8')" class="h-12 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 font-bold text-lg text-white active:scale-95 transition">8</button>
+        <button onclick="pressPin('9')" class="h-12 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 font-bold text-lg text-white active:scale-95 transition">9</button>
+        <button onclick="clearPin()" class="h-12 rounded-xl bg-slate-950 hover:bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-400">BORRAR</button>
+        <button onclick="pressPin('0')" class="h-12 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 font-bold text-lg text-white active:scale-95 transition">0</button>
+        <button onclick="unlockBypass()" class="h-12 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-bold text-emerald-400">ENTRAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APLICACIÓN PRINCIPAL -->
+  <div id="app-container" class="hidden">
+    <!-- TOP BAR -->
+    <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#06090f]/90 backdrop-blur-md">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xl">🏈</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-black tracking-tight text-white text-lg">BLITZ-IA</span>
+              <span id="badge-version" class="mono rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[11px] font-bold text-emerald-400">CARGANDO...</span>
+            </div>
+            <p class="mono text-[11px] text-slate-400">EPA/PLAY · PACE · QB-ADJ · ELO · LIGHTGBM · MC 25K</p>
+          </div>
+        </div>
+
+        <!-- MONITOR DE AUTO-CALIBRACIÓN EN VIVO -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div class="rounded-lg bg-slate-900/90 border border-slate-800 px-3 py-1.5 text-right">
+            <div class="mono text-[10px] text-slate-400">PESOS AUTO-CALIBRADOS</div>
+            <div id="badge-weights" class="mono text-xs font-bold text-cyan-400">--% EPA / --% LGB</div>
+          </div>
+          <div class="rounded-lg bg-slate-900/90 border border-slate-800 px-3 py-1.5 text-right">
+            <div class="mono text-[10px] text-slate-400">MAE SPREAD</div>
+            <div id="badge-mae" class="mono text-xs font-bold text-emerald-400">-- pts</div>
+          </div>
+          <button onclick="triggerRecalibration()" id="btn-recal" class="rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 px-3 py-2 text-xs font-bold text-cyan-300 transition flex items-center gap-1.5" title="Forzar reentrenamiento y calibración">
+            <span>⚡ Recalibrar</span>
+          </button>
+          <button onclick="lockApp()" class="rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-300 transition">
+            🔒 Bloquear
+          </button>
+        </div>
+      </div>
+
+      <!-- NAVEGACIÓN DE PESTAÑAS -->
+      <div class="mx-auto max-w-7xl px-4 pb-3">
+        <nav class="flex gap-2 overflow-x-auto pt-1">
+          <button onclick="switchTab('partidos')" id="tab-partidos" class="tab-btn tab-active whitespace-nowrap rounded-xl border border-slate-800 px-4 py-2 text-xs font-bold uppercase tracking-wider transition">
+            🏈 Partidos & Ranking
+          </button>
+          <button onclick="switchTab('simulador')" id="tab-simulador" class="tab-btn whitespace-nowrap rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white transition">
+            🎯 Simulador Monte Carlo 25K
+          </button>
+          <button onclick="switchTab('auditoria')" id="tab-auditoria" class="tab-btn whitespace-nowrap rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white transition">
+            📊 Auditoría & Aprendizaje
+          </button>
+          <button onclick="switchTab('noticias')" id="tab-noticias" class="tab-btn whitespace-nowrap rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white transition">
+            🚑 Bajas & Noticias
+          </button>
+          <button onclick="switchTab('equipos')" id="tab-equipos" class="tab-btn whitespace-nowrap rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white transition">
+            🏆 32 Equipos (EPA / Elo)
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="mx-auto max-w-7xl px-4 py-6">
+      <!-- BANNER DE ESTADO / DESPERTANDO SERVIDOR -->
+      <div id="loading-banner" class="glass-card mb-6 rounded-2xl p-6 text-center">
+        <div class="inline-block h-8 w-8 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent mb-3"></div>
+        <h2 class="text-sm font-bold text-white">Sincronizando datos NFL en tiempo real con BLITZ-IA Engine...</h2>
+        <p class="text-xs text-slate-400 mt-1">Si el servidor gratuito en Render estaba en reposo, tardará ~40 segundos en despertar.</p>
+      </div>
+
+      <!-- TAB 1: PARTIDOS Y RANKING DEL DÍA -->
+      <section id="view-partidos" class="space-y-6 hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-black text-white">RANKING DE LA SEMANA · MEJORES PICKS MULTI-MERCADO</h2>
+            <p class="text-xs text-slate-400">Ordenados por Edge matemático (+EV) tras 25,000 simulaciones Monte Carlo, clima por estadio y reporte de lesiones.</p>
+          </div>
+          <span id="week-badge" class="mono self-start rounded-lg bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 text-xs font-bold text-emerald-400">SEMANA ACTUAL</span>
+        </div>
+
+        <div id="games-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- TAB 2: SIMULADOR PERSONALIZADO -->
+      <section id="view-simulador" class="hidden">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="mb-6 border-b border-slate-800 pb-4">
+            <h2 class="text-lg font-black text-white">SIMULADOR CUANTITATIVO NFL · MONTE CARLO 25,000 ITERACIONES</h2>
+            <p class="text-xs text-slate-400">Configura cualquier cruce, ajusta impacto manual de QB/lesiones de último minuto e ingresa las cuotas de tu casa de apuestas para detectar valor esperado (+EV).</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <!-- VISITANTE -->
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4">
+              <label class="mono block text-xs font-bold text-cyan-400 mb-2">VISITANTE ✈️</label>
+              <select id="sim-away" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm font-bold text-white focus:border-emerald-500 focus:outline-none"></select>
+              <div class="mt-3">
+                <label class="text-[11px] text-slate-400">Ajuste Manual QB / Bajas Visita (pts):</label>
+                <input type="number" step="0.5" id="sim-qb-away" value="0" class="mono mt-1 w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-1.5 text-xs text-white" placeholder="Ej. -4.5 si cae QB1">
+              </div>
+            </div>
+
+            <!-- LOCAL -->
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4">
+              <label class="mono block text-xs font-bold text-emerald-400 mb-2">LOCAL 🏠</label>
+              <select id="sim-home" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm font-bold text-white focus:border-emerald-500 focus:outline-none"></select>
+              <div class="mt-3">
+                <label class="text-[11px] text-slate-400">Ajuste Manual QB / Bajas Local (pts):</label>
+                <input type="number" step="0.5" id="sim-qb-home" value="0" class="mono mt-1 w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-1.5 text-xs text-white" placeholder="Ej. -4.5 si cae QB1">
+              </div>
+            </div>
+          </div>
+
+          <!-- LÍNEAS Y CUOTAS DE CASA DE APUESTAS -->
+          <div class="rounded-xl bg-slate-900/50 border border-slate-800 p-4 mb-6">
+            <h3 class="mono text-xs font-bold text-amber-400 mb-3">🎯 LÍNEAS Y CUOTAS REALES DE TU CASA DE APUESTAS (OPCIONAL — FORMATO AMERICANO EJ. -110, +145)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Spread Local (ej. -3.5 o +2.5)</label>
+                <input type="number" step="0.5" id="sim-line-spread" placeholder="-3.5" class="mono w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white">
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Cuota Spread Local (ej. -110)</label>
+                <input type="number" id="sim-odds-spread" value="-110" class="mono w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white">
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Línea Total Puntos (ej. 47.5)</label>
+                <input type="number" step="0.5" id="sim-line-total" placeholder="47.5" class="mono w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white">
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Cuota Over / Under (ej. -110)</label>
+                <input type="number" id="sim-odds-total" value="-110" class="mono w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white">
+              </div>
+            </div>
+          </div>
+
+          <button onclick="runCustomSimulation()" id="btn-run-sim" class="w-full rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 py-3.5 text-sm font-black uppercase tracking-wider text-slate-950 hover:opacity-95 transition shadow-lg shadow-emerald-500/20">
+            EJECUTAR SIMULACIÓN CON MONTE CARLO (25,000 ITERACIONES) 🚀
+          </button>
+
+          <!-- RESULTADO DE LA SIMULACIÓN -->
+          <div id="sim-result-box" class="mt-6 hidden rounded-2xl bg-slate-950 border border-emerald-500/30 p-6"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: AUDITORÍA Y HISTORIAL DE AUTO-APRENDIZAJE -->
+      <section id="view-auditoria" class="space-y-6 hidden">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4" id="audit-kpis"></div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <h3 class="text-sm font-black text-white uppercase mb-1">🧠 Registro de Auto-Calibración del Modelo (Self-Learning Log)</h3>
+          <p class="text-xs text-slate-400 mb-4">Evolución automática de los pesos entre el Modelo Estructural (EPA + Pace + Elo) y LightGBM tras cada validación semanal.</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="mono border-b border-slate-800 text-slate-400">
+                <tr>
+                  <th class="py-2.5 px-3">VERSIÓN</th>
+                  <th class="py-2.5 px-3">FECHA CALIBRACIÓN</th>
+                  <th class="py-2.5 px-3">PESO EPA/ELO</th>
+                  <th class="py-2.5 px-3">PESO LIGHTGBM</th>
+                  <th class="py-2.5 px-3">MAE SPREAD</th>
+                </tr>
+              </thead>
+              <tbody id="calibration-table" class="mono divide-y divide-slate-800/60"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <h3 class="text-sm font-black text-white uppercase mb-4">📋 Calificación Oficial de Picks de la Jornada</h3>
+          <div id="audit-games-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: NOTICIAS, BAJAS Y LESIONES -->
+      <section id="view-noticias" class="grid grid-cols-1 lg:grid-cols-3 gap-6 hidden">
+        <div class="lg:col-span-2 space-y-4">
+          <h2 class="text-lg font-black text-white">📰 TITULARES Y ALERTAS NFL EN ESPAÑOL</h2>
+          <div id="news-list" class="space-y-3"></div>
+        </div>
+        <div class="space-y-4">
+          <h2 class="text-lg font-black text-white">🚑 IMPACTO DE BAJAS CLAVE (WAR)</h2>
+          <div id="injuries-list" class="space-y-3 max-h-[750px] overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: TABLA DE LOS 32 EQUIPOS -->
+      <section id="view-equipos" class="hidden">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-black text-white">POWER RANKINGS CUANTITATIVOS · 32 EQUIPOS NFL</h2>
+              <p class="text-xs text-slate-400">Ordenados por Elo Dinámico. Incluye EPA ofensivo/defensivo por jugada, rendimiento de QB, ritmo (Pace) y Expectativa Pitagórica.</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="mono border-b border-slate-800 text-[11px] text-slate-400">
+                <tr>
+                  <th class="py-3 px-2">POS</th>
+                  <th class="py-3 px-2">EQUIPO</th>
+                  <th class="py-3 px-2">RÉCORD</th>
+                  <th class="py-3 px-2">ELO</th>
+                  <th class="py-3 px-2">OFF EPA/P</th>
+                  <th class="py-3 px-2">DEF EPA/P</th>
+                  <th class="py-3 px-2">QB TITULAR (EPA)</th>
+                  <th class="py-3 px-2">JUGADAS/J</th>
+                  <th class="py-3 px-2">PF/J</th>
+                  <th class="py-3 px-2">PC/J</th>
+                  <th class="py-3 px-2">PYTH %</th>
+                </tr>
+              </thead>
+              <tbody id="teams-table-body" class="mono divide-y divide-slate-800/60"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const API_BASE = "https://blitz-ia-predictor.onrender.com";
+    const ACCESS_PIN = "7766";
+    let currentPin = "";
+    let dashboardData = null;
+
+    // --- SISTEMA DE PIN ---
+    function pressPin(digit) {
+      if (currentPin.length >= 4) return;
+      currentPin += digit;
+      updatePinDots();
+      if (currentPin.length === 4) {
+        if (currentPin === ACCESS_PIN) {
+          sessionStorage.setItem("blitz_unlocked", "1");
+          showApp();
+        } else {
+          document.getElementById("pin-error").style.opacity = "1";
+          setTimeout(() => {
+            currentPin = "";
+            updatePinDots();
+            document.getElementById("pin-error").style.opacity = "0";
+          }, 700);
+        }
+      }
+    }
+    function clearPin() {
+      currentPin = "";
+      updatePinDots();
+    }
+    function updatePinDots() {
+      const dots = document.getElementById("pin-dots").children;
+      for (let i = 0; i < 4; i++) {
+        dots[i].className = i < currentPin.length
+          ? "h-3 w-3 rounded-full bg-emerald-400 shadow-[0_0_10px_#10b981] transition-all"
+          : "h-3 w-3 rounded-full bg-slate-800 border border-slate-600 transition-all";
+      }
+    }
+    function unlockBypass() {
+      if (currentPin === ACCESS_PIN || currentPin === "") {
+        if (currentPin === "") return pressPin('2');
+        sessionStorage.setItem("blitz_unlocked", "1");
+        showApp();
+      }
+    }
+    function lockApp() {
+      sessionStorage.removeItem("blitz_unlocked");
+      location.reload();
+    }
+    function showApp() {
+      document.getElementById("lock-screen").classList.add("hidden");
+      document.getElementById("app-container").classList.remove("hidden");
+      fetchDashboardData();
+    }
+
+    if (sessionStorage.getItem("blitz_unlocked") === "1") {
+      showApp();
+    }
+
+    // --- NAVEGACIÓN ---
+    function switchTab(tabName) {
+      document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.remove("tab-active");
+        b.classList.add("bg-slate-900/60", "text-slate-400");
+      });
+      document.getElementById(`view-${tabName}`).classList.remove("hidden");
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.classList.add("tab-active");
+      activeBtn.classList.remove("bg-slate-900/60", "text-slate-400");
+    }
+
+    // --- CONEXIÓN CON EL CEREBRO EN RENDER ---
+    async function fetchDashboardData() {
+      try {
+        const res = await fetch(`${API_BASE}/api/dashboard`);
+        dashboardData = await res.json();
+        document.getElementById("loading-banner").classList.add("hidden");
+        document.getElementById("view-partidos").classList.remove("hidden");
+        renderAll();
+      } catch (err) {
+        console.error(err);
+        document.getElementById("loading-banner").innerHTML = `
+          <p class="text-sm font-bold text-rose-400">Error conectando con BLITZ-IA Engine. Reintentando en 10 segundos...</p>
+        `;
+        setTimeout(fetchDashboardData, 10000);
+      }
+    }
+
+    async function triggerRecalibration() {
+      const btn = document.getElementById("btn-recal");
+      btn.innerHTML = "<span>⏳ Calibrando...</span>";
+      btn.disabled = true;
+      try {
+        await fetch(`${API_BASE}/api/recalibrate`, { method: "POST" });
+        await fetchDashboardData();
+      } finally {
+        btn.innerHTML = "<span>⚡ Recalibrar</span>";
+        btn.disabled = false;
+      }
+    }
+
+    function renderAll() {
+      const st = dashboardData.model_state;
+      document.getElementById("badge-version").textContent = st.version;
+      document.getElementById("badge-weights").textContent = `${Math.round(st.weight_structural*100)}% EPA / ${Math.round(st.weight_ml*100)}% LGB`;
+      document.getElementById("badge-mae").textContent = `${st.spread_mae} pts`;
+
+      renderGames();
+      populateSimulatorSelects();
+      renderAudit();
+      renderNewsAndInjuries();
+      renderTeamsTable();
+    }
+
+    function renderGames() {
+      const grid = document.getElementById("games-grid");
+      const games = [...(dashboardData.games || [])];
+      if (!games.length) {
+        grid.innerHTML = `<div class="glass-card rounded-2xl p-6 text-sm text-slate-400">No hay partidos programados en cartelera en este momento. Usa el Simulador Monte Carlo para proyectar cualquier duelo.</div>`;
+        return;
+      }
+      document.getElementById("week-badge").textContent = `SEMANA ${games[0].week} · ${games.length} JUEGOS`;
+
+      // Ordenar por mayor Edge matemático
+      games.sort((a, b) => (b.best_pick?.edge || 0) - (a.best_pick?.edge || 0));
+
+      grid.innerHTML = games.map((g, idx) => {
+        const s = g.simulation;
+        const bp = g.best_pick;
+        const isLive = g.status === "in";
+        const isPost = g.status === "post";
+        return `
+          <div class="glass-card rounded-2xl p-5 hover:border-emerald-500/40 transition">
+            <div class="flex items-center justify-between border-b border-slate-800/80 pb-3 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="mono rounded bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-400">#${idx + 1} EDGE</span>
+                <span class="mono text-xs text-slate-400">${g.status_detail}</span>
+              </div>
+              <div class="mono text-[11px] text-slate-400">
+                🌡️ ${s.weather.temp_c}°C · 💨 ${s.weather.wind_kmh} km/h
+              </div>
+            </div>
+
+            <!-- EQUIPOS Y MARCADOR PROYECTADO -->
+            <div class="grid grid-cols-3 items-center gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <img src="${g.away_logo}" class="h-9 w-9 object-contain" onerror="this.style.display='none'">
+                <div>
+                  <div class="font-black text-base text-white">${g.away_team}</div>
+                  <div class="mono text-[11px] text-slate-400">Proy: <span class="text-cyan-300 font-bold">${s.proj_away_score}</span></div>
+                </div>
+              </div>
+
+              <div class="text-center">
+                ${isLive || isPost
+                  ? `<div class="mono text-xl font-black text-white">${g.away_score} - ${g.home_score}</div>`
+                  : `<div class="mono text-xs font-bold text-slate-500">@</div>`
+                }
+                <div class="mono text-[10px] text-slate-400 mt-0.5">Total Proy: <span class="text-white font-bold">${s.proj_total}</span></div>
+              </div>
+
+              <div class="flex items-center justify-end gap-2.5 text-right">
+                <div>
+                  <div class="font-black text-base text-white">${g.home_team}</div>
+                  <div class="mono text-[11px] text-slate-400">Proy: <span class="text-emerald-300 font-bold">${s.proj_home_score}</span></div>
+                </div>
+                <img src="${g.home_logo}" class="h-9 w-9 object-contain" onerror="this.style.display='none'">
+              </div>
+            </div>
+
+            <!-- BARRA DE PROBABILIDAD WIN -->
+            <div class="mb-4">
+              <div class="mono flex justify-between text-[11px] mb-1">
+                <span class="text-cyan-400 font-bold">${g.away_team} ${s.prob_away_win}%</span>
+                <span class="text-slate-500">WIN PROB (25K SIMS)</span>
+                <span class="text-emerald-400 font-bold">${s.prob_home_win}% ${g.home_team}</span>
+              </div>
+              <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800 flex">
+                <div style="width: ${s.prob_away_win}%" class="bg-cyan-500"></div>
+                <div style="width: ${s.prob_home_win}%" class="bg-emerald-500"></div>
+              </div>
+            </div>
+
+            <!-- MEJOR PICK DETECTADO -->
+            <div class="rounded-xl bg-slate-950/90 border border-emerald-500/25 p-3 flex items-center justify-between">
+              <div>
+                <div class="mono text-[10px] text-slate-400 uppercase">PICK RECOMENDADO (${bp.market})</div>
+                <div class="font-black text-sm text-emerald-400">${bp.label}</div>
+              </div>
+              <div class="text-right">
+                <div class="mono text-xs font-bold text-white">Prob: ${bp.prob}%</div>
+                <div class="mono text-[11px] text-amber-400">Edge: +${bp.edge} pts</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function populateSimulatorSelects() {
+      const teams = dashboardData.teams || [];
+      const options = teams.map(t => `<option value="${t.abbr}">${t.abbr} — ${t.name} (Elo: ${t.elo})</option>`).join("");
+      const awaySel = document.getElementById("sim-away");
+      const homeSel = document.getElementById("sim-home");
+      if (!awaySel.innerHTML) {
+        awaySel.innerHTML = options;
+        homeSel.innerHTML = options;
+        if (teams.length > 1) {
+          awaySel.selectedIndex = 1;
+          homeSel.selectedIndex = 0;
+        }
+      }
+    }
+
+    function americanToImpliedProb(odds) {
+      const o = parseFloat(odds);
+      if (isNaN(o) || o === 0) return 52.38;
+      return o < 0 ? ((-o) / (-o + 100)) * 100 : (100 / (o + 100)) * 100;
+    }
+
+    function americanToDecimal(odds) {
+      const o = parseFloat(odds);
+      if (isNaN(o) || o === 0) return 1.91;
+      return o < 0 ? (1 + 100 / (-o)) : (1 + o / 100);
+    }
+
+    async function runCustomSimulation() {
+      const away = document.getElementById("sim-away").value;
+      const home = document.getElementById("sim-home").value;
+      if (away === home) return alert("Selecciona dos equipos diferentes.");
+
+      const spread = document.getElementById("sim-line-spread").value;
+      const total = document.getElementById("sim-line-total").value;
+      const qbHome = document.getElementById("sim-qb-home").value || 0;
+      const qbAway = document.getElementById("sim-qb-away").value || 0;
+
+      const btn = document.getElementById("btn-run-sim");
+      btn.textContent = "SIMULANDO 25,000 ESCENARIOS...";
+      btn.disabled = true;
+
+      try {
+        let url = `${API_BASE}/api/simulate?away=${away}&home=${home}&qb_adj_home=${qbHome}&qb_adj_away=${qbAway}`;
+        if (spread !== "") url += `&spread=${spread}`;
+        if (total !== "") url += `&total=${total}`;
+
+        const res = await fetch(url);
+        const data = await res.json();
+        const s = data.simulation;
+
+        const oddsSpread = document.getElementById("sim-odds-spread").value || -110;
+        const oddsTotal = document.getElementById("sim-odds-total").value || -110;
+
+        const evHomeCover = ((s.prob_home_cover / 100) * americanToDecimal(oddsSpread) - 1) * 100;
+        const evOver = ((s.prob_over / 100) * americanToDecimal(oddsTotal) - 1) * 100;
+        const evUnder = ((s.prob_under / 100) * americanToDecimal(oddsTotal) - 1) * 100;
+
+        const box = document.getElementById("sim-result-box");
+        box.classList.remove("hidden");
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4 mb-4">
+            <div>
+              <span class="mono text-xs text-emerald-400 font-bold">RESULTADO 25,000 SIMULACIONES MONTE CARLO</span>
+              <h3 class="text-xl font-black text-white">${away} ${s.proj_away_score} — ${s.proj_home_score} ${home}</h3>
+            </div>
+            <div class="mono text-right text-xs">
+              <div class="text-slate-400">Spread Justo Modelo: <span class="text-white font-bold">${home} ${s.fair_spread_home > 0 ? '+'+s.fair_spread_home : s.fair_spread_home}</span></div>
+              <div class="text-slate-400">Total Proyectado: <span class="text-white font-bold">${s.proj_total} pts</span></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="rounded-xl bg-slate-900 p-4 border border-slate-800">
+              <div class="mono text-slate-400 mb-1">MONEYLINE (GANADOR)</div>
+              <div class="flex justify-between font-bold text-sm mb-1">
+                <span class="text-cyan-400">${away}: ${s.prob_away_win}%</span>
+                <span class="text-emerald-400">${home}: ${s.prob_home_win}%</span>
+              </div>
+              <div class="mono text-[11px] text-slate-500">Bajas aplicadas: ${away} (-${s.away_injury_pts}p) | ${home} (-${s.home_injury_pts}p)</div>
+            </div>
+
+            <div class="rounded-xl bg-slate-900 p-4 border border-slate-800">
+              <div class="mono text-slate-400 mb-1">SPREAD (${home} ${s.market_spread > 0 ? '+'+s.market_spread : s.market_spread})</div>
+              <div class="flex justify-between font-bold text-sm mb-1">
+                <span>Cubre ${home}: ${s.prob_home_cover}%</span>
+                <span>Cubre ${away}: ${s.prob_away_cover}%</span>
+              </div>
+              <div class="mono text-[11px] ${evHomeCover > 0 ? 'text-emerald-400 font-bold' : 'text-slate-400'}">
+                EV Local (${oddsSpread}): ${evHomeCover > 0 ? '+' : ''}${evHomeCover.toFixed(1)}%
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-slate-900 p-4 border border-slate-800">
+              <div class="mono text-slate-400 mb-1">TOTAL PUNTOS (${s.market_total})</div>
+              <div class="flex justify-between font-bold text-sm mb-1">
+                <span class="text-amber-400">OVER: ${s.prob_over}%</span>
+                <span class="text-sky-400">UNDER: ${s.prob_under}%</span>
+              </div>
+              <div class="mono text-[11px] text-slate-400">
+                EV Over: ${evOver > 0 ? '+' : ''}${evOver.toFixed(1)}% | EV Under: ${evUnder > 0 ? '+' : ''}${evUnder.toFixed(1)}%
+              </div>
+            </div>
+          </div>
+
+          <div class="mono mt-4 flex flex-wrap gap-4 text-[11px] text-slate-400 pt-3 border-t border-slate-800/80">
+            <span>🎯 Prob. Número Clave 3: <strong class="text-white">${s.key_numbers.margin_3_pct}%</strong></span>
+            <span>🎯 Prob. Número Clave 7: <strong class="text-white">${s.key_numbers.margin_7_pct}%</strong></span>
+            <span>🏟️ Estadio: <strong class="text-white">${s.weather.roof} (${s.weather.temp_c}°C, viento ${s.weather.wind_kmh} km/h)</strong></span>
+          </div>
+        `;
+      } finally {
+        btn.textContent = "EJECUTAR SIMULACIÓN CON MONTE CARLO (25,000 ITERACIONES) 🚀";
+        btn.disabled = false;
+      }
+    }
+
+    function renderAudit() {
+      const st = dashboardData.model_state;
+      const games = dashboardData.games || [];
+      const wins = games.filter(g => g.audit_status === "WIN").length;
+      const losses = games.filter(g => g.audit_status === "LOSS").length;
+      const pushes = games.filter(g => g.audit_status === "PUSH").length;
+      const pending = games.filter(g => g.audit_status === "PENDING").length;
+
+      document.getElementById("audit-kpis").innerHTML = `
+        <div class="glass-card rounded-2xl p-4">
+          <div class="mono text-[11px] text-slate-400">VERSIÓN ACTIVA</div>
+          <div class="text-xl font-black text-emerald-400 mt-1">${st.version}</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="mono text-[11px] text-slate-400">MAE SPREAD / TOTAL</div>
+          <div class="mono text-xl font-black text-white mt-1">${st.spread_mae} / ${st.total_mae} pts</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="mono text-[11px] text-slate-400">DESVIACIÓN MONTE CARLO</div>
+          <div class="mono text-xl font-black text-cyan-400 mt-1">σ ${st.std_spread} pts</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="mono text-[11px] text-slate-400">AUDITORÍA SEMANA</div>
+          <div class="mono text-xl font-black text-amber-400 mt-1">${wins}✓ · ${losses}✗ · ${pending}⏳</div>
+        </div>
+      `;
+
+      const logs = [...(st.calibration_log || [])].reverse();
+      document.getElementById("calibration-table").innerHTML = logs.length
+        ? logs.map(l => `
+            <tr>
+              <td class="py-2.5 px-3 font-bold text-emerald-400">${l.version}</td>
+              <td class="py-2.5 px-3 text-slate-300">${new Date(l.timestamp).toLocaleString('es-MX')}</td>
+              <td class="py-2.5 px-3 text-cyan-300">${Math.round(l.w_struct*100)}%</td>
+              <td class="py-2.5 px-3 text-purple-300">${Math.round(l.w_ml*100)}%</td>
+              <td class="py-2.5 px-3 font-bold text-white">${l.spread_mae} pts</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="5" class="py-3 px-3 text-slate-400">Calibración inicial cargada.</td></tr>`;
+
+      document.getElementById("audit-games-list").innerHTML = games.map(g => {
+        const badge = g.audit_status === "WIN"
+          ? `<span class="mono rounded bg-emerald-500/20 px-2.5 py-1 text-xs font-black text-emerald-400">✓ ACIERTO</span>`
+          : g.audit_status === "LOSS"
+          ? `<span class="mono rounded bg-rose-500/20 px-2.5 py-1 text-xs font-black text-rose-400">✗ FALLO</span>`
+          : g.audit_status === "PUSH"
+          ? `<span class="mono rounded bg-amber-500/20 px-2.5 py-1 text-xs font-black text-amber-400">＝ PUSH</span>`
+          : `<span class="mono rounded bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-400">⏳ PENDIENTE</span>`;
+
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-950/80 border border-slate-800/80 px-4 py-3">
+            <div>
+              <span class="font-bold text-white text-sm">${g.away_team} @ ${g.home_team}</span>
+              <span class="mono text-xs text-slate-400 ml-2">${g.status === 'post' ? `Final: ${g.away_score}-${g.home_score}` : g.status_detail}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="mono text-xs font-bold text-cyan-300">Pick: ${g.best_pick.label} (${g.best_pick.prob}%)</span>
+              ${badge}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderNewsAndInjuries() {
+      const news = dashboardData.news || [];
+      document.getElementById("news-list").innerHTML = news.map(n => `
+        <a href="${n.link}" target="_blank" class="glass-card block rounded-xl p-4 hover:border-cyan-500/40 transition">
+          <h3 class="font-bold text-sm text-white mb-1">${n.headline}</h3>
+          <p class="text-xs text-slate-400 line-clamp-2">${n.description || ''}</p>
+        </a>
+      `).join("");
+
+      const injObj = dashboardData.injuries || {};
+      const allInj = [];
+      Object.entries(injObj).forEach(([team, list]) => {
+        list.forEach(item => allInj.push({ team, ...item }));
+      });
+      allInj.sort((a, b) => b.impact_pts - a.impact_pts);
+
+      document.getElementById("injuries-list").innerHTML = allInj.slice(0, 35).map(i => `
+        <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-3 flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="mono rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-white">${i.team}</span>
+              <span class="font-bold text-xs text-slate-200">${i.player} (${i.pos})</span>
+            </div>
+            <span class="mono text-[10px] ${i.status === 'Out' ? 'text-rose-400' : 'text-amber-400'}">${i.status}</span>
+          </div>
+          <span class="mono text-xs font-bold text-rose-400">-${i.impact_pts} pts</span>
+        </div>
+      `).join("");
+    }
+
+    function renderTeamsTable() {
+      const teams = dashboardData.teams || [];
+      document.getElementById("teams-table-body").innerHTML = teams.map((t, idx) => `
+        <tr class="hover:bg-slate-900/60 transition">
+          <td class="py-2.5 px-2 font-bold text-slate-400">${idx + 1}</td>
+          <td class="py-2.5 px-2 font-sans font-bold text-white">${t.abbr} <span class="text-slate-400 font-normal hidden sm:inline">· ${t.name}</span></td>
+          <td class="py-2.5 px-2 text-slate-300">${t.record}</td>
+          <td class="py-2.5 px-2 font-bold text-emerald-400">${t.elo}</td>
+          <td class="py-2.5 px-2 ${t.off_epa >= 0 ? 'text-cyan-400' : 'text-rose-400'}">${t.off_epa >= 0 ? '+' : ''}${t.off_epa}</td>
+          <td class="py-2.5 px-2 ${t.def_epa <= 0 ? 'text-emerald-400' : 'text-rose-400'}">${t.def_epa >= 0 ? '+' : ''}${t.def_epa}</td>
+          <td class="py-2.5 px-2 text-slate-200">${t.qb_name} (${t.qb_epa >= 0 ? '+' : ''}${t.qb_epa})</td>
+          <td class="py-2.5 px-2 text-slate-300">${t.plays_pg}</td>
+          <td class="py-2.5 px-2 text-slate-300">${t.pf_pg}</td>
+          <td class="py-2.5 px-2 text-slate-300">${t.pa_pg}</td>
+          <td class="py-2.5 px-2 font-bold text-amber-400">${t.pyth_pct}%</td>
+        </tr>
+      `).join("");
+    }
+  </script>
+</body>
+</html>
