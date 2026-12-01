@@ -3,43 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BLITZ-IA · Modelos Cuantitativos NFL · LA MAÑA PICKS</title>
+  <title>LA MAÑA PICKS · Modelos Cuantitativos IA</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --accent: #29b6f6;
+      --accent-bright: #38bdf8;
+      --accent-rgb: 41, 182, 246;
+      --accent-grad-1: #0284c7;
+      --accent-grad-2: #29b6f6;
+    }
+    body.theme-nhl {
+      --accent: #10b981;
+      --accent-bright: #34d399;
+      --accent-rgb: 16, 185, 129;
+      --accent-grad-1: #059669;
+      --accent-grad-2: #10b981;
+    }
+    body.theme-nfl {
+      --accent: #29b6f6;
+      --accent-bright: #38bdf8;
+      --accent-rgb: 41, 182, 246;
+      --accent-grad-1: #0284c7;
+      --accent-grad-2: #29b6f6;
+    }
     body { background-color: #050608; color: #f8fafc; font-family: 'Inter', sans-serif; }
     .mono { font-family: 'JetBrains Mono', monospace; }
-    .lmp-panel { background-color: #0a0d12; border: 1px solid rgba(41, 182, 246, 0.35); box-shadow: 0 0 28px rgba(41, 182, 246, 0.08); }
-    .parlay-blue-panel { background: linear-gradient(90deg, rgba(2, 132, 199, 0.14) 0%, rgba(10, 13, 18, 0.96) 55%); border: 1px solid rgba(41, 182, 246, 0.55); box-shadow: 0 0 24px rgba(41, 182, 246, 0.16); }
-    .parlay-orange-panel { background: linear-gradient(90deg, rgba(234, 88, 12, 0.16) 0%, rgba(10, 13, 18, 0.96) 55%); border: 1px solid rgba(255, 109, 0, 0.58); box-shadow: 0 0 24px rgba(255, 109, 0, 0.16); }
+
+    .lmp-panel {
+      background-color: #0a0d12;
+      border: 1px solid rgba(var(--accent-rgb), 0.38);
+      box-shadow: 0 0 28px rgba(var(--accent-rgb), 0.09);
+    }
+    .parlay-safe-panel {
+      background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.15) 0%, rgba(10, 13, 18, 0.96) 55%);
+      border: 1px solid rgba(var(--accent-rgb), 0.55);
+      box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.16);
+    }
+    .parlay-orange-panel {
+      background: linear-gradient(90deg, rgba(234, 88, 12, 0.16) 0%, rgba(10, 13, 18, 0.96) 55%);
+      border: 1px solid rgba(255, 109, 0, 0.58);
+      box-shadow: 0 0 24px rgba(255, 109, 0, 0.16);
+    }
     .text-neon-orange { color: #ff9100; text-shadow: 0 0 12px rgba(255, 109, 0, 0.5); }
     .lmp-card { background-color: #0a0d12; border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.2s ease; }
-    .lmp-card:hover { border-color: rgba(41, 182, 246, 0.48); box-shadow: 0 0 24px rgba(41, 182, 246, 0.14); }
-    .lmp-pick-box { background: linear-gradient(180deg, rgba(41, 182, 246, 0.08) 0%, rgba(10, 13, 18, 0.96) 100%); border: 1px solid rgba(41, 182, 246, 0.38); }
-    .lmp-pill-active { background: linear-gradient(90deg, #0284c7, #29b6f6); color: #030712; font-weight: 800; box-shadow: 0 0 18px rgba(41, 182, 246, 0.6); border-color: #38bdf8; }
-    .lmp-btn-primary { background: linear-gradient(90deg, #0ea5e9 0%, #29b6f6 50%, #38bdf8 100%); color: #030712; box-shadow: 0 0 24px rgba(41, 182, 246, 0.45); }
-    .lmp-btn-primary:hover { box-shadow: 0 0 34px rgba(41, 182, 246, 0.78); filter: brightness(1.06); }
+    .lmp-card:hover { border-color: rgba(var(--accent-rgb), 0.48); box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.14); }
+    .lmp-pick-box {
+      background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.09) 0%, rgba(10, 13, 18, 0.96) 100%);
+      border: 1px solid rgba(var(--accent-rgb), 0.38);
+    }
+    .lmp-pill-active {
+      background: linear-gradient(90deg, var(--accent-grad-1), var(--accent-grad-2));
+      color: #030712;
+      font-weight: 800;
+      box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.6);
+      border-color: var(--accent-bright);
+    }
+    .lmp-btn-primary {
+      background: linear-gradient(90deg, var(--accent-grad-1) 0%, var(--accent-grad-2) 100%);
+      color: #030712;
+      box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.45);
+    }
+    .lmp-btn-primary:hover { box-shadow: 0 0 34px rgba(var(--accent-rgb), 0.78); filter: brightness(1.06); }
+
+    .text-neon { color: var(--accent); }
+    .text-neon-bright { color: var(--accent-bright); text-shadow: 0 0 14px rgba(var(--accent-rgb), 0.5); }
+    .border-neon { border-color: rgba(var(--accent-rgb), 0.5); }
+    .bg-neon-soft { background-color: rgba(var(--accent-rgb), 0.14); }
+    .bg-neon-solid { background-color: var(--accent); }
+
     .pin-key { background-color: #0d1118; border: 1px solid rgba(41, 182, 246, 0.24); color: #f8fafc; transition: all 0.12s ease; }
     .pin-key:hover { border-color: #29b6f6; background-color: rgba(41, 182, 246, 0.14); box-shadow: 0 0 14px rgba(41, 182, 246, 0.4); color: #38bdf8; }
     .pin-key:active, .pin-key-flash { background-color: #29b6f6 !important; color: #030712 !important; box-shadow: 0 0 24px #29b6f6 !important; transform: scale(0.95); }
-    .text-neon { color: #29b6f6; }
-    .text-neon-bright { color: #38bdf8; text-shadow: 0 0 14px rgba(41, 182, 246, 0.5); }
     .stat-pill { background-color: #111620; border: 1px solid rgba(255, 255, 255, 0.08); }
-    .elite-glow { background: linear-gradient(90deg, #0284c7, #29b6f6); color: #030712; box-shadow: 0 0 18px rgba(41, 182, 246, 0.65); }
+    .elite-glow { background: linear-gradient(90deg, var(--accent-grad-1), var(--accent-grad-2)); color: #030712; box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.65); }
+
     .gridiron-field { background: repeating-linear-gradient(90deg, #050a12 0%, #050a12 10%, #070e19 10%, #070e19 20%); }
+    .ice-rink-field { background: radial-gradient(circle at center, rgba(16, 185, 129, 0.08) 0%, #050c0a 75%); }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+<body class="theme-nfl min-h-screen antialiased">
 
-  <!-- PANTALLA DE ACCESO -->
+  <!-- ==================== 1. PANTALLA DE ACCESO (PIN) ==================== -->
   <div id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#040507] px-4">
-    <div class="lmp-panel w-full max-w-[380px] rounded-3xl p-7 text-center relative overflow-hidden">
+    <div class="w-full max-w-[380px] rounded-3xl bg-[#0a0d12] border border-sky-400/40 shadow-[0_0_35px_rgba(41,182,246,0.14)] p-7 text-center relative overflow-hidden">
       <div class="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 h-40 w-40 rounded-full bg-sky-500/20 blur-3xl"></div>
-      <div class="mb-2 inline-block rounded-full border border-sky-400/40 bg-sky-500/10 px-3.5 py-1 text-[10px] font-extrabold tracking-widest text-sky-400 uppercase">NFL · FÚTBOL AMERICANO</div>
-      <h1 class="text-3xl font-black tracking-tight text-white">BLITZ-IA</h1>
-      <p class="text-[11px] text-slate-400 mt-0.5 mb-3">EPA/Play, QB-Adj, Clima, Elo & Monte Carlo 25K</p>
-      <div class="relative mx-auto mb-3 h-36 w-36 flex items-center justify-center">
-        <img src="mascota-nfl.png" alt="Mascota BLITZ-IA" class="h-full w-full object-contain drop-shadow-[0_0_20px_rgba(41,182,246,0.5)]" onerror="this.outerHTML='<div class=\'text-6xl\'>🏈</div>'">
+      <div class="mb-2 inline-block rounded-full border border-sky-400/40 bg-sky-500/10 px-3.5 py-1 text-[10px] font-extrabold tracking-widest text-sky-400 uppercase">LA MAÑA PICKS · MULTI-SPORT IA</div>
+      <h1 class="text-2xl font-black tracking-tight text-white">MODELOS CUANTITATIVOS</h1>
+      <p class="text-[11px] text-slate-400 mt-0.5 mb-3">NHL · NFL · NBA · MLB · Monte Carlo 25,000 Sims</p>
+      <div class="relative mx-auto mb-3 h-32 w-32 flex items-center justify-center">
+        <img src="mascota-nfl.png" class="h-full w-full object-contain drop-shadow-[0_0_18px_rgba(41,182,246,0.45)]" onerror="this.outerHTML='<div class=\'text-5xl\'>🏆</div>'">
       </div>
       <p class="text-[11px] font-bold tracking-widest text-slate-300 uppercase mb-3">INGRESA CÓDIGO DE ACCESO</p>
       <div id="pin-dots" class="mb-2 flex justify-center gap-3.5">
@@ -66,18 +120,165 @@
     </div>
   </div>
 
-  <!-- APP PRINCIPAL -->
-  <div id="app-container" class="hidden">
+  <!-- ==================== 2. HUB MULTI-DEPORTE (IDÉNTICO A IMAGEN 3) ==================== -->
+  <div id="hub-screen" class="hidden min-h-screen flex flex-col justify-between bg-[#050608] px-4 py-8">
+    <div class="mx-auto w-full max-w-[1380px]">
+      <div class="flex items-center justify-between mb-6">
+        <div class="mono text-xs font-extrabold tracking-widest text-slate-400 uppercase">LA MAÑA PICKS · SUITE CUANTITATIVA</div>
+        <button onclick="lockApp()" class="rounded-full border border-white/15 bg-white/5 hover:border-sky-400/50 px-4 py-1.5 text-xs font-bold text-slate-300 transition">🔒 Bloquear</button>
+      </div>
+
+      <div class="text-center mb-10">
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white uppercase">
+          MODELOS CUANTITATIVOS <span class="bg-gradient-to-r from-emerald-400 via-sky-400 to-amber-400 bg-clip-text text-transparent">IA</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-2">Selecciona el simulador en vivo del deporte que deseas analizar (25,000 iteraciones Monte Carlo + LightGBM).</p>
+      </div>
+
+      <!-- 4 TARJETAS DE DEPORTES CON SUS COLORES DE MASCOTA -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+        <!-- 1. NHL · FROST-IA (VERDE NEÓN) -->
+        <div class="rounded-3xl bg-[#0a0f14] border border-emerald-500/50 shadow-[0_0_30px_rgba(16,185,129,0.14)] p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-center">
+              <span class="inline-block rounded-full border border-emerald-400/40 bg-emerald-500/10 px-3.5 py-1 text-[10px] font-extrabold tracking-widest text-emerald-400 uppercase">NHL · HOCKEY</span>
+              <h2 class="text-2xl font-black text-white mt-2">FROST-IA</h2>
+              <p class="text-xs text-slate-400 mt-0.5">xG, Porteros SV%, PP/PK y Totales.</p>
+            </div>
+            <div class="my-5 grid grid-cols-2 items-center gap-3">
+              <div class="h-40 flex items-center justify-center">
+                <img src="mascota-nhl.png" alt="FROST-IA" class="h-full w-full object-contain drop-shadow-[0_0_18px_rgba(16,185,129,0.5)]" onerror="this.outerHTML='<div class=\'text-6xl\'>🏒</div>'">
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-center">
+                <div class="rounded-xl bg-[#0f1620] border border-white/5 p-2.5">
+                  <div class="mono text-[9px] text-slate-400">MODELO</div>
+                  <div class="mono text-sm font-black text-emerald-400">xG+LGB</div>
+                </div>
+                <div class="rounded-xl bg-[#0f1620] border border-white/5 p-2.5">
+                  <div class="mono text-[9px] text-slate-400">SIMS</div>
+                  <div class="mono text-sm font-black text-white">25K</div>
+                </div>
+                <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-2.5">
+                  <div class="mono text-[9px] text-emerald-300">EQUIPOS</div>
+                  <div class="mono text-sm font-black text-emerald-400">32</div>
+                </div>
+                <div class="rounded-xl bg-[#0f1620] border border-white/5 p-2.5">
+                  <div class="mono text-[9px] text-slate-400">ESTADO</div>
+                  <div class="mono text-xs font-black text-emerald-400">LIVE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button onclick="enterSport('nhl')" class="w-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 py-3.5 text-xs font-black tracking-wider text-slate-950 uppercase shadow-[0_0_22px_rgba(16,185,129,0.5)] hover:brightness-110 transition">
+            ENTRAR AL HIELO 🏒
+          </button>
+        </div>
+
+        <!-- 2. NFL · BLITZ-IA (AZUL NEÓN) -->
+        <div class="rounded-3xl bg-[#0a0f14] border border-sky-500/50 shadow-[0_0_30px_rgba(41,182,246,0.14)] p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-center">
+              <span class="inline-block rounded-full border border-sky-400/40 bg-sky-500/10 px-3.5 py-1 text-[10px] font-extrabold tracking-widest text-sky-400 uppercase">NFL · FÚTBOL AMERICANO</span>
+              <h2 class="text-2xl font-black text-white mt-2">BLITZ-IA</h2>
+              <p class="text-xs text-slate-400 mt-0.5">EPA/Play, QB-Adj, Clima y Spreads.</p>
+            </div>
+            <div class="my-5 grid grid-cols-2 items-center gap-3">
+              <div class="h-40 flex items-center justify-center">
+                <img src="mascota-nfl.png" alt="BLITZ-IA" class="h-full w-full object-contain drop-shadow-[0_0_18px_rgba(41,182,246,0.5)]" onerror="this.outerHTML='<div class=\'text-6xl\'>🏈</div>'">
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-center">
+                <div class="rounded-xl bg-[#0f1620] border border-white/5 p-2.5">
+                  <div class="mono text-[9px] text-slate-400">MODELO</div>
+                  <div class="mono text-sm font-black text-sky-400">EPA+LGB</div>
+                </div>
+                <div class="rounded-xl bg-[#0f1620] border border-white/5 p-2.5">
+                  <div class="mono text-[9px] text-slate-400">SIMS</div>
+                  <div class="mono text-sm font-black text-white">25K</div>
+                </div>
+                <div class="rounded-xl bg-sky-500/10 border border-sky-500/30 p-2.5">
+                  <div class="mono text-[9px] text-sky-300">EQUIPOS</div>
+                  <div class="mono text-sm font-black text-sky-400">32</div>
+                </div>
+                <div class="rounded-xl bg-[#0f1620] border border-white/5 p-2.5">
+                  <div class="mono text-[9px] text-slate-400">ESTADO</div>
+                  <div class="mono text-xs font-black text-sky-400">LIVE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button onclick="enterSport('nfl')" class="w-full rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 py-3.5 text-xs font-black tracking-wider text-slate-950 uppercase shadow-[0_0_22px_rgba(41,182,246,0.5)] hover:brightness-110 transition">
+            ENTRAR AL EMPARRILLADO 🏈
+          </button>
+        </div>
+
+        <!-- 3. NBA · DUNK-IA (NARANJA NEÓN) -->
+        <div class="rounded-3xl bg-[#0a0f14] border border-orange-500/45 shadow-[0_0_25px_rgba(255,109,0,0.1)] p-6 flex flex-col justify-between opacity-90">
+          <div>
+            <div class="text-center">
+              <span class="inline-block rounded-full border border-orange-400/40 bg-orange-500/10 px-3.5 py-1 text-[10px] font-extrabold tracking-widest text-orange-400 uppercase">NBA · BALONCESTO</span>
+              <h2 class="text-2xl font-black text-white mt-2">DUNK-IA</h2>
+              <p class="text-xs text-slate-400 mt-0.5">Pace L10, ORtg/DRtg, Bajas y Props.</p>
+            </div>
+            <div class="my-5 grid grid-cols-2 items-center gap-3">
+              <div class="h-40 flex items-center justify-center">
+                <img src="mascota-nba.png" alt="DUNK-IA" class="h-full w-full object-contain drop-shadow-[0_0_18px_rgba(255,109,0,0.45)]" onerror="this.outerHTML='<div class=\'text-6xl\'>🏀</div>'">
+              </div>
+              <div class="space-y-2 text-center">
+                <div class="rounded-xl bg-[#0f1620] border border-white/5 p-3">
+                  <div class="mono text-[10px] text-orange-400 font-bold">MÓDULO EN CALIBRACIÓN</div>
+                  <div class="text-[11px] text-slate-400 mt-1">Próxima integración</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button disabled class="w-full rounded-full bg-gradient-to-r from-orange-500/40 to-amber-500/40 py-3.5 text-xs font-black tracking-wider text-orange-200 uppercase cursor-not-allowed">
+            PRÓXIMAMENTE 🏀
+          </button>
+        </div>
+
+        <!-- 4. MLB · SLUGGER-IA (AMARILLO NEÓN) -->
+        <div class="rounded-3xl bg-[#0a0f14] border border-yellow-400/45 shadow-[0_0_25px_rgba(250,204,21,0.1)] p-6 flex flex-col justify-between opacity-90">
+          <div>
+            <div class="text-center">
+              <span class="inline-block rounded-full border border-yellow-400/40 bg-yellow-400/10 px-3.5 py-1 text-[10px] font-extrabold tracking-widest text-yellow-300 uppercase">MLB · BÉISBOL</span>
+              <h2 class="text-2xl font-black text-white mt-2">SLUGGER-IA</h2>
+              <p class="text-xs text-slate-400 mt-0.5">xERA, Platoon Splits, NRFI y Ponches.</p>
+            </div>
+            <div class="my-5 grid grid-cols-2 items-center gap-3">
+              <div class="h-40 flex items-center justify-center">
+                <img src="mascota-mlb.png" alt="SLUGGER-IA" class="h-full w-full object-contain drop-shadow-[0_0_18px_rgba(250,204,21,0.45)]" onerror="this.outerHTML='<div class=\'text-6xl\'>⚾</div>'">
+              </div>
+              <div class="space-y-2 text-center">
+                <div class="rounded-xl bg-[#0f1620] border border-white/5 p-3">
+                  <div class="mono text-[10px] text-yellow-300 font-bold">MÓDULO EN CALIBRACIÓN</div>
+                  <div class="text-[11px] text-slate-400 mt-1">Próxima integración</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button disabled class="w-full rounded-full bg-gradient-to-r from-yellow-400/40 to-amber-300/40 py-3.5 text-xs font-black tracking-wider text-yellow-100 uppercase cursor-not-allowed">
+            PRÓXIMAMENTE ⚾
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mono text-[11px] text-slate-600 mt-8">LA MAÑA PICKS · QUANTITATIVE SPORTS ENGINE</div>
+  </div>
+
+  <!-- ==================== 3. INTERFAZ DEL DEPORTE ACTIVO (NHL / NFL) ==================== -->
+  <div id="sport-workspace" class="hidden">
     <header class="sticky top-0 z-30 border-b border-white/10 bg-[#050608]/95 backdrop-blur-md">
       <div class="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div class="flex items-center gap-3">
-          <button onclick="lockApp()" class="rounded-full border border-white/15 bg-white/5 hover:border-sky-400/50 px-3 py-1.5 text-xs font-bold text-slate-300 transition">🔒 Salir</button>
+          <button onclick="backToHub()" class="rounded-full border border-white/15 bg-white/5 hover:border-neon px-3.5 py-1.5 text-xs font-extrabold text-slate-200 transition">
+            ← Hub
+          </button>
           <div class="flex items-center gap-2.5">
-            <img src="mascota-nfl.png" class="h-9 w-9 object-contain drop-shadow-[0_0_8px_rgba(41,182,246,0.6)]" onerror="this.style.display='none'">
+            <img id="ws-mascot-img" src="" class="h-9 w-9 object-contain">
             <div class="flex items-center gap-2">
-              <span class="text-sm sm:text-base font-black tracking-wide text-white uppercase">NFL ·</span>
-              <span class="text-sm sm:text-base font-black tracking-wide text-neon uppercase">BLITZ-IA</span>
-              <span id="badge-version" class="mono hidden sm:inline-block rounded-full border border-sky-400/40 bg-sky-500/10 px-2.5 py-0.5 text-[10px] font-bold text-sky-300">CALIBRANDO...</span>
+              <span id="ws-league-badge" class="rounded-md border border-neon bg-neon-soft px-2 py-0.5 mono text-[11px] font-black text-neon uppercase">NFL</span>
+              <span id="ws-title" class="text-sm sm:text-base font-black tracking-wide text-white uppercase">BLITZ-IA</span>
+              <span id="ws-version-badge" class="mono hidden sm:inline-block rounded-full border border-neon bg-neon-soft px-2.5 py-0.5 text-[10px] font-bold text-neon-bright">CARGANDO...</span>
             </div>
           </div>
         </div>
@@ -93,19 +294,18 @@
 
     <main class="mx-auto max-w-[1380px] px-4 py-5">
       <div id="loading-banner" class="lmp-panel mb-6 rounded-2xl p-8 text-center">
-        <div class="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-sky-400 border-t-transparent mb-3"></div>
-        <p class="text-sm font-bold text-white">Sincronizando cartelera oficial NFL, parlays y probabilidades BLITZ-IA (25,000 Sims)...</p>
-        <p class="text-xs text-slate-400 mt-1">Conectando con motor LightGBM + EPA/Play + Clima de estadios.</p>
+        <div class="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-neon border-t-transparent mb-3"></div>
+        <p id="loading-text" class="text-sm font-bold text-white">Sincronizando datos en tiempo real...</p>
       </div>
 
-      <!-- TAB 1: PARTIDOS -->
+      <!-- TAB 1: PARTIDOS + PARLAYS DESPLEGABLES -->
       <section id="view-partidos" class="hidden space-y-4">
         <div class="flex flex-wrap items-center gap-2" id="day-filters"></div>
-        <div id="parlay-confiable-wrapper" class="parlay-blue-panel rounded-2xl overflow-hidden"></div>
+        <div id="parlay-confiable-wrapper" class="parlay-safe-panel rounded-2xl overflow-hidden"></div>
         <div id="parlay-arriesgado-wrapper" class="parlay-orange-panel rounded-2xl overflow-hidden"></div>
         <div class="lmp-panel rounded-2xl p-4 sm:p-5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h2 class="mono text-[11px] sm:text-xs font-extrabold tracking-wider text-neon uppercase">RANKING DE LA SEMANA · MEJORES PICKS MULTI-MERCADO (SPREAD · TOTALES · ML · COBERTURA)</h2>
+            <h2 id="ranking-title" class="mono text-[11px] sm:text-xs font-extrabold tracking-wider text-neon uppercase">RANKING · MEJORES PICKS MULTI-MERCADO</h2>
             <span id="model-health-mini" class="mono text-[11px] text-slate-400"></span>
           </div>
           <div id="ranking-list" class="space-y-2"></div>
@@ -113,34 +313,36 @@
         <div id="games-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
-      <!-- TAB 2: SIMULADOR -->
+      <!-- TAB 2: SIMULADOR (IDÉNTICO A IMAGEN 1) -->
       <section id="view-simulador" class="hidden space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="lmp-card rounded-2xl p-4">
             <label class="block text-[11px] font-extrabold text-neon uppercase mb-2">LOCAL 🏠</label>
-            <select id="sim-home" onchange="updateSimulatorPreview()" class="w-full rounded-xl bg-[#050608] border border-white/15 px-4 py-3 text-sm font-bold text-white focus:border-sky-400 focus:outline-none"></select>
+            <select id="sim-home" onchange="updateSimulatorPreview()" class="w-full rounded-xl bg-[#050608] border border-white/15 px-4 py-3 text-sm font-bold text-white focus:border-neon focus:outline-none"></select>
           </div>
           <div class="lmp-card rounded-2xl p-4">
             <label class="block text-[11px] font-extrabold text-neon uppercase mb-2">VISITANTE ✈️</label>
-            <select id="sim-away" onchange="updateSimulatorPreview()" class="w-full rounded-xl bg-[#050608] border border-white/15 px-4 py-3 text-sm font-bold text-white focus:border-sky-400 focus:outline-none"></select>
+            <select id="sim-away" onchange="updateSimulatorPreview()" class="w-full rounded-xl bg-[#050608] border border-white/15 px-4 py-3 text-sm font-bold text-white focus:border-neon focus:outline-none"></select>
           </div>
         </div>
         <div class="lmp-card rounded-2xl py-7 px-4">
           <div class="mx-auto max-w-2xl grid grid-cols-3 items-center text-center">
             <div class="flex flex-col items-center">
-              <img id="sim-home-logo" src="" class="h-16 w-16 sm:h-20 sm:w-20 object-contain drop-shadow-[0_0_16px_rgba(41,182,246,0.4)] mb-2">
+              <img id="sim-home-logo" src="" class="h-16 w-16 sm:h-20 sm:w-20 object-contain mb-2">
               <div id="sim-home-name" class="text-sm sm:text-base font-black text-white">-</div>
-              <div id="sim-home-qb" class="mono text-[11px] text-slate-400 mt-0.5">QB: -</div>
+              <div id="sim-home-sub" class="mono text-[11px] text-slate-400 mt-0.5">-</div>
             </div>
             <div class="text-2xl sm:text-3xl font-black italic text-neon-bright">VS</div>
             <div class="flex flex-col items-center">
-              <img id="sim-away-logo" src="" class="h-16 w-16 sm:h-20 sm:w-20 object-contain drop-shadow-[0_0_16px_rgba(41,182,246,0.4)] mb-2">
+              <img id="sim-away-logo" src="" class="h-16 w-16 sm:h-20 sm:w-20 object-contain mb-2">
               <div id="sim-away-name" class="text-sm sm:text-base font-black text-white">-</div>
-              <div id="sim-away-qb" class="mono text-[11px] text-slate-400 mt-0.5">QB: -</div>
+              <div id="sim-away-sub" class="mono text-[11px] text-slate-400 mt-0.5">-</div>
             </div>
           </div>
         </div>
-        <button onclick="loadMarketOddsIfAvailable()" class="lmp-btn-primary w-full rounded-2xl py-3.5 text-xs font-black tracking-wider uppercase transition">⚡ CARGAR CUOTAS Y LÍNEAS EN VIVO</button>
+        <button onclick="loadMarketOddsIfAvailable()" class="w-full rounded-2xl bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 py-3.5 text-xs font-black tracking-wider text-white uppercase shadow-lg hover:brightness-110 transition">
+          ⚡ CARGAR CUOTAS Y LÍNEAS EN VIVO
+        </button>
         <div class="lmp-panel rounded-2xl p-5 sm:p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
             <span class="text-xs font-extrabold text-white uppercase">🎯 AJUSTAR LÍNEAS O CUOTAS MANUALMENTE (DECIMAL EJ. 1.91 O AMERICANO EJ. -110)</span>
@@ -151,57 +353,57 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-[11px] text-slate-400 mb-1">Cuota ML Local</label>
-                <input type="text" id="sim-ml-home" placeholder="ej. 1.73 o -135" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-sky-400 focus:outline-none">
+                <input type="text" id="sim-ml-home" placeholder="ej. 1.85 o -118" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
               </div>
               <div>
                 <label class="block text-[11px] text-slate-400 mb-1">Cuota ML Visitante</label>
-                <input type="text" id="sim-ml-away" placeholder="ej. 2.10 o +110" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-sky-400 focus:outline-none">
+                <input type="text" id="sim-ml-away" placeholder="ej. 2.00 o +100" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
               </div>
             </div>
           </div>
           <div>
-            <div class="mono text-[11px] font-bold text-slate-400 uppercase mb-2">2. POINT SPREAD (HANDICAP PUNTOS)</div>
+            <div id="sim-spread-section-title" class="mono text-[11px] font-bold text-slate-400 uppercase mb-2">2. POINT SPREAD / PUCK LINE</div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div>
                 <label class="block text-[11px] text-slate-400 mb-1">Línea Local</label>
-                <input type="number" step="0.5" id="sim-line-spread" oninput="syncAwaySpreadInput()" placeholder="-2.5" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-neon focus:border-sky-400 focus:outline-none">
+                <input type="number" step="0.5" id="sim-line-spread" oninput="syncAwaySpreadInput()" placeholder="-1.5" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-neon focus:border-neon focus:outline-none">
               </div>
               <div>
                 <label class="block text-[11px] text-slate-400 mb-1">Cuota Local</label>
-                <input type="text" id="sim-odds-spread-home" value="1.91" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-sky-400 focus:outline-none">
+                <input type="text" id="sim-odds-spread-home" value="1.91" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
               </div>
               <div>
                 <label class="block text-[11px] text-slate-400 mb-1">Línea Visitante</label>
-                <input type="text" id="sim-line-spread-away" readonly placeholder="+2.5" class="mono w-full rounded-xl bg-[#0e131b]/60 border border-white/10 px-4 py-2.5 text-sm font-bold text-neon">
+                <input type="text" id="sim-line-spread-away" readonly placeholder="+1.5" class="mono w-full rounded-xl bg-[#0e131b]/60 border border-white/10 px-4 py-2.5 text-sm font-bold text-neon">
               </div>
               <div>
                 <label class="block text-[11px] text-slate-400 mb-1">Cuota Visitante</label>
-                <input type="text" id="sim-odds-spread-away" value="1.91" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-sky-400 focus:outline-none">
+                <input type="text" id="sim-odds-spread-away" value="1.91" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
               </div>
             </div>
           </div>
           <div>
-            <div class="mono text-[11px] font-bold text-slate-400 uppercase mb-2">3. TOTAL DE PUNTOS (OVER / UNDER) Y AJUSTE QB</div>
+            <div id="sim-total-section-title" class="mono text-[11px] font-bold text-slate-400 uppercase mb-2">3. TOTAL DE GOLES / PUNTOS (OVER / UNDER)</div>
             <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-4">
               <div>
                 <label class="block text-[11px] text-slate-400 mb-1">Línea Total</label>
-                <input type="number" step="0.5" id="sim-line-total" placeholder="46.5" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-neon focus:border-sky-400 focus:outline-none">
+                <input type="number" step="0.5" id="sim-line-total" placeholder="6.0" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-neon focus:border-neon focus:outline-none">
               </div>
               <div>
                 <label class="block text-[11px] text-slate-400 mb-1">Cuota Over</label>
-                <input type="text" id="sim-odds-over" value="1.91" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-sky-400 focus:outline-none">
+                <input type="text" id="sim-odds-over" value="1.91" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
               </div>
               <div>
                 <label class="block text-[11px] text-slate-400 mb-1">Cuota Under</label>
-                <input type="text" id="sim-odds-under" value="1.91" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-sky-400 focus:outline-none">
+                <input type="text" id="sim-odds-under" value="1.91" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Ajuste QB Local (pts)</label>
-                <input type="number" step="0.5" id="sim-qb-home" value="0" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-sky-400 focus:outline-none">
+                <label id="sim-adj-home-lbl" class="block text-[11px] text-slate-400 mb-1">Ajuste Local</label>
+                <input type="number" step="0.25" id="sim-adj-home" value="0" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Ajuste QB Visita (pts)</label>
-                <input type="number" step="0.5" id="sim-qb-away" value="0" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-sky-400 focus:outline-none">
+                <label id="sim-adj-away-lbl" class="block text-[11px] text-slate-400 mb-1">Ajuste Visita</label>
+                <input type="number" step="0.25" id="sim-adj-away" value="0" class="mono w-full rounded-xl bg-[#0e131b] border border-white/15 px-4 py-2.5 text-sm font-bold text-white focus:border-neon focus:outline-none">
               </div>
             </div>
           </div>
@@ -213,16 +415,16 @@
       <section id="view-auditoria" class="hidden space-y-6">
         <div class="lmp-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div id="audit-calibration-summary" class="mono text-xs text-slate-300"></div>
-          <button onclick="triggerRecalibration()" id="btn-recal" class="rounded-full border border-sky-400/50 bg-sky-500/15 hover:bg-sky-500/25 px-4 py-1.5 text-[11px] font-extrabold text-sky-300 transition">⚡ Recalibrar Modelo</button>
+          <button onclick="triggerRecalibration()" id="btn-recal" class="rounded-full border border-neon bg-neon-soft px-4 py-1.5 text-[11px] font-extrabold text-neon-bright transition">⚡ Recalibrar Modelo</button>
         </div>
-        <div id="audit-weeks-container" class="space-y-8"></div>
+        <div id="audit-blocks-container" class="space-y-8"></div>
         <div class="lmp-panel rounded-2xl p-5">
           <h3 class="mono text-xs font-extrabold text-neon uppercase mb-3">🧠 BITÁCORA DE AUTO-CALIBRACIÓN Y REENTRENAMIENTO (LIGHTGBM + ELO)</h3>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead class="mono border-b border-white/10 text-[11px] text-slate-400">
                 <tr>
-                  <th class="py-2 px-3">VERSIÓN</th><th class="py-2 px-3">FECHA</th><th class="py-2 px-3">PESO EPA/ELO</th><th class="py-2 px-3">PESO LIGHTGBM</th><th class="py-2 px-3">MAE SPREAD</th>
+                  <th class="py-2 px-3">VERSIÓN</th><th class="py-2 px-3">FECHA</th><th class="py-2 px-3">PESO ESTRUCTURAL</th><th class="py-2 px-3">PESO LIGHTGBM</th><th class="py-2 px-3">MAE</th>
                 </tr>
               </thead>
               <tbody id="calibration-table" class="mono divide-y divide-white/5"></tbody>
@@ -234,13 +436,13 @@
       <!-- TAB 4: NOTICIAS -->
       <section id="view-noticias" class="hidden space-y-5">
         <div class="lmp-panel rounded-2xl p-5">
-          <h2 class="text-base font-black text-white uppercase">NOTICIAS, BAJAS Y ALERTAS EXTRA-CANCHA · NFL (ESPAÑOL)</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Reporte oficial de lesionados/suspendidos con impacto estimado en puntos y titulares recientes.</p>
+          <h2 id="news-header-title" class="text-base font-black text-white uppercase">NOTICIAS Y ALERTAS EXTRA-CANCHA (ESPAÑOL)</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Reporte oficial de lesionados con impacto estimado y titulares recientes.</p>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="lg:col-span-2 space-y-3" id="news-list"></div>
           <div class="lmp-card rounded-2xl p-4">
-            <h3 class="mono text-xs font-extrabold text-neon uppercase mb-3">🚑 BAJAS CLAVE DE LA SEMANA (IMPACTO WAR)</h3>
+            <h3 class="mono text-xs font-extrabold text-neon uppercase mb-3">🚑 BAJAS CLAVE DE LA JORNADA</h3>
             <div id="injuries-list" class="space-y-2 max-h-[700px] overflow-y-auto pr-1"></div>
           </div>
         </div>
@@ -251,11 +453,7 @@
         <div class="lmp-card rounded-2xl overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-              <thead class="mono border-b border-white/10 bg-[#080a0f] text-[11px] font-extrabold text-neon">
-                <tr>
-                  <th class="py-3.5 px-4">POS · EQUIPO</th><th class="py-3.5 px-3 text-center">RÉCORD</th><th class="py-3.5 px-3 text-center">PF/J</th><th class="py-3.5 px-3 text-center">PC/J</th><th class="py-3.5 px-3 text-center">OFF EPA</th><th class="py-3.5 px-3 text-center">DEF EPA</th><th class="py-3.5 px-3">QB TITULAR</th><th class="py-3.5 px-3 text-center">ELO</th><th class="py-3.5 px-4 text-right">PYTH %</th>
-                </tr>
-              </thead>
+              <thead id="teams-table-head" class="mono border-b border-white/10 bg-[#080a0f] text-[11px] font-extrabold text-neon"></thead>
               <tbody id="teams-table-body" class="divide-y divide-white/5"></tbody>
             </table>
           </div>
@@ -264,69 +462,37 @@
     </main>
   </div>
 
-  <!-- MODAL 1: EMPARRILLADO SIMULADO + BALÓN DE FÚTBOL AMERICANO -->
+  <!-- ==================== MODAL 1: CANCHA / PISTA ANIMADA EN TIEMPO REAL ==================== -->
   <div id="live-sim-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/90 backdrop-blur-sm p-4">
     <div class="lmp-panel w-full max-w-2xl rounded-3xl p-6 sm:p-8 relative">
       <div class="flex items-center justify-between mb-4">
-        <span class="mono text-xs font-extrabold tracking-widest text-neon uppercase">ANALIZANDO EN TIEMPO REAL · EMPARRILLADO IA</span>
+        <span id="anim-header-label" class="mono text-xs font-extrabold tracking-widest text-neon uppercase">ANALIZANDO EN TIEMPO REAL · LIVE</span>
         <span class="mono flex items-center gap-1.5 text-xs font-extrabold text-rose-500"><span class="h-2.5 w-2.5 rounded-full bg-rose-500 animate-ping"></span> LIVE</span>
       </div>
 
-      <div class="relative h-48 w-full rounded-2xl border-2 border-sky-400/60 shadow-[0_0_25px_rgba(41,182,246,0.2)] overflow-hidden mb-5 flex">
-        <div class="w-14 sm:w-16 h-full bg-sky-500/20 border-r-2 border-sky-400/70 flex flex-col items-center justify-center z-10">
-          <span id="anim-home-abbr" class="mono text-sm sm:text-base font-black text-neon-bright -rotate-90 tracking-widest">HOME</span>
-          <span class="mono text-[8px] text-sky-300/70 mt-4">LOCAL</span>
-        </div>
-        <div class="gridiron-field relative flex-1 h-full flex flex-col justify-between py-2 px-3">
-          <div class="mono flex justify-between text-[10px] font-extrabold text-sky-400/45 select-none px-1">
-            <span>10</span><span>20</span><span>30</span><span>40</span><span class="text-sky-300/80">50</span><span>40</span><span>30</span><span>20</span><span>10</span>
-          </div>
-          <div class="relative flex-1 flex items-center justify-center">
-            <div class="w-full border-t border-dashed border-sky-400/25"></div>
-            <div id="anim-ball-wrapper" class="absolute transition-all duration-700 ease-in-out" style="transform: translateX(0px);">
-              <svg class="w-11 h-7 drop-shadow-[0_0_14px_rgba(41,182,246,0.95)]" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <ellipse cx="32" cy="20" rx="28" ry="15" fill="#0f172a" stroke="#29b6f6" stroke-width="3"/>
-                <path d="M12 8C16 14 16 26 12 32" stroke="#38bdf8" stroke-width="2.2"/>
-                <path d="M52 8C48 14 48 26 52 32" stroke="#38bdf8" stroke-width="2.2"/>
-                <line x1="22" y1="20" x2="42" y2="20" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
-                <line x1="25" y1="16.5" x2="25" y2="23.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-                <line x1="29.5" y1="16.5" x2="29.5" y2="23.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-                <line x1="34.5" y1="16.5" x2="34.5" y2="23.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-                <line x1="39" y1="16.5" x2="39" y2="23.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-          </div>
-          <div class="mono flex justify-between text-[10px] font-extrabold text-sky-400/45 select-none px-1">
-            <span>10</span><span>20</span><span>30</span><span>40</span><span class="text-sky-300/80">50</span><span>40</span><span>30</span><span>20</span><span>10</span>
-          </div>
-        </div>
-        <div class="w-14 sm:w-16 h-full bg-cyan-500/20 border-l-2 border-sky-400/70 flex flex-col items-center justify-center z-10">
-          <span id="anim-away-abbr" class="mono text-sm sm:text-base font-black text-neon-bright rotate-90 tracking-widest">AWAY</span>
-          <span class="mono text-[8px] text-sky-300/70 mt-4">VISITA</span>
-        </div>
-      </div>
+      <div id="anim-arena-container" class="relative h-48 w-full rounded-2xl border-2 border-neon overflow-hidden mb-5 flex"></div>
 
       <div class="h-2 w-full rounded-full bg-slate-900 overflow-hidden mb-5">
-        <div id="anim-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 shadow-[0_0_15px_#29b6f6] transition-all duration-500" style="width: 10%"></div>
+        <div id="anim-progress-bar" class="h-full bg-neon-solid transition-all duration-500" style="width: 10%"></div>
       </div>
       <div id="anim-console-logs" class="mono space-y-1.5 text-[11px] sm:text-xs text-slate-300 min-h-[145px]"></div>
       <div class="mt-5 text-center">
-        <button onclick="skipAnimationAndShowReport()" class="rounded-full border border-white/15 bg-white/5 hover:border-sky-400/50 px-5 py-2 text-xs font-extrabold text-slate-300 uppercase transition">SALTAR ▸</button>
+        <button onclick="skipAnimationAndShowReport()" class="rounded-full border border-white/15 bg-white/5 hover:border-neon px-5 py-2 text-xs font-extrabold text-slate-300 uppercase transition">SALTAR ▸</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: REPORTE COMPLETO + VALUE BET / ELITE BET -->
+  <!-- ==================== MODAL 2: REPORTE COMPLETO + ELITE BET / VALUE BET ==================== -->
   <div id="analysis-report-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/90 backdrop-blur-sm p-3 sm:p-6">
-    <div class="mx-auto max-w-4xl rounded-3xl bg-[#080b10] border border-sky-400/40 shadow-[0_0_40px_rgba(41,182,246,0.18)] overflow-hidden">
+    <div class="mx-auto max-w-4xl rounded-3xl bg-[#080b10] border border-neon overflow-hidden">
       <div class="flex items-center justify-between border-b border-white/10 px-6 py-4 bg-[#050608]">
         <h2 id="rep-title" class="text-base sm:text-lg font-black text-white">Matchup</h2>
-        <button onclick="closeReportModal()" class="rounded-lg border border-white/15 bg-white/5 hover:border-sky-400 px-3 py-1.5 text-xs font-extrabold text-slate-200">✕ CERRAR</button>
+        <button onclick="closeReportModal()" class="rounded-lg border border-white/15 bg-white/5 hover:border-neon px-3 py-1.5 text-xs font-extrabold text-slate-200">✕ CERRAR</button>
       </div>
       <div class="p-5 sm:p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div id="rep-subtitle" class="mono text-xs font-extrabold text-neon uppercase">LA MAÑA PICKS · BLITZ-IA LIGHTGBM + ELO (25,000 SIMS)</div>
+            <div id="rep-subtitle" class="mono text-xs font-extrabold text-neon uppercase">LA MAÑA PICKS · MONTE CARLO 25,000 SIMS</div>
             <div id="rep-metrics-line" class="mono text-xs text-slate-400 mt-1"></div>
           </div>
           <div class="flex items-center gap-2.5">
@@ -352,7 +518,7 @@
         <div class="rounded-2xl bg-[#050608] border border-white/10 p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span class="text-xs font-bold text-slate-300">Marcadores Exactos Más Probables (Top 8):</span>
-            <span id="rep-key-numbers" class="mono text-[11px] text-slate-400"></span>
+            <span id="rep-extra-notes" class="mono text-[11px] text-slate-400"></span>
           </div>
           <div id="rep-exact-scores" class="flex flex-wrap gap-2"></div>
         </div>
@@ -364,11 +530,13 @@
     const API_BASE = "https://blitz-ia-predictor.onrender.com";
     const ACCESS_PIN = "2026";
     let currentPin = "";
-    let dashboardData = null;
-    let selectedDayFilter = "ALL";
+    let activeSport = "nhl";
+    let sportData = { nfl: null, nhl: null };
+    let selectedFilter = "ALL";
     let currentReportContext = null;
     let animTimer = null;
 
+    // ==================== PIN ====================
     function pressPin(digit, btnEl) {
       if (btnEl) {
         btnEl.classList.add("pin-key-flash");
@@ -379,8 +547,8 @@
       updatePinDots();
       if (currentPin.length === 4) {
         if (currentPin === ACCESS_PIN) {
-          sessionStorage.setItem("blitz_ia_auth", "1");
-          setTimeout(showApp, 150);
+          sessionStorage.setItem("lmp_sports_auth", "1");
+          setTimeout(openHub, 150);
         } else {
           const err = document.getElementById("pin-error");
           err.style.opacity = "1";
@@ -390,10 +558,8 @@
     }
     function clearPin() { currentPin = ""; updatePinDots(); }
     function submitPinManual() {
-      if (currentPin === ACCESS_PIN) {
-        sessionStorage.setItem("blitz_ia_auth", "1");
-        showApp();
-      } else {
+      if (currentPin === ACCESS_PIN) { sessionStorage.setItem("lmp_sports_auth", "1"); openHub(); }
+      else {
         const err = document.getElementById("pin-error");
         err.style.opacity = "1";
         setTimeout(() => { currentPin = ""; updatePinDots(); err.style.opacity = "0"; }, 750);
@@ -413,13 +579,80 @@
         else if (e.key === "Backspace") clearPin();
       }
     });
-    function lockApp() { sessionStorage.removeItem("blitz_ia_auth"); location.reload(); }
-    function showApp() {
+    function lockApp() { sessionStorage.removeItem("lmp_sports_auth"); location.reload(); }
+    function openHub() {
       document.getElementById("lock-screen").classList.add("hidden");
-      document.getElementById("app-container").classList.remove("hidden");
-      fetchDashboardData();
+      document.getElementById("sport-workspace").classList.add("hidden");
+      document.getElementById("hub-screen").classList.remove("hidden");
     }
-    if (sessionStorage.getItem("blitz_ia_auth") === "1") showApp();
+    if (sessionStorage.getItem("lmp_sports_auth") === "1") openHub();
+
+    function backToHub() {
+      document.getElementById("sport-workspace").classList.add("hidden");
+      document.getElementById("hub-screen").classList.remove("hidden");
+    }
+
+    // ==================== ENTRAR A UN DEPORTE (NHL O NFL) ====================
+    async function enterSport(sport) {
+      activeSport = sport;
+      selectedFilter = "ALL";
+      document.body.className = `theme-${sport} min-h-screen antialiased`;
+
+      document.getElementById("hub-screen").classList.add("hidden");
+      document.getElementById("sport-workspace").classList.remove("hidden");
+      document.querySelectorAll("main > section").forEach(s => s.classList.add("hidden"));
+      document.getElementById("loading-banner").classList.remove("hidden");
+
+      if (sport === "nhl") {
+        document.getElementById("ws-mascot-img").src = "mascota-nhl.png";
+        document.getElementById("ws-league-badge").textContent = "NHL";
+        document.getElementById("ws-title").textContent = "FROST-IA · HOCKEY";
+        document.getElementById("loading-text").textContent = "Sincronizando NHL 2025-26 + 2026-27, Porteros SV%, xG y Monte Carlo 25,000 Sims...";
+        document.getElementById("sim-spread-section-title").textContent = "2. PUCK LINE (HÁNDICAP DE GOLES -1.5 / +1.5)";
+        document.getElementById("sim-total-section-title").textContent = "3. TOTAL DE GOLES (OVER / UNDER) Y AJUSTE PORTERO";
+        document.getElementById("sim-adj-home-lbl").textContent = "Ajuste Portero Local (goles)";
+        document.getElementById("sim-adj-away-lbl").textContent = "Ajuste Portero Visita (goles)";
+        document.getElementById("news-header-title").textContent = "NOTICIAS, LESIONES Y ALERTAS · NHL (ESPAÑOL)";
+      } else {
+        document.getElementById("ws-mascot-img").src = "mascota-nfl.png";
+        document.getElementById("ws-league-badge").textContent = "NFL";
+        document.getElementById("ws-title").textContent = "BLITZ-IA · FÚTBOL AMERICANO";
+        document.getElementById("loading-text").textContent = "Sincronizando NFL 2025-26 + 2026-27, EPA/Play, QB Rating, Clima y Monte Carlo 25,000 Sims...";
+        document.getElementById("sim-spread-section-title").textContent = "2. POINT SPREAD (HÁNDICAP DE PUNTOS)";
+        document.getElementById("sim-total-section-title").textContent = "3. TOTAL DE PUNTOS (OVER / UNDER) Y AJUSTE QB";
+        document.getElementById("sim-adj-home-lbl").textContent = "Ajuste QB Local (pts)";
+        document.getElementById("sim-adj-away-lbl").textContent = "Ajuste QB Visita (pts)";
+        document.getElementById("news-header-title").textContent = "NOTICIAS, BAJAS Y ALERTAS EXTRA-CANCHA · NFL (ESPAÑOL)";
+      }
+
+      switchTab("partidos");
+      await loadSportDashboard(sport);
+    }
+
+    async function loadSportDashboard(sport) {
+      try {
+        const res = await fetch(`${API_BASE}/api/${sport}/dashboard`);
+        sportData[sport] = await res.json();
+        document.getElementById("loading-banner").classList.add("hidden");
+        document.getElementById("view-partidos").classList.remove("hidden");
+        renderWorkspace();
+      } catch (e) {
+        setTimeout(() => loadSportDashboard(sport), 8000);
+      }
+    }
+
+    async function triggerRecalibration() {
+      const btn = document.getElementById("btn-recal");
+      btn.textContent = "⏳ Calibrando...";
+      btn.disabled = true;
+      try {
+        await fetch(`${API_BASE}/api/${activeSport}/recalibrate`, { method: "POST" });
+        await loadSportDashboard(activeSport);
+      } finally {
+        btn.textContent = "⚡ Recalibrar Modelo";
+        btn.disabled = false;
+      }
+    }
 
     function switchTab(tab) {
       document.querySelectorAll("main > section").forEach(sec => sec.classList.add("hidden"));
@@ -433,42 +666,21 @@
       active.classList.remove("text-slate-400");
     }
 
-    async function fetchDashboardData() {
-      try {
-        const res = await fetch(`${API_BASE}/api/dashboard`);
-        dashboardData = await res.json();
-        document.getElementById("loading-banner").classList.add("hidden");
-        document.getElementById("view-partidos").classList.remove("hidden");
-        renderAll();
-      } catch (e) {
-        setTimeout(fetchDashboardData, 8000);
-      }
-    }
-
-    async function triggerRecalibration() {
-      const btn = document.getElementById("btn-recal");
-      btn.textContent = "⏳ Calibrando...";
-      btn.disabled = true;
-      try {
-        await fetch(`${API_BASE}/api/recalibrate`, { method: "POST" });
-        await fetchDashboardData();
-      } finally {
-        btn.textContent = "⚡ Recalibrar Modelo";
-        btn.disabled = false;
-      }
-    }
-
-    function getTeamLogo(abbr) {
-      const g = (dashboardData.games || []).find(x => x.home_team === abbr || x.away_team === abbr);
+    function getLogo(abbr) {
+      const data = sportData[activeSport];
+      const g = (data?.games || []).find(x => x.home_team === abbr || x.away_team === abbr);
       if (g) return g.home_team === abbr ? g.home_logo : g.away_logo;
-      const map = { WAS: "wsh", LAR: "lar" };
-      return `https://a.espncdn.com/i/teamlogos/nfl/500/${(map[abbr] || abbr).toLowerCase()}.png`;
+      if (activeSport === "nhl") {
+        const map = { LAK: "la", NJD: "nj", SJS: "sj", TBL: "tb", UTA: "utah" };
+        return `https://a.espncdn.com/i/teamlogos/nhl/500/${(map[abbr] || abbr).toLowerCase()}.png`;
+      }
+      const mapNfl = { WAS: "wsh", LAR: "lar" };
+      return `https://a.espncdn.com/i/teamlogos/nfl/500/${(mapNfl[abbr] || abbr).toLowerCase()}.png`;
     }
 
     function formatCDMX(isoStr) {
       try {
-        const d = new Date(isoStr);
-        return d.toLocaleTimeString("es-MX", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", hour12: true }) + " CDMX";
+        return new Date(isoStr).toLocaleTimeString("es-MX", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", hour12: true }) + " CDMX";
       } catch { return ""; }
     }
 
@@ -479,187 +691,185 @@
         const day = d.toLocaleDateString("es-MX", { timeZone: "America/Mexico_City", day: "numeric" });
         const mo = d.toLocaleDateString("es-MX", { timeZone: "America/Mexico_City", month: "short" }).replace(".", "").toUpperCase();
         return `${wd} ${day} ${mo}`;
-      } catch { return "SEM"; }
+      } catch { return "HOY"; }
     }
 
-    function renderAll() {
-      const st = dashboardData.model_state;
-      document.getElementById("badge-version").textContent = `${st.version} · MC 25K`;
-      document.getElementById("model-health-mini").textContent =
-        `${st.version} | Pesos: ${Math.round(st.weight_structural*100)}% EPA / ${Math.round(st.weight_ml*100)}% LGB | MAE: ${st.spread_mae} pts`;
+    function renderWorkspace() {
+      const data = sportData[activeSport];
+      if (!data) return;
+      const st = data.model_state;
+      document.getElementById("ws-version-badge").textContent = `${st.version} · MC 25K`;
+
+      if (activeSport === "nhl") {
+        document.getElementById("model-health-mini").textContent =
+          `${st.version} | Pesos: ${Math.round(st.weight_poisson*100)}% xG-Poisson / ${Math.round(st.weight_ml*100)}% LGB | MAE: ${st.goals_mae} goles`;
+        document.getElementById("ranking-title").textContent = "RANKING DIARIO NHL · MEJORES PICKS MULTI-MERCADO (ML · PUCK LINE · TOTAL GOLES)";
+      } else {
+        document.getElementById("model-health-mini").textContent =
+          `${st.version} | Pesos: ${Math.round(st.weight_structural*100)}% EPA / ${Math.round(st.weight_ml*100)}% LGB | MAE: ${st.spread_mae} pts`;
+        document.getElementById("ranking-title").textContent = "RANKING DE LA SEMANA NFL · MEJORES PICKS MULTI-MERCADO (SPREAD · TOTALES · ML)";
+      }
 
       renderDayFilters();
-      renderParlayWidgets();
-      renderRankingAndGames();
+      renderParlayDrawers();
+      renderRankingAndCards();
       populateSimulator();
-      renderAudit();
+      renderAuditView();
       renderNewsAndInjuries();
       renderTeamsTable();
     }
 
+    // ==================== PARLAYS DESPLEGABLES POR DÍA (NHL) O SEMANA (NFL) ====================
     function toggleParlayDrawer(id) {
       const body = document.getElementById(`${id}-body`);
       const arrow = document.getElementById(`${id}-arrow`);
+      if (!body) return;
       const isHidden = body.classList.contains("hidden");
-      if (isHidden) {
-        body.classList.remove("hidden");
-        arrow.textContent = "▴ OCULTAR";
-      } else {
-        body.classList.add("hidden");
-        arrow.textContent = "▾ DESPLEGAR";
-      }
+      body.classList.toggle("hidden", !isHidden);
+      arrow.textContent = isHidden ? "▴ OCULTAR" : "▾ DESPLEGAR";
     }
 
-    function renderParlayWidgets() {
-      const parlays = dashboardData.parlays || {};
-      const conf = parlays.confiable;
-      const arr = parlays.arriesgado;
+    function renderParlayCardHtml(parlay, drawerId, isOrange) {
+      if (!parlay) return "";
+      const titleClass = isOrange ? "text-neon-orange" : "text-neon-bright";
+      const pillBg = isOrange ? "bg-[#ff6d00]" : "bg-neon-solid";
+      const icon = isOrange ? "🔥" : "🛡️";
+      const hoverBorder = isOrange ? "hover:border-orange-400/50" : "hover:border-neon";
+      const badgeBg = isOrange ? "bg-orange-500/15 text-orange-300" : "bg-neon-soft text-neon-bright";
 
-      const confEl = document.getElementById("parlay-confiable-wrapper");
-      if (conf) {
-        confEl.innerHTML = `
-          <button onclick="toggleParlayDrawer('parlay-conf')" class="w-full px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:bg-sky-500/5 transition">
-            <div class="flex items-center gap-3">
-              <span class="rounded-full bg-sky-400 px-3 py-0.5 text-[10px] font-black text-slate-950 uppercase tracking-wider">🛡️ ${conf.count} PICKS</span>
-              <span class="text-xs sm:text-sm font-black tracking-wide text-neon-bright uppercase">PARLAY BLITZ-IA CONFIABLE</span>
-            </div>
-            <div class="flex items-center gap-4">
-              <span class="mono text-xs text-slate-300">Prob. Combinada: <strong class="text-neon-bright">${conf.combined_prob}%</strong> · Momio Justo: <strong class="text-white">${conf.fair_american}</strong></span>
-              <span id="parlay-conf-arrow" class="mono text-[11px] font-extrabold text-neon">▾ DESPLEGAR</span>
-            </div>
-          </button>
-          <div id="parlay-conf-body" class="hidden border-t border-sky-400/25 px-5 py-4 bg-[#070a10] space-y-2.5">
-            ${conf.legs.map((l, i) => `
-              <div onclick="triggerGameAnalysis('${l.away_team}', '${l.home_team}', null, true)" class="cursor-pointer rounded-xl bg-[#0c111a] hover:border-sky-400/50 border border-white/10 px-4 py-2.5 flex items-center justify-between gap-3 transition">
-                <div class="flex items-center gap-3">
-                  <span class="mono text-xs font-black text-neon">#${i+1}</span>
-                  <img src="${l.home_logo}" class="h-6 w-6 object-contain">
-                  <span class="text-xs font-black text-white">${l.matchup}</span>
-                  <img src="${l.away_logo}" class="h-6 w-6 object-contain">
-                  <span class="mono hidden sm:inline text-[10px] text-slate-400">${formatDayCompact(l.kickoff)}</span>
-                </div>
-                <div class="flex items-center gap-3">
-                  <span class="text-xs font-black text-neon-bright">${l.pick_label}</span>
-                  <span class="mono rounded bg-sky-500/15 px-2 py-0.5 text-[11px] font-extrabold text-sky-300">${l.prob}%</span>
-                </div>
-              </div>
-            `).join("")}
+      return `
+        <button onclick="toggleParlayDrawer('${drawerId}')" class="w-full px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:bg-white/[0.02] transition">
+          <div class="flex items-center gap-3">
+            <span class="rounded-full ${pillBg} px-3 py-0.5 text-[10px] font-black text-slate-950 uppercase tracking-wider">${icon} ${parlay.count} PICKS</span>
+            <span class="text-xs sm:text-sm font-black tracking-wide ${titleClass} uppercase">${parlay.name}</span>
           </div>
-        `;
+          <div class="flex items-center gap-4">
+            <span class="mono text-xs text-slate-300">Prob. Combinada: <strong class="${titleClass}">${parlay.combined_prob}%</strong> · Momio Justo: <strong class="text-white">${parlay.fair_american}</strong></span>
+            <span id="${drawerId}-arrow" class="mono text-[11px] font-extrabold ${titleClass}">▾ DESPLEGAR</span>
+          </div>
+        </button>
+        <div id="${drawerId}-body" class="hidden border-t border-white/10 px-5 py-4 bg-[#070a10] space-y-2.5">
+          ${parlay.legs.map((l, i) => `
+            <div onclick="triggerGameAnalysis('${l.away_team}', '${l.home_team}', null, true)" class="cursor-pointer rounded-xl bg-[#0c111a] ${hoverBorder} border border-white/10 px-4 py-2.5 flex items-center justify-between gap-3 transition">
+              <div class="flex items-center gap-3">
+                <span class="mono text-xs font-black ${titleClass}">#${i+1}</span>
+                <img src="${l.home_logo}" class="h-6 w-6 object-contain">
+                <span class="text-xs font-black text-white">${l.matchup}</span>
+                <img src="${l.away_logo}" class="h-6 w-6 object-contain">
+                <span class="mono hidden sm:inline text-[10px] text-slate-400">${formatDayCompact(l.kickoff)}</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-black ${titleClass}">${l.pick_label}</span>
+                <span class="mono rounded ${badgeBg} px-2 py-0.5 text-[11px] font-extrabold">${l.prob}%</span>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderParlayDrawers() {
+      const data = sportData[activeSport];
+      let conf = null, arr = null;
+
+      if (activeSport === "nhl") {
+        // En NHL elige el parlay del día seleccionado (HOY por defecto, o MAÑANA si filtra mañana)
+        const daily = data.parlays || {};
+        const todayStr = (data.games?.[0] && formatDayCompact(data.games[0].kickoff)) || "";
+        const useTomorrow = selectedFilter !== "ALL" && selectedFilter !== todayStr && daily.tomorrow;
+        const pack = useTomorrow ? daily.tomorrow : (daily.today || daily.tomorrow || {});
+        conf = pack.confiable;
+        arr = pack.arriesgado;
+      } else {
+        conf = data.parlays?.confiable;
+        arr = data.parlays?.arriesgado;
       }
 
-      const arrEl = document.getElementById("parlay-arriesgado-wrapper");
-      if (arr) {
-        arrEl.innerHTML = `
-          <button onclick="toggleParlayDrawer('parlay-arr')" class="w-full px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:bg-orange-500/5 transition">
-            <div class="flex items-center gap-3">
-              <span class="rounded-full bg-[#ff6d00] px-3 py-0.5 text-[10px] font-black text-slate-950 uppercase tracking-wider">🔥 ${arr.count} PICKS</span>
-              <span class="text-xs sm:text-sm font-black tracking-wide text-neon-orange uppercase">PARLAY BLITZ-IA ARRIESGADO</span>
-            </div>
-            <div class="flex items-center gap-4">
-              <span class="mono text-xs text-slate-300">Prob. Combinada: <strong class="text-neon-orange">${arr.combined_prob}%</strong> · Momio Justo: <strong class="text-white">${arr.fair_american}</strong></span>
-              <span id="parlay-arr-arrow" class="mono text-[11px] font-extrabold text-neon-orange">▾ DESPLEGAR</span>
-            </div>
-          </button>
-          <div id="parlay-arr-body" class="hidden border-t border-orange-500/25 px-5 py-4 bg-[#070a10] space-y-2.5">
-            ${arr.legs.map((l, i) => `
-              <div onclick="triggerGameAnalysis('${l.away_team}', '${l.home_team}', null, true)" class="cursor-pointer rounded-xl bg-[#0c111a] hover:border-orange-400/50 border border-white/10 px-4 py-2.5 flex items-center justify-between gap-3 transition">
-                <div class="flex items-center gap-3">
-                  <span class="mono text-xs font-black text-neon-orange">#${i+1}</span>
-                  <img src="${l.home_logo}" class="h-6 w-6 object-contain">
-                  <span class="text-xs font-black text-white">${l.matchup}</span>
-                  <img src="${l.away_logo}" class="h-6 w-6 object-contain">
-                  <span class="mono hidden sm:inline text-[10px] text-slate-400">${formatDayCompact(l.kickoff)}</span>
-                </div>
-                <div class="flex items-center gap-3">
-                  <span class="text-xs font-black text-neon-orange">${l.pick_label}</span>
-                  <span class="mono rounded bg-orange-500/15 px-2 py-0.5 text-[11px] font-extrabold text-orange-300">${l.prob}%</span>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        `;
-      }
+      document.getElementById("parlay-confiable-wrapper").innerHTML = renderParlayCardHtml(conf, "parlay-conf", false);
+      document.getElementById("parlay-arriesgado-wrapper").innerHTML = renderParlayCardHtml(arr, "parlay-arr", true);
     }
 
     function renderDayFilters() {
-      const games = dashboardData.games || [];
+      const games = sportData[activeSport]?.games || [];
       const container = document.getElementById("day-filters");
       if (!games.length) { container.innerHTML = ""; return; }
 
-      const week = games[0].week;
       const daysMap = {};
       games.forEach(g => {
-        const label = formatDayCompact(g.kickoff);
-        daysMap[label] = (daysMap[label] || 0) + 1;
+        const lbl = formatDayCompact(g.kickoff);
+        daysMap[lbl] = (daysMap[lbl] || 0) + 1;
       });
 
+      const prefix = activeSport === "nhl" ? "NHL" : `S${games[0].week}`;
       let html = `
-        <button onclick="setDayFilter('ALL')" class="rounded-full border px-3 py-1 text-[11px] font-extrabold uppercase transition ${selectedDayFilter === 'ALL' ? 'lmp-pill-active' : 'bg-[#0a0d12] border-white/10 text-slate-300 hover:border-sky-400/40'}">
-          PRÓX · S${week} · ${games.length}
+        <button onclick="setDayFilter('ALL')" class="rounded-full border px-3 py-1 text-[11px] font-extrabold uppercase transition ${selectedFilter === 'ALL' ? 'lmp-pill-active' : 'bg-[#0a0d12] border-white/10 text-slate-300 hover:border-neon'}">
+          PRÓX · ${prefix} · ${games.length}
         </button>
       `;
       Object.entries(daysMap).forEach(([day, count]) => {
-        const active = selectedDayFilter === day;
+        const active = selectedFilter === day;
         html += `
-          <button onclick="setDayFilter('${day}')" class="rounded-full border px-3 py-1 text-[11px] font-extrabold uppercase transition ${active ? 'lmp-pill-active' : 'bg-[#0a0d12] border-white/10 text-slate-300 hover:border-sky-400/40'}">
-            S${week} · ${day} · ${count}
+          <button onclick="setDayFilter('${day}')" class="rounded-full border px-3 py-1 text-[11px] font-extrabold uppercase transition ${active ? 'lmp-pill-active' : 'bg-[#0a0d12] border-white/10 text-slate-300 hover:border-neon'}">
+            ${day} · ${count}
           </button>
         `;
       });
       html += `
-        <button onclick="switchTab('auditoria')" class="rounded-full border border-white/10 bg-[#0a0d12] hover:border-sky-400/40 px-3 py-1 text-[11px] font-extrabold text-slate-300 uppercase transition">
-          AUDITORÍA SEMANAL
+        <button onclick="switchTab('auditoria')" class="rounded-full border border-white/10 bg-[#0a0d12] hover:border-neon px-3 py-1 text-[11px] font-extrabold text-slate-300 uppercase transition">
+          AUDITORÍA POR JORNADA
         </button>
       `;
       container.innerHTML = html;
     }
 
     function setDayFilter(day) {
-      selectedDayFilter = day;
+      selectedFilter = day;
       renderDayFilters();
-      renderRankingAndGames();
+      renderParlayDrawers();
+      renderRankingAndCards();
     }
 
-    function getTacticalSubtitle(g) {
-      const bp = g.best_pick;
-      if (bp.market === "TOTAL" && bp.side === "UNDER") return "DEFENSIVAS SÓLIDAS · BAJA PROYECCIÓN DE PUNTOS";
-      if (bp.market === "TOTAL" && bp.side === "OVER") return "ATAQUES EXPLOSIVOS · ALTO RITMO DE POSESIONES";
-      if (bp.market === "SPREAD") return `VENTAJA EN LÍNEA (+${bp.edge} PTS DE EDGE) · EFICIENCIA EPA`;
-      return "VICTORIA DIRECTA · FAVORITO SÓLIDO EN MONTE CARLO";
-    }
-
-    function renderRankingAndGames() {
-      let games = [...(dashboardData.games || [])];
-      if (selectedDayFilter !== "ALL") {
-        games = games.filter(g => formatDayCompact(g.kickoff) === selectedDayFilter);
+    function renderRankingAndCards() {
+      let games = [...(sportData[activeSport]?.games || [])];
+      if (selectedFilter !== "ALL") {
+        games = games.filter(g => formatDayCompact(g.kickoff) === selectedFilter);
       }
       games.sort((a, b) => (b.best_pick?.prob || 0) - (a.best_pick?.prob || 0));
 
       const rankList = document.getElementById("ranking-list");
       const grid = document.getElementById("games-grid");
 
-      rankList.innerHTML = games.map(g => `
-        <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="cursor-pointer rounded-xl bg-[#0e131b] hover:bg-[#131a26] border border-white/5 hover:border-sky-400/40 px-4 py-3 flex items-center justify-between gap-3 transition">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="text-xs sm:text-sm font-black text-white">${g.home_team} vs ${g.away_team}</span>
-              <span class="mono text-[11px] font-extrabold text-neon">S${g.week}</span>
+      rankList.innerHTML = games.map(g => {
+        const tag = activeSport === "nhl" ? formatDayCompact(g.kickoff) : `S${g.week}`;
+        return `
+          <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="cursor-pointer rounded-xl bg-[#0e131b] hover:bg-[#131a26] border border-white/5 hover:border-neon px-4 py-3 flex items-center justify-between gap-3 transition">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs sm:text-sm font-black text-white">${g.home_team} vs ${g.away_team}</span>
+                <span class="mono text-[11px] font-extrabold text-neon">${tag}</span>
+              </div>
+              <div class="text-[10px] font-semibold tracking-wider text-slate-400 uppercase mt-0.5">
+                ${g.best_pick.market} · PROYECCIÓN MONTE CARLO 25,000 SIMULACIONES
+              </div>
             </div>
-            <div class="text-[10px] font-semibold tracking-wider text-slate-400 uppercase mt-0.5">
-              ${getTacticalSubtitle(g)}
+            <div class="text-right">
+              <div class="text-xs sm:text-sm font-black text-white">${g.best_pick.label}</div>
+              <div class="mono text-xs font-extrabold text-neon-bright">${g.best_pick.prob}%</div>
             </div>
           </div>
-          <div class="text-right">
-            <div class="text-xs sm:text-sm font-black text-white">${g.best_pick.label}</div>
-            <div class="mono text-xs font-extrabold text-neon-bright">${g.best_pick.prob}%</div>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
       grid.innerHTML = games.map(g => {
         const s = g.simulation;
         const bp = g.best_pick;
+        const isNhl = activeSport === "nhl";
+        const tag = isNhl ? "NHL" : `S${g.week}`;
+        const projStr = isNhl ? `${s.proj_home_goals}–${s.proj_away_goals} goles` : `${s.proj_home_score}–${s.proj_away_score} pts`;
+        const lineStr = isNhl
+          ? `<span>Puck Line: <strong class="text-white">${g.home_team} ${s.market_puckline > 0 ? '+'+s.market_puckline : s.market_puckline}</strong></span><span>Over ${s.market_total}: <strong class="text-white">${s.prob_over}%</strong></span>`
+          : `<span>Spread: <strong class="text-white">${g.home_team} ${s.market_spread > 0 ? '+'+s.market_spread : s.market_spread}</strong></span><span>Over ${s.market_total}: <strong class="text-white">${s.prob_over}%</strong></span>`;
+
         return `
           <div class="lmp-card rounded-2xl p-4 flex flex-col justify-between">
             <div>
@@ -672,8 +882,8 @@
                   </div>
                 </div>
                 <div class="text-center">
-                  <div class="mono text-[10px] font-extrabold text-neon">S${g.week}</div>
-                  <div class="mx-auto mt-1 h-3.5 w-3.5 rounded-full border-2 border-sky-400 shadow-[0_0_8px_#29b6f6]"></div>
+                  <div class="mono text-[10px] font-extrabold text-neon">${tag}</div>
+                  <div class="mx-auto mt-1 h-3.5 w-3.5 rounded-full border-2 border-neon"></div>
                 </div>
                 <div class="flex items-center gap-2.5 text-right">
                   <div>
@@ -685,11 +895,10 @@
               </div>
               <div class="mono flex items-center justify-between text-[11px] text-slate-400 mb-2.5">
                 <span>${formatDayCompact(g.kickoff)} · ${formatCDMX(g.kickoff)}</span>
-                <span>Proy Pts <strong class="text-white">${s.proj_home_score}–${s.proj_away_score}</strong></span>
+                <span>Proy <strong class="text-white">${projStr}</strong></span>
               </div>
               <div class="mono rounded-lg bg-[#050608] border border-white/5 px-3 py-2 flex items-center justify-between text-[11px] text-slate-300 mb-3">
-                <span>Spread: <strong class="text-white">${g.home_team} ${s.market_spread > 0 ? '+'+s.market_spread : s.market_spread}</strong></span>
-                <span>Over ${s.market_total}: <strong class="text-white">${s.prob_over}%</strong></span>
+                ${lineStr}
               </div>
               <div class="lmp-pick-box rounded-xl p-3.5 mb-3">
                 <div class="mono text-[10px] font-extrabold tracking-wider text-neon uppercase mb-1">PICK PRINCIPAL</div>
@@ -699,39 +908,43 @@
                 </div>
               </div>
             </div>
-            <button onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="w-full rounded-xl border border-white/10 bg-[#0d1118] hover:border-sky-400/50 hover:bg-sky-500/10 py-2.5 text-[11px] font-extrabold tracking-widest text-neon uppercase transition">ANALIZAR ▸</button>
+            <button onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, true)" class="w-full rounded-xl border border-white/10 bg-[#0d1118] hover:border-neon hover:bg-neon-soft py-2.5 text-[11px] font-extrabold tracking-widest text-neon uppercase transition">ANALIZAR ▸</button>
           </div>
         `;
       }).join("");
     }
 
+    // ==================== SIMULADOR ====================
     function populateSimulator() {
-      const teams = dashboardData.teams || [];
-      const awaySel = document.getElementById("sim-away");
+      const teams = sportData[activeSport]?.teams || [];
       const homeSel = document.getElementById("sim-home");
-      if (!awaySel.innerHTML && teams.length) {
-        const opts = teams.map(t => `<option value="${t.abbr}">${t.abbr} · ${t.name}</option>`).join("");
-        homeSel.innerHTML = opts;
-        awaySel.innerHTML = opts;
-        homeSel.selectedIndex = 0;
-        awaySel.selectedIndex = 1;
-      }
+      const awaySel = document.getElementById("sim-away");
+      const opts = teams.map(t => `<option value="${t.abbr}">${t.abbr} · ${t.name}</option>`).join("");
+      homeSel.innerHTML = opts;
+      awaySel.innerHTML = opts;
+      if (teams.length > 1) { homeSel.selectedIndex = 0; awaySel.selectedIndex = 1; }
       updateSimulatorPreview();
     }
 
     function updateSimulatorPreview() {
       const home = document.getElementById("sim-home").value;
       const away = document.getElementById("sim-away").value;
-      const teams = dashboardData.teams || [];
+      const teams = sportData[activeSport]?.teams || [];
       const hObj = teams.find(t => t.abbr === home);
       const aObj = teams.find(t => t.abbr === away);
 
-      document.getElementById("sim-home-logo").src = getTeamLogo(home);
-      document.getElementById("sim-away-logo").src = getTeamLogo(away);
+      document.getElementById("sim-home-logo").src = getLogo(home);
+      document.getElementById("sim-away-logo").src = getLogo(away);
       document.getElementById("sim-home-name").textContent = hObj ? hObj.name : home;
       document.getElementById("sim-away-name").textContent = aObj ? aObj.name : away;
-      document.getElementById("sim-home-qb").textContent = hObj ? `QB: ${hObj.qb_name} (EPA ${hObj.qb_epa})` : "";
-      document.getElementById("sim-away-qb").textContent = aObj ? `QB: ${aObj.qb_name} (EPA ${aObj.qb_epa})` : "";
+
+      if (activeSport === "nhl") {
+        document.getElementById("sim-home-sub").textContent = hObj ? `xGF: ${hObj.xgf_pg} · SV%: ${hObj.sv_pct}` : "";
+        document.getElementById("sim-away-sub").textContent = aObj ? `xGF: ${aObj.xgf_pg} · SV%: ${aObj.sv_pct}` : "";
+      } else {
+        document.getElementById("sim-home-sub").textContent = hObj ? `QB: ${hObj.qb_name} (EPA ${hObj.qb_epa})` : "";
+        document.getElementById("sim-away-sub").textContent = aObj ? `QB: ${aObj.qb_name} (EPA ${aObj.qb_epa})` : "";
+      }
     }
 
     function syncAwaySpreadInput() {
@@ -742,17 +955,14 @@
     function loadMarketOddsIfAvailable() {
       const home = document.getElementById("sim-home").value;
       const away = document.getElementById("sim-away").value;
-      const g = (dashboardData.games || []).find(x => x.home_team === home && x.away_team === away);
+      const g = (sportData[activeSport]?.games || []).find(x => x.home_team === home && x.away_team === away);
       if (g && g.simulation) {
-        document.getElementById("sim-line-spread").value = g.simulation.market_spread;
+        const lineVal = activeSport === "nhl" ? g.simulation.market_puckline : g.simulation.market_spread;
+        document.getElementById("sim-line-spread").value = lineVal;
         syncAwaySpreadInput();
         document.getElementById("sim-line-total").value = g.simulation.market_total;
-        document.getElementById("sim-odds-spread-home").value = "1.91";
-        document.getElementById("sim-odds-spread-away").value = "1.91";
-        document.getElementById("sim-odds-over").value = "1.91";
-        document.getElementById("sim-odds-under").value = "1.91";
       } else {
-        alert("Este duelo no está en la cartelera semanal; puedes escribir tus propias líneas y momios abajo.");
+        alert("Este duelo no está en cartelera; ingresa tus líneas y cuotas abajo.");
       }
     }
 
@@ -760,7 +970,6 @@
       const home = document.getElementById("sim-home").value;
       const away = document.getElementById("sim-away").value;
       if (home === away) return alert("Selecciona dos equipos diferentes.");
-
       const customOdds = {
         ml_home: document.getElementById("sim-ml-home").value.trim(),
         ml_away: document.getElementById("sim-ml-away").value.trim(),
@@ -770,12 +979,13 @@
         total_line: document.getElementById("sim-line-total").value.trim(),
         over_odds: document.getElementById("sim-odds-over").value.trim(),
         under_odds: document.getElementById("sim-odds-under").value.trim(),
-        qb_home: document.getElementById("sim-qb-home").value || 0,
-        qb_away: document.getElementById("sim-qb-away").value || 0
+        adj_home: document.getElementById("sim-adj-home").value || 0,
+        adj_away: document.getElementById("sim-adj-away").value || 0
       };
       triggerGameAnalysis(away, home, customOdds, true);
     }
 
+    // ==================== ANÁLISIS EN VIVO (PISTA DE HIELO NHL O EMPARRILLADO NFL) ====================
     function parseAnyOddsToDecimal(val) {
       if (!val || val === "") return null;
       const s = String(val).replace("@", "").trim();
@@ -786,88 +996,144 @@
     }
 
     async function triggerGameAnalysis(away, home, customOdds = null, showAnim = true) {
-      const teams = dashboardData.teams || [];
-      const hObj = teams.find(t => t.abbr === home) || { name: home, elo: 1500, qb_name: "Titular", off_epa: 0, def_epa: 0 };
-      const aObj = teams.find(t => t.abbr === away) || { name: away, elo: 1500, qb_name: "Titular", off_epa: 0, def_epa: 0 };
+      const data = sportData[activeSport];
+      const teams = data?.teams || [];
+      const hObj = teams.find(t => t.abbr === home) || { name: home, elo: 1500 };
+      const aObj = teams.find(t => t.abbr === away) || { name: away, elo: 1500 };
+      const schedGame = (data?.games || []).find(g => g.home_team === home && g.away_team === away);
 
-      const schedGame = (dashboardData.games || []).find(g => g.home_team === home && g.away_team === away);
-      const spreadParam = customOdds?.spread_line || (schedGame ? schedGame.simulation.market_spread : "");
-      const totalParam = customOdds?.total_line || (schedGame ? schedGame.simulation.market_total : "");
-      const qbH = customOdds?.qb_home || 0;
-      const qbA = customOdds?.qb_away || 0;
+      if (showAnim) openArenaAnimation(home, away, hObj, aObj);
 
-      if (showAnim) openLiveAnimation(home, away, hObj, aObj);
-
-      let url = `${API_BASE}/api/simulate?away=${away}&home=${home}&qb_adj_home=${qbH}&qb_adj_away=${qbA}`;
-      if (spreadParam !== "") url += `&spread=${spreadParam}`;
-      if (totalParam !== "") url += `&total=${totalParam}`;
+      let url = "";
+      if (activeSport === "nhl") {
+        const pl = customOdds?.spread_line || (schedGame ? schedGame.simulation.market_puckline : "");
+        const tot = customOdds?.total_line || (schedGame ? schedGame.simulation.market_total : "");
+        url = `${API_BASE}/api/nhl/simulate?away=${away}&home=${home}&goalie_adj_home=${customOdds?.adj_home || 0}&goalie_adj_away=${customOdds?.adj_away || 0}`;
+        if (pl !== "") url += `&puckline=${pl}`;
+        if (tot !== "") url += `&total=${tot}`;
+      } else {
+        const sp = customOdds?.spread_line || (schedGame ? schedGame.simulation.market_spread : "");
+        const tot = customOdds?.total_line || (schedGame ? schedGame.simulation.market_total : "");
+        url = `${API_BASE}/api/nfl/simulate?away=${away}&home=${home}&qb_adj_home=${customOdds?.adj_home || 0}&qb_adj_away=${customOdds?.adj_away || 0}`;
+        if (sp !== "") url += `&spread=${sp}`;
+        if (tot !== "") url += `&total=${tot}`;
+      }
 
       const res = await fetch(url);
-      const data = await res.json();
-      const sim = data.simulation;
+      const json = await res.json();
+      const sim = json.simulation;
 
-      const spreadH = sim.market_spread;
-      const spreadA = -spreadH;
-      const markets = [
-        { id: "ml_home", label: `${hObj.name} gana (ML)`, prob: sim.prob_home_win, casinoOdds: parseAnyOddsToDecimal(customOdds?.ml_home) },
-        { id: "ml_away", label: `${aObj.name} gana (ML)`, prob: sim.prob_away_win, casinoOdds: parseAnyOddsToDecimal(customOdds?.ml_away) },
-        { id: "sp_home", label: `${home} ${spreadH > 0 ? '+'+spreadH : spreadH} (Point Spread)`, prob: sim.prob_home_cover, casinoOdds: parseAnyOddsToDecimal(customOdds?.spread_home_odds) },
-        { id: "sp_away", label: `${away} ${spreadA > 0 ? '+'+spreadA : spreadA} (Point Spread)`, prob: sim.prob_away_cover, casinoOdds: parseAnyOddsToDecimal(customOdds?.spread_away_odds) },
-        { id: "ts_home", label: `Teaser / Cobertura ${home} ${(spreadH+6.5) > 0 ? '+'+(spreadH+6.5) : (spreadH+6.5)}`, prob: sim.prob_home_teaser, casinoOdds: null },
-        { id: "ts_away", label: `Teaser / Cobertura ${away} ${(spreadA+6.5) > 0 ? '+'+(spreadA+6.5) : (spreadA+6.5)}`, prob: sim.prob_away_teaser, casinoOdds: null },
-        { id: "ov_tot",  label: `Más de ${sim.market_total} Puntos (Over)`, prob: sim.prob_over, casinoOdds: parseAnyOddsToDecimal(customOdds?.over_odds) },
-        { id: "un_tot",  label: `Menos de ${sim.market_total} Puntos (Under)`, prob: sim.prob_under, casinoOdds: parseAnyOddsToDecimal(customOdds?.under_odds) }
-      ];
+      let markets = [];
+      if (activeSport === "nhl") {
+        const plH = sim.market_puckline;
+        const plA = -plH;
+        markets = [
+          { label: `${hObj.name} gana (ML incl. OT)`, prob: sim.prob_home_win, casinoOdds: parseAnyOddsToDecimal(customOdds?.ml_home) },
+          { label: `${aObj.name} gana (ML incl. OT)`, prob: sim.prob_away_win, casinoOdds: parseAnyOddsToDecimal(customOdds?.ml_away) },
+          { label: `${home} ${plH > 0 ? '+'+plH : plH} (Puck Line)`, prob: sim.prob_home_pl, casinoOdds: parseAnyOddsToDecimal(customOdds?.spread_home_odds) },
+          { label: `${away} ${plA > 0 ? '+'+plA : plA} (Puck Line)`, prob: sim.prob_away_pl, casinoOdds: parseAnyOddsToDecimal(customOdds?.spread_away_odds) },
+          { label: `Más de ${sim.market_total} Goles (Over)`, prob: sim.prob_over, casinoOdds: parseAnyOddsToDecimal(customOdds?.over_odds) },
+          { label: `Menos de ${sim.market_total} Goles (Under)`, prob: sim.prob_under, casinoOdds: parseAnyOddsToDecimal(customOdds?.under_odds) }
+        ];
+      } else {
+        const spH = sim.market_spread;
+        const spA = -spH;
+        markets = [
+          { label: `${hObj.name} gana (ML)`, prob: sim.prob_home_win, casinoOdds: parseAnyOddsToDecimal(customOdds?.ml_home) },
+          { label: `${aObj.name} gana (ML)`, prob: sim.prob_away_win, casinoOdds: parseAnyOddsToDecimal(customOdds?.ml_away) },
+          { label: `${home} ${spH > 0 ? '+'+spH : spH} (Point Spread)`, prob: sim.prob_home_cover, casinoOdds: parseAnyOddsToDecimal(customOdds?.spread_home_odds) },
+          { label: `${away} ${spA > 0 ? '+'+spA : spA} (Point Spread)`, prob: sim.prob_away_cover, casinoOdds: parseAnyOddsToDecimal(customOdds?.spread_away_odds) },
+          { label: `Teaser ${home} ${(spH+6.5) > 0 ? '+'+(spH+6.5) : (spH+6.5)}`, prob: sim.prob_home_teaser, casinoOdds: null },
+          { label: `Teaser ${away} ${(spA+6.5) > 0 ? '+'+(spA+6.5) : (spA+6.5)}`, prob: sim.prob_away_teaser, casinoOdds: null },
+          { label: `Más de ${sim.market_total} Puntos (Over)`, prob: sim.prob_over, casinoOdds: parseAnyOddsToDecimal(customOdds?.over_odds) },
+          { label: `Menos de ${sim.market_total} Puntos (Under)`, prob: sim.prob_under, casinoOdds: parseAnyOddsToDecimal(customOdds?.under_odds) }
+        ];
+      }
 
-      currentReportContext = {
-        home, away, hObj, aObj, sim,
-        week: schedGame ? schedGame.week : 13,
-        markets
-      };
-
+      currentReportContext = { home, away, hObj, aObj, sim, markets };
       if (!showAnim) renderReportModal();
     }
 
-    function openLiveAnimation(home, away, hObj, aObj) {
+    function openArenaAnimation(home, away, hObj, aObj) {
       const modal = document.getElementById("live-sim-modal");
+      const arena = document.getElementById("anim-arena-container");
       const bar = document.getElementById("anim-progress-bar");
       const logs = document.getElementById("anim-console-logs");
-      const ball = document.getElementById("anim-ball-wrapper");
 
-      document.getElementById("anim-home-abbr").textContent = home;
-      document.getElementById("anim-away-abbr").textContent = away;
       bar.style.width = "10%";
-      ball.style.transform = "translateX(0px)";
       logs.innerHTML = "";
       modal.classList.remove("hidden");
 
-      const steps = [
-        `▸ Sincronizando temporadas 2025-26 + 2026-27 NFL`,
-        `▸ Eficiencia EPA/Play · ${home} (${hObj.off_epa}/${hObj.def_epa}) · ${away} (${aObj.off_epa}/${aObj.def_epa})`,
-        `▸ Evaluando rendimiento QB · ${hObj.qb_name} vs ${aObj.qb_name}`,
-        `▸ Elo Dinámico · ${hObj.elo} vs ${aObj.elo} (Dif: ${(hObj.elo - aObj.elo).toFixed(1)})`,
-        `▸ LightGBM + Modelo Estructural · Calibración ${dashboardData.model_state.version}`,
-        `▸ Ejecutando 25,000 simulaciones Monte Carlo + Números Clave (3 y 7)...`
-      ];
+      let steps = [];
+      if (activeSport === "nhl") {
+        document.getElementById("anim-header-label").textContent = "ANALIZANDO EN TIEMPO REAL · PISTA DE HIELO FROST-IA";
+        arena.innerHTML = `
+          <div class="w-14 h-full bg-emerald-500/20 border-r-2 border-rose-500/70 flex flex-col items-center justify-center z-10">
+            <span class="mono text-sm font-black text-neon-bright -rotate-90">${home}</span>
+          </div>
+          <div class="ice-rink-field relative flex-1 h-full flex items-center justify-center">
+            <div class="absolute inset-y-0 left-1/2 w-[2px] bg-rose-500/40"></div>
+            <div class="h-24 w-24 rounded-full border-2 border-emerald-400/35"></div>
+            <div id="anim-puck" class="absolute transition-all duration-700 ease-in-out" style="transform: translateX(0px);">
+              <div class="h-6 w-10 rounded-full bg-slate-950 border-2 border-emerald-400 shadow-[0_0_16px_#10b981] flex items-center justify-center">
+                <div class="h-1 w-6 rounded-full bg-emerald-400"></div>
+              </div>
+            </div>
+          </div>
+          <div class="w-14 h-full bg-teal-500/20 border-l-2 border-rose-500/70 flex flex-col items-center justify-center z-10">
+            <span class="mono text-sm font-black text-neon-bright rotate-90">${away}</span>
+          </div>
+        `;
+        steps = [
+          `▸ Sincronizando temporadas 2025-26 + 2026-27 NHL`,
+          `▸ Expected Goals (xG/J) · ${home} (${hObj.xgf_pg}/${hObj.xga_pg}) vs ${away} (${aObj.xgf_pg}/${aObj.xga_pg})`,
+          `▸ Modelo de Porteros SV% · ${home} (${hObj.sv_pct}) vs ${away} (${aObj.sv_pct})`,
+          `▸ Equipos Especiales · Power Play ${hObj.pp_pct}% vs Penalty Kill ${aObj.pk_pct}%`,
+          `▸ Elo Dinámico NHL · ${hObj.elo} vs ${aObj.elo}`,
+          `▸ Ejecutando 25,000 simulaciones Poisson Modificado + Overtime/Shootout...`
+        ];
+      } else {
+        document.getElementById("anim-header-label").textContent = "ANALIZANDO EN TIEMPO REAL · EMPARRILLADO BLITZ-IA";
+        arena.innerHTML = `
+          <div class="w-14 h-full bg-sky-500/20 border-r-2 border-sky-400/70 flex flex-col items-center justify-center z-10">
+            <span class="mono text-sm font-black text-neon-bright -rotate-90">${home}</span>
+          </div>
+          <div class="gridiron-field relative flex-1 h-full flex flex-col justify-between py-2 px-3">
+            <div class="mono flex justify-between text-[10px] font-extrabold text-sky-400/45 px-1"><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>40</span><span>30</span><span>20</span><span>10</span></div>
+            <div class="relative flex-1 flex items-center justify-center">
+              <div class="w-full border-t border-dashed border-sky-400/25"></div>
+              <div id="anim-puck" class="absolute transition-all duration-700 ease-in-out" style="transform: translateX(0px);">
+                <svg class="w-11 h-7 drop-shadow-[0_0_14px_#29b6f6]" viewBox="0 0 64 40" fill="none"><ellipse cx="32" cy="20" rx="28" ry="15" fill="#0f172a" stroke="#29b6f6" stroke-width="3"/><line x1="22" y1="20" x2="42" y2="20" stroke="#fff" stroke-width="2.2"/><line x1="26" y1="16.5" x2="26" y2="23.5" stroke="#fff" stroke-width="2"/><line x1="32" y1="16.5" x2="32" y2="23.5" stroke="#fff" stroke-width="2"/><line x1="38" y1="16.5" x2="38" y2="23.5" stroke="#fff" stroke-width="2"/></svg>
+              </div>
+            </div>
+            <div class="mono flex justify-between text-[10px] font-extrabold text-sky-400/45 px-1"><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>40</span><span>30</span><span>20</span><span>10</span></div>
+          </div>
+          <div class="w-14 h-full bg-cyan-500/20 border-l-2 border-sky-400/70 flex flex-col items-center justify-center z-10">
+            <span class="mono text-sm font-black text-neon-bright rotate-90">${away}</span>
+          </div>
+        `;
+        steps = [
+          `▸ Sincronizando temporadas 2025-26 + 2026-27 NFL`,
+          `▸ Eficiencia EPA/Play · ${home} (${hObj.off_epa}) vs ${away} (${aObj.off_epa})`,
+          `▸ Rendimiento QB · ${hObj.qb_name} vs ${aObj.qb_name}`,
+          `▸ Elo Dinámico · ${hObj.elo} vs ${aObj.elo}`,
+          `▸ Ejecutando 25,000 simulaciones Monte Carlo + Números Clave (3 y 7)...`
+        ];
+      }
 
-      const yardPositions = [-45, 55, -85, 95, -120, 125];
+      const positions = [-45, 55, -85, 95, -120, 125];
       let i = 0;
       clearInterval(animTimer);
       animTimer = setInterval(() => {
+        const objEl = document.getElementById("anim-puck");
         if (i < steps.length) {
           logs.innerHTML += `<div>${steps[i]}</div>`;
-          bar.style.width = `${Math.min(100, (i + 1) * 16.6)}%`;
-          const targetX = (i === steps.length - 1 && currentReportContext)
-            ? (currentReportContext.sim.prob_home_win >= 50 ? -135 : 135)
-            : yardPositions[i];
-          ball.style.transform = `translateX(${targetX}px)`;
+          bar.style.width = `${Math.min(100, (i + 1) * (100 / steps.length))}%`;
+          if (objEl) objEl.style.transform = `translateX(${positions[i % positions.length]}px)`;
           i++;
         } else if (currentReportContext) {
           clearInterval(animTimer);
-          setTimeout(() => {
-            modal.classList.add("hidden");
-            renderReportModal();
-          }, 450);
+          setTimeout(() => { modal.classList.add("hidden"); renderReportModal(); }, 450);
         }
       }, 650);
     }
@@ -878,13 +1144,11 @@
       if (currentReportContext) renderReportModal();
     }
 
-    function closeReportModal() {
-      document.getElementById("analysis-report-modal").classList.add("hidden");
-    }
+    function closeReportModal() { document.getElementById("analysis-report-modal").classList.add("hidden"); }
 
     function editMarketCasinoOdds(idx) {
       const m = currentReportContext.markets[idx];
-      const input = prompt(`Ingresa la cuota de tu casino para "${m.label}"\n(Formato Decimal ej. 1.91 o Americano ej. -110, +135):`, m.casinoOdds || "");
+      const input = prompt(`Cuota de tu casino para "${m.label}" (Decimal ej. 1.91 o Americano ej. -110):`, m.casinoOdds || "");
       if (input !== null) {
         m.casinoOdds = parseAnyOddsToDecimal(input);
         renderReportModal();
@@ -892,28 +1156,35 @@
     }
 
     function renderReportModal() {
-      const { home, away, hObj, aObj, sim, week, markets } = currentReportContext;
-      const modal = document.getElementById("analysis-report-modal");
-      modal.classList.remove("hidden");
+      const { home, away, hObj, aObj, sim, markets } = currentReportContext;
+      const isNhl = activeSport === "nhl";
+      document.getElementById("analysis-report-modal").classList.remove("hidden");
 
       document.getElementById("rep-title").textContent = `${hObj.name} vs ${aObj.name}`;
-      document.getElementById("rep-subtitle").textContent = `LA MAÑA PICKS · BLITZ-IA LIGHTGBM + ELO (25,000 SIMS) · SEMANA ${week}`;
-      document.getElementById("rep-metrics-line").textContent =
-        `Pts Proy: ${home} ${sim.proj_home_score} – ${sim.proj_away_score} ${away} | Elo: ${home} (${hObj.elo}) vs ${away} (${aObj.elo}) | Spread Justo: ${home} ${sim.fair_spread_home > 0 ? '+'+sim.fair_spread_home : sim.fair_spread_home}`;
+      document.getElementById("rep-subtitle").textContent = isNhl
+        ? `LA MAÑA PICKS · FROST-IA POISSON xG + LIGHTGBM (25,000 SIMS)`
+        : `LA MAÑA PICKS · BLITZ-IA EPA + LIGHTGBM (25,000 SIMS)`;
 
-      document.getElementById("rep-home-logo").src = getTeamLogo(home);
-      document.getElementById("rep-away-logo").src = getTeamLogo(away);
+      document.getElementById("rep-metrics-line").textContent = isNhl
+        ? `Goles Proy: ${home} ${sim.proj_home_goals} – ${sim.proj_away_goals} ${away} | Prob. Tiempo Extra: ${sim.prob_ot}% | Elo: ${hObj.elo} vs ${aObj.elo}`
+        : `Pts Proy: ${home} ${sim.proj_home_score} – ${sim.proj_away_score} ${away} | Spread Justo: ${home} ${sim.fair_spread_home > 0 ? '+'+sim.fair_spread_home : sim.fair_spread_home} | Elo: ${hObj.elo} vs ${aObj.elo}`;
+
+      document.getElementById("rep-home-logo").src = getLogo(home);
+      document.getElementById("rep-away-logo").src = getLogo(away);
       document.getElementById("rep-home-code").textContent = home;
       document.getElementById("rep-away-code").textContent = away;
 
-      const hInjText = sim.home_injuries_top?.length ? sim.home_injuries_top.join(", ") : "Sin bajas mayores confirmadas";
-      const aInjText = sim.away_injuries_top?.length ? sim.away_injuries_top.join(", ") : "Sin bajas mayores confirmadas";
+      const hInj = sim.home_injuries_top?.length ? sim.home_injuries_top.join(", ") : "Sin bajas confirmadas";
+      const aInj = sim.away_injuries_top?.length ? sim.away_injuries_top.join(", ") : "Sin bajas confirmadas";
 
-      document.getElementById("rep-context-box").innerHTML = `
-        <div class="text-slate-200">🏈 <strong>Bajas ${hObj.name}:</strong> <span class="text-slate-400">${hInjText} (-${sim.home_injury_pts} pts)</span></div>
-        <div class="text-slate-200">🏈 <strong>Bajas ${aObj.name}:</strong> <span class="text-slate-400">${aInjText} (-${sim.away_injury_pts} pts)</span></div>
-        <div class="text-amber-400">🏟️ <strong>Estadio y Clima:</strong> ${sim.weather.roof} · ${sim.weather.temp_c}°C · Viento ${sim.weather.wind_kmh} km/h</div>
-        <div class="text-neon">📊 <strong>Eficiencia QB & Equipo:</strong> ${home} (${hObj.qb_name} · EPA ${hObj.off_epa}) vs ${away} (${aObj.qb_name} · EPA ${aObj.off_epa})</div>
+      document.getElementById("rep-context-box").innerHTML = isNhl ? `
+        <div class="text-slate-200">🏒 <strong>Bajas ${hObj.name}:</strong> <span class="text-slate-400">${hInj}</span> ${sim.home_b2b ? '<span class="text-rose-400 font-bold">(⚠️ Back-to-Back hoy)</span>' : ''}</div>
+        <div class="text-slate-200">🏒 <strong>Bajas ${aObj.name}:</strong> <span class="text-slate-400">${aInj}</span> ${sim.away_b2b ? '<span class="text-rose-400 font-bold">(⚠️ Back-to-Back hoy)</span>' : ''}</div>
+        <div class="text-neon">🥅 <strong>Porteros & xG:</strong> ${home} (xGF ${hObj.xgf_pg} · SV% ${hObj.sv_pct}) vs ${away} (xGF ${aObj.xgf_pg} · SV% ${aObj.sv_pct})</div>
+      ` : `
+        <div class="text-slate-200">🏈 <strong>Bajas ${hObj.name}:</strong> <span class="text-slate-400">${hInj} (-${sim.home_injury_pts} pts)</span></div>
+        <div class="text-slate-200">🏈 <strong>Bajas ${aObj.name}:</strong> <span class="text-slate-400">${aInj} (-${sim.away_injury_pts} pts)</span></div>
+        <div class="text-amber-400">🏟️ <strong>Clima Estadio:</strong> ${sim.weather.roof} · ${sim.weather.temp_c}°C · Viento ${sim.weather.wind_kmh} km/h</div>
       `;
 
       let bestEvMarket = null;
@@ -922,7 +1193,7 @@
       document.getElementById("rep-markets-rows").innerHTML = markets.map((m, idx) => {
         if (m.prob > safestMarket.prob) safestMarket = m;
         const fairOdds = (100 / Math.max(m.prob, 1)).toFixed(2);
-        let badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono rounded-full border border-white/15 bg-[#0e131b] hover:border-sky-400 px-3.5 py-1 text-[11px] font-bold text-slate-300 transition">justa ${fairOdds}</button>`;
+        let badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono rounded-full border border-white/15 bg-[#0e131b] hover:border-neon px-3.5 py-1 text-[11px] font-bold text-slate-300 transition">justa ${fairOdds}</button>`;
         let subLine = `Cuota justa: <strong class="text-white">${fairOdds}</strong>`;
 
         if (m.casinoOdds) {
@@ -930,13 +1201,9 @@
           if (!bestEvMarket || ev > bestEvMarket.ev) bestEvMarket = { ...m, ev };
           subLine += ` · Tu casino: <strong class="text-neon-bright">@${m.casinoOdds.toFixed(2)}</strong>`;
 
-          if (ev >= 8.0) {
-            badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono elite-glow rounded-full px-3.5 py-1 text-[11px] font-black">ELITE BET 💎 (+${ev.toFixed(1)}% EV)</button>`;
-          } else if (ev > 0) {
-            badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono rounded-full border border-sky-400 bg-sky-500/20 px-3.5 py-1 text-[11px] font-extrabold text-sky-300">VALUE BET ✅ (+${ev.toFixed(1)}% EV)</button>`;
-          } else {
-            badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono rounded-full border border-white/10 bg-[#0e131b] px-3.5 py-1 text-[11px] font-bold text-slate-400">NO BET / PASAR ⛔ (${ev.toFixed(1)}% EV)</button>`;
-          }
+          if (ev >= 8.0) badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono elite-glow rounded-full px-3.5 py-1 text-[11px] font-black">ELITE BET 💎 (+${ev.toFixed(1)}% EV)</button>`;
+          else if (ev > 0) badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono rounded-full border border-neon bg-neon-soft px-3.5 py-1 text-[11px] font-extrabold text-neon-bright">VALUE BET ✅ (+${ev.toFixed(1)}% EV)</button>`;
+          else badgeHtml = `<button onclick="editMarketCasinoOdds(${idx})" class="mono rounded-full border border-white/10 bg-[#0e131b] px-3.5 py-1 text-[11px] font-bold text-slate-400">NO BET / PASAR ⛔ (${ev.toFixed(1)}% EV)</button>`;
         }
 
         return `
@@ -947,7 +1214,7 @@
             </div>
             <div class="sm:w-4/12 flex items-center gap-3">
               <div class="h-2 flex-1 rounded-full bg-slate-900 overflow-hidden">
-                <div style="width: ${m.prob}%" class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 shadow-[0_0_10px_#29b6f6]"></div>
+                <div style="width: ${m.prob}%" class="h-full bg-neon-solid"></div>
               </div>
               <span class="mono w-14 text-right text-xs font-black text-white">${m.prob}%</span>
             </div>
@@ -959,76 +1226,46 @@
       const safestFair = (100 / Math.max(safestMarket.prob, 1)).toFixed(2);
       document.getElementById("rep-safest-card").innerHTML = `
         <div>
-          <div class="mono text-[10px] font-extrabold text-neon uppercase mb-1">🛡️ APUESTA MÁS SEGURA (MAYOR PROBABILIDAD)</div>
+          <div class="mono text-[10px] font-extrabold text-neon uppercase mb-1">🛡️ APUESTA MÁS SEGURA</div>
           <div class="text-base font-black text-white">${safestMarket.label}</div>
           <div class="mono text-[11px] text-slate-400 mt-1">Cuota mínima recomendada: @${safestFair}</div>
         </div>
         <div class="mono text-2xl font-black text-neon-bright">${safestMarket.prob}%</div>
       `;
 
-      if (bestEvMarket && bestEvMarket.ev > 0) {
-        document.getElementById("rep-best-ev-card").innerHTML = `
-          <div>
-            <div class="mono text-[10px] font-extrabold text-neon uppercase mb-1">💎 MEJOR VALOR MATEMÁTICO EN TU CASINO</div>
-            <div class="text-base font-black text-white">${bestEvMarket.label}</div>
-            <div class="mono text-[11px] text-slate-400 mt-1">Prob: ${bestEvMarket.prob}% · Cuota: @${bestEvMarket.casinoOdds.toFixed(2)}</div>
-          </div>
-          <div class="mono text-2xl font-black text-neon-bright">+${bestEvMarket.ev.toFixed(1)}% EV</div>
-        `;
-      } else {
-        document.getElementById("rep-best-ev-card").innerHTML = `
-          <div>
-            <div class="mono text-[10px] font-extrabold text-amber-400 uppercase mb-1">💡 CONOCE EL VALOR (+EV) DE TU CASINO</div>
-            <div class="text-xs text-slate-400 mt-1">Haz clic en cualquier botón <strong class="text-white">justa X.XX</strong> arriba para ingresar los momios de tu casino y detectar <strong class="text-neon">ELITE BET 💎</strong> o <strong class="text-sky-300">VALUE BET ✅</strong>.</div>
-          </div>
-        `;
-      }
+      document.getElementById("rep-best-ev-card").innerHTML = (bestEvMarket && bestEvMarket.ev > 0) ? `
+        <div>
+          <div class="mono text-[10px] font-extrabold text-neon uppercase mb-1">💎 MEJOR VALOR EN TU CASINO</div>
+          <div class="text-base font-black text-white">${bestEvMarket.label}</div>
+          <div class="mono text-[11px] text-slate-400 mt-1">Prob: ${bestEvMarket.prob}% · Cuota: @${bestEvMarket.casinoOdds.toFixed(2)}</div>
+        </div>
+        <div class="mono text-2xl font-black text-neon-bright">+${bestEvMarket.ev.toFixed(1)}% EV</div>
+      ` : `
+        <div>
+          <div class="mono text-[10px] font-extrabold text-amber-400 uppercase mb-1">💡 DETECTA VALOR (+EV)</div>
+          <div class="text-xs text-slate-400 mt-1">Haz clic en cualquier botón <strong class="text-white">justa X.XX</strong> arriba para ingresar tus momios y detectar <strong class="text-neon">ELITE BET 💎</strong> o <strong class="text-neon-bright">VALUE BET ✅</strong>.</div>
+        </div>
+      `;
 
-      document.getElementById("rep-key-numbers").textContent =
-        `Números Clave NFL: Dif. 3 pts (${sim.key_numbers.margin_3_pct}%) · Dif. 7 pts (${sim.key_numbers.margin_7_pct}%)`;
+      document.getElementById("rep-extra-notes").textContent = isNhl
+        ? `Total Proy: ${sim.proj_total} goles`
+        : `Números Clave: 3 (${sim.key_numbers.margin_3_pct}%) · 7 (${sim.key_numbers.margin_7_pct}%)`;
 
       document.getElementById("rep-exact-scores").innerHTML = (sim.top_scores || []).map(sc => `
-        <span class="mono rounded-lg border border-sky-400/30 bg-[#0e131b] px-3 py-1.5 text-xs font-bold text-neon">${sc.score} <span class="text-slate-400">(${sc.pct}%)</span></span>
+        <span class="mono rounded-lg border border-neon bg-[#0e131b] px-3 py-1.5 text-xs font-bold text-neon">${sc.score} <span class="text-slate-400">(${sc.pct}%)</span></span>
       `).join("");
     }
 
+    // ==================== AUDITORÍA (CON PARLAYS DIARIOS EN NHL Y SEMANALES EN NFL) ====================
     function renderParlayAuditTicket(parlay, isOrange) {
       if (!parlay) return "";
       const accentText = isOrange ? "text-neon-orange" : "text-neon-bright";
-      const panelClass = isOrange ? "parlay-orange-panel" : "parlay-blue-panel";
+      const panelClass = isOrange ? "parlay-orange-panel" : "parlay-safe-panel";
       const icon = isOrange ? "🔥" : "🛡️";
 
       let statusBadge = `<span class="mono rounded-full bg-amber-500/20 border border-amber-400/40 px-3 py-0.5 text-[11px] font-extrabold text-amber-300">⏳ PENDIENTE (${parlay.hits})</span>`;
-      if (parlay.status === "WIN") {
-        statusBadge = `<span class="mono rounded-full bg-emerald-500/20 border border-emerald-400/50 px-3 py-0.5 text-[11px] font-black text-emerald-400">✓ PARLAY GANADO (${parlay.hits})</span>`;
-      } else if (parlay.status === "LOSS") {
-        statusBadge = `<span class="mono rounded-full bg-rose-500/20 border border-rose-400/50 px-3 py-0.5 text-[11px] font-black text-rose-400">✗ PARLAY FALLADO (${parlay.hits})</span>`;
-      }
-
-      const legsHtml = parlay.legs.map(l => {
-        const legIcon = l.status === "WIN"
-          ? `<span class="text-emerald-400 font-black">✓ ${l.final_score}</span>`
-          : l.status === "LOSS"
-          ? `<span class="text-rose-400 font-black">✗ ${l.final_score}</span>`
-          : l.status === "PUSH"
-          ? `<span class="text-sky-400 font-black">＝ ${l.final_score}</span>`
-          : `<span class="text-slate-400">⏳</span>`;
-
-        return `
-          <div class="flex items-center justify-between text-xs py-1.5 border-b border-white/5 last:border-0">
-            <div class="flex items-center gap-2">
-              <img src="${l.home_logo}" class="h-4 w-4 object-contain">
-              <span class="font-bold text-white">${l.matchup}</span>
-              <span class="text-slate-400">·</span>
-              <span class="font-extrabold ${accentText}">${l.pick_label}</span>
-            </div>
-            <div class="mono text-[11px] flex items-center gap-2">
-              <span class="text-slate-400">(${l.prob}%)</span>
-              ${legIcon}
-            </div>
-          </div>
-        `;
-      }).join("");
+      if (parlay.status === "WIN") statusBadge = `<span class="mono rounded-full bg-emerald-500/20 border border-emerald-400/50 px-3 py-0.5 text-[11px] font-black text-emerald-400">✓ PARLAY GANADO (${parlay.hits})</span>`;
+      else if (parlay.status === "LOSS") statusBadge = `<span class="mono rounded-full bg-rose-500/20 border border-rose-400/50 px-3 py-0.5 text-[11px] font-black text-rose-400">✗ PARLAY FALLADO (${parlay.hits})</span>`;
 
       return `
         <div class="${panelClass} rounded-2xl p-4">
@@ -1039,106 +1276,90 @@
             </div>
             ${statusBadge}
           </div>
-          <div>${legsHtml}</div>
+          <div>
+            ${parlay.legs.map(l => {
+              const legIcon = l.status === "WIN" ? `<span class="text-emerald-400 font-black">✓ ${l.final_score}</span>`
+                : l.status === "LOSS" ? `<span class="text-rose-400 font-black">✗ ${l.final_score}</span>`
+                : `<span class="text-slate-400">⏳</span>`;
+              return `
+                <div class="flex items-center justify-between text-xs py-1.5 border-b border-white/5 last:border-0">
+                  <div class="flex items-center gap-2">
+                    <img src="${l.home_logo}" class="h-4 w-4 object-contain">
+                    <span class="font-bold text-white">${l.matchup}</span>
+                    <span class="text-slate-400">·</span>
+                    <span class="font-extrabold ${accentText}">${l.pick_label}</span>
+                  </div>
+                  <div class="mono text-[11px] flex items-center gap-2"><span class="text-slate-400">(${l.prob}%)</span>${legIcon}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
         </div>
       `;
     }
 
-    function renderAudit() {
-      const st = dashboardData.model_state;
-      document.getElementById("audit-calibration-summary").textContent =
-        `${st.version} · Pesos Auto-Calibrados: ${Math.round(st.weight_structural*100)}% EPA / ${Math.round(st.weight_ml*100)}% LightGBM · MAE Spread: ${st.spread_mae} pts`;
+    function renderAuditView() {
+      const data = sportData[activeSport];
+      const st = data.model_state;
+      const isNhl = activeSport === "nhl";
+      const blocks = isNhl ? (data.audit_days || []) : (data.audit_weeks || []);
 
-      const weeks = dashboardData.audit_weeks || [{ week: 13, label: "EN CURSO", games: dashboardData.games || [], parlays: dashboardData.parlays || {} }];
-      const container = document.getElementById("audit-weeks-container");
+      document.getElementById("audit-calibration-summary").textContent = isNhl
+        ? `${st.version} · Pesos Auto-Calibrados: ${Math.round(st.weight_poisson*100)}% xG-Poisson / ${Math.round(st.weight_ml*100)}% LightGBM · MAE: ${st.goals_mae} goles`
+        : `${st.version} · Pesos Auto-Calibrados: ${Math.round(st.weight_structural*100)}% EPA / ${Math.round(st.weight_ml*100)}% LightGBM · MAE: ${st.spread_mae} pts`;
 
-      container.innerHTML = weeks.map(wBlock => {
-        const games = wBlock.games || [];
-        const parlays = wBlock.parlays || {};
+      document.getElementById("audit-blocks-container").innerHTML = blocks.map(blk => {
+        const games = blk.games || [];
+        const parlays = blk.parlays || {};
+        const title = isNhl ? blk.label : `SEMANA ${blk.week}`;
+        const tag = isNhl ? blk.tag : blk.label;
         const wins = games.filter(g => g.audit_status === "WIN").length;
         const finished = games.filter(g => g.status === "post").length;
         const pct = finished > 0 ? Math.round((wins / finished) * 100) : 0;
 
-        const headerBadge = finished > 0
+        const headerRight = finished > 0
           ? `<span class="mono text-xs font-extrabold text-emerald-400">✓ ${wins}/${finished} acertados (${pct}%)</span>`
-          : `<span class="mono text-xs font-bold text-amber-400">⏳ ${games.length} pronósticos listos · esperando inicio de partidos</span>`;
-
-        const parlaysAuditHtml = (parlays.confiable || parlays.arriesgado) ? `
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            ${renderParlayAuditTicket(parlays.confiable, false)}
-            ${renderParlayAuditTicket(parlays.arriesgado, true)}
-          </div>
-        ` : "";
-
-        const cardsHtml = games.map(g => {
-          const s = g.simulation;
-          const bp = g.best_pick;
-          let borderClass = "border-white/10";
-          let statusTag = `<span class="mono text-[11px] font-extrabold text-amber-400">⏳ PENDIENTE</span>`;
-          let rightLabel = "PRE-JUEGO";
-
-          if (g.audit_status === "WIN") {
-            borderClass = "border-emerald-500/45 shadow-[0_0_15px_rgba(16,185,129,0.1)]";
-            statusTag = `<span class="mono text-[11px] font-extrabold text-emerald-400">✓ ACERTADO (${g.home_score}–${g.away_score})</span>`;
-            rightLabel = "FINAL";
-          } else if (g.audit_status === "LOSS") {
-            borderClass = "border-rose-500/45 shadow-[0_0_15px_rgba(244,63,94,0.1)]";
-            statusTag = `<span class="mono text-[11px] font-extrabold text-rose-400">✗ FALLADO (${g.home_score}–${g.away_score})</span>`;
-            rightLabel = "FINAL";
-          } else if (g.audit_status === "PUSH") {
-            borderClass = "border-sky-400/45";
-            statusTag = `<span class="mono text-[11px] font-extrabold text-neon">＝ PUSH (${g.home_score}–${g.away_score})</span>`;
-            rightLabel = "FINAL";
-          }
-
-          return `
-            <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, false)" class="cursor-pointer rounded-2xl bg-[#0a0d12] border ${borderClass} p-4 hover:border-sky-400/50 transition">
-              <div class="flex items-center justify-between mb-3">
-                <div class="flex items-center gap-2">
-                  <img src="${g.home_logo}" class="h-7 w-7 object-contain">
-                  <div>
-                    <div class="text-xs font-black text-white">${g.home_team}</div>
-                    <div class="mono text-[9px] text-slate-400">LOCAL</div>
-                  </div>
-                </div>
-                <div class="h-3 w-3 rounded-full border-2 border-sky-400"></div>
-                <div class="flex items-center gap-2 text-right">
-                  <div>
-                    <div class="text-xs font-black text-white">${g.away_team}</div>
-                    <div class="mono text-[9px] text-slate-400">VISITA</div>
-                  </div>
-                  <img src="${g.away_logo}" class="h-7 w-7 object-contain">
-                </div>
-              </div>
-              <div class="mono flex justify-between text-[10px] text-slate-400 mb-2.5">
-                <span>${formatDayCompact(g.kickoff)}</span>
-                <span>Proy Pts ${s.proj_home_score}–${s.proj_away_score}</span>
-              </div>
-              <div class="lmp-pick-box rounded-xl p-3">
-                <div class="mono flex justify-between text-[10px] mb-1">
-                  <span class="font-extrabold text-neon">PICK REGISTRADO (${bp.prob}%)</span>
-                  <span class="text-slate-400">${rightLabel}</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-black text-white">${bp.label}</span>
-                  ${statusTag}
-                </div>
-              </div>
-            </div>
-          `;
-        }).join("");
+          : `<span class="mono text-xs font-bold text-amber-400">⏳ ${games.length} pronósticos listos</span>`;
 
         return `
           <div class="space-y-4">
             <div class="lmp-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
-                <span class="rounded-full bg-sky-400 px-3.5 py-1 text-xs font-black text-slate-950 uppercase">SEMANA ${wBlock.week}</span>
-                <span class="mono rounded-full border border-white/15 bg-white/5 px-3 py-0.5 text-[10px] font-bold text-slate-300">${wBlock.label}</span>
+                <span class="rounded-full bg-neon-solid px-3.5 py-1 text-xs font-black text-slate-950 uppercase">${title}</span>
+                <span class="mono rounded-full border border-white/15 bg-white/5 px-3 py-0.5 text-[10px] font-bold text-slate-300">${tag}</span>
               </div>
-              ${headerBadge}
+              ${headerRight}
             </div>
-            ${parlaysAuditHtml}
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${cardsHtml}</div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              ${renderParlayAuditTicket(parlays.confiable, false)}
+              ${renderParlayAuditTicket(parlays.arriesgado, true)}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${games.map(g => {
+                const s = g.simulation;
+                const bp = g.best_pick;
+                const proj = isNhl ? `${s.proj_home_goals}–${s.proj_away_goals}` : `${s.proj_home_score}–${s.proj_away_score}`;
+                let borderC = "border-white/10";
+                let stTag = `<span class="mono text-[11px] font-extrabold text-amber-400">⏳ PENDIENTE</span>`;
+                if (g.audit_status === "WIN") { borderC = "border-emerald-500/45"; stTag = `<span class="mono text-[11px] font-extrabold text-emerald-400">✓ ACERTADO (${g.home_score}–${g.away_score})</span>`; }
+                else if (g.audit_status === "LOSS") { borderC = "border-rose-500/45"; stTag = `<span class="mono text-[11px] font-extrabold text-rose-400">✗ FALLADO (${g.home_score}–${g.away_score})</span>`; }
+
+                return `
+                  <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, false)" class="cursor-pointer rounded-2xl bg-[#0a0d12] border ${borderC} p-4 hover:border-neon transition">
+                    <div class="flex items-center justify-between mb-3">
+                      <div class="flex items-center gap-2"><img src="${g.home_logo}" class="h-7 w-7 object-contain"><div><div class="text-xs font-black text-white">${g.home_team}</div><div class="mono text-[9px] text-slate-400">LOCAL</div></div></div>
+                      <div class="h-3 w-3 rounded-full border-2 border-neon"></div>
+                      <div class="flex items-center gap-2 text-right"><div><div class="text-xs font-black text-white">${g.away_team}</div><div class="mono text-[9px] text-slate-400">VISITA</div></div><img src="${g.away_logo}" class="h-7 w-7 object-contain"></div>
+                    </div>
+                    <div class="mono flex justify-between text-[10px] text-slate-400 mb-2.5"><span>${formatDayCompact(g.kickoff)}</span><span>Proy ${proj}</span></div>
+                    <div class="lmp-pick-box rounded-xl p-3">
+                      <div class="mono flex justify-between text-[10px] mb-1"><span class="font-extrabold text-neon">PICK (${bp.prob}%)</span><span class="text-slate-400">${g.status === 'post' ? 'FINAL' : 'PRE-JUEGO'}</span></div>
+                      <div class="flex items-center justify-between gap-2"><span class="text-xs font-black text-white">${bp.label}</span>${stTag}</div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
           </div>
         `;
       }).join("");
@@ -1149,15 +1370,15 @@
           <td class="py-2.5 px-3 font-extrabold text-neon">${l.version}</td>
           <td class="py-2.5 px-3 text-slate-300">${new Date(l.timestamp).toLocaleString("es-MX")}</td>
           <td class="py-2.5 px-3 text-white">${Math.round(l.w_struct*100)}%</td>
-          <td class="py-2.5 px-3 text-sky-300">${Math.round(l.w_ml*100)}%</td>
-          <td class="py-2.5 px-3 font-bold text-white">${l.spread_mae} pts</td>
+          <td class="py-2.5 px-3 text-neon-bright">${Math.round(l.w_ml*100)}%</td>
+          <td class="py-2.5 px-3 font-bold text-white">${l.spread_mae}</td>
         </tr>
       `).join("");
     }
 
     function renderNewsAndInjuries() {
-      const news = dashboardData.news || [];
-      document.getElementById("news-list").innerHTML = news.map(n => `
+      const data = sportData[activeSport];
+      document.getElementById("news-list").innerHTML = (data.news || []).map(n => `
         <a href="${n.link}" target="_blank" class="lmp-card block rounded-2xl p-4">
           <h3 class="text-sm font-black text-white mb-1">${n.headline}</h3>
           <p class="text-xs text-slate-400 line-clamp-2">${n.description || ""}</p>
@@ -1165,47 +1386,56 @@
       `).join("");
 
       const allInj = [];
-      Object.entries(dashboardData.injuries || {}).forEach(([team, list]) => {
-        list.forEach(item => allInj.push({ team, ...item }));
-      });
+      Object.entries(data.injuries || {}).forEach(([team, list]) => list.forEach(item => allInj.push({ team, ...item })));
       allInj.sort((a, b) => b.impact_pts - a.impact_pts);
 
       document.getElementById("injuries-list").innerHTML = allInj.slice(0, 40).map(i => `
         <div class="rounded-xl bg-[#050608] border border-white/5 px-3 py-2.5 flex items-center justify-between">
           <div>
-            <div class="flex items-center gap-2">
-              <span class="mono rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-extrabold text-neon">${i.team}</span>
-              <span class="text-xs font-bold text-white">${i.player} (${i.pos})</span>
-            </div>
-            <span class="mono text-[10px] ${i.status === 'Out' ? 'text-rose-400' : 'text-amber-400'}">${i.status}</span>
+            <div class="flex items-center gap-2"><span class="mono rounded bg-neon-soft px-1.5 py-0.5 text-[10px] font-extrabold text-neon">${i.team}</span><span class="text-xs font-bold text-white">${i.player} (${i.pos})</span></div>
+            <span class="mono text-[10px] text-rose-400">${i.status}</span>
           </div>
-          <span class="mono text-xs font-extrabold text-rose-400">-${i.impact_pts}p</span>
+          <span class="mono text-xs font-extrabold text-rose-400">-${i.impact_pts}</span>
         </div>
       `).join("");
     }
 
     function renderTeamsTable() {
-      const teams = dashboardData.teams || [];
-      document.getElementById("teams-table-body").innerHTML = teams.map((t, idx) => `
-        <tr class="hover:bg-white/[0.03] transition">
-          <td class="py-3 px-4">
-            <div class="flex items-center gap-3">
-              <span class="mono w-5 text-xs font-bold text-slate-500">${idx + 1}</span>
-              <img src="${getTeamLogo(t.abbr)}" class="h-6 w-6 object-contain" onerror="this.style.display='none'">
-              <span class="font-black text-white">${t.abbr}</span>
-              <span class="text-slate-400 hidden sm:inline">${t.name}</span>
-            </div>
-          </td>
-          <td class="mono py-3 px-3 text-center font-bold text-slate-200">${t.record}</td>
-          <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.pf_pg}</span></td>
-          <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.pa_pg}</span></td>
-          <td class="mono py-3 px-3 text-center font-bold ${t.off_epa >= 0 ? 'text-neon' : 'text-rose-400'}">${t.off_epa >= 0 ? '+' : ''}${t.off_epa}</td>
-          <td class="mono py-3 px-3 text-center font-bold ${t.def_epa <= 0 ? 'text-neon' : 'text-rose-400'}">${t.def_epa >= 0 ? '+' : ''}${t.def_epa}</td>
-          <td class="py-3 px-3 text-xs font-semibold text-slate-300">${t.qb_name} <span class="mono text-[10px] text-slate-500">(${t.qb_epa >= 0 ? '+' : ''}${t.qb_epa})</span></td>
-          <td class="mono py-3 px-3 text-center font-black text-neon-bright">${t.elo}</td>
-          <td class="mono py-3 px-4 text-right font-extrabold text-white">${t.pyth_pct}%</td>
-        </tr>
-      `).join("");
+      const teams = sportData[activeSport]?.teams || [];
+      const head = document.getElementById("teams-table-head");
+      const body = document.getElementById("teams-table-body");
+
+      if (activeSport === "nhl") {
+        head.innerHTML = `<tr><th class="py-3.5 px-4">POS · EQUIPO</th><th class="py-3.5 px-3 text-center">RÉCORD</th><th class="py-3.5 px-3 text-center">GF/J</th><th class="py-3.5 px-3 text-center">GC/J</th><th class="py-3.5 px-3 text-center">xGF/J</th><th class="py-3.5 px-3 text-center">SV%</th><th class="py-3.5 px-3 text-center">PP% / PK%</th><th class="py-3.5 px-3 text-center">ELO</th><th class="py-3.5 px-4 text-right">PYTH %</th></tr>`;
+        body.innerHTML = teams.map((t, idx) => `
+          <tr class="hover:bg-white/[0.03] transition">
+            <td class="py-3 px-4"><div class="flex items-center gap-3"><span class="mono w-5 text-xs font-bold text-slate-500">${idx+1}</span><img src="${getLogo(t.abbr)}" class="h-6 w-6 object-contain"><span class="font-black text-white">${t.abbr}</span><span class="text-slate-400 hidden sm:inline">${t.name}</span></div></td>
+            <td class="mono py-3 px-3 text-center font-bold text-slate-200">${t.record}</td>
+            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.gf_pg}</span></td>
+            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.ga_pg}</span></td>
+            <td class="mono py-3 px-3 text-center font-bold text-neon">${t.xgf_pg}</td>
+            <td class="mono py-3 px-3 text-center font-bold text-slate-200">${t.sv_pct}</td>
+            <td class="mono py-3 px-3 text-center text-slate-300">${t.pp_pct}% / ${t.pk_pct}%</td>
+            <td class="mono py-3 px-3 text-center font-black text-neon-bright">${t.elo}</td>
+            <td class="mono py-3 px-4 text-right font-extrabold text-white">${t.pyth_pct}%</td>
+          </tr>
+        `).join("");
+      } else {
+        head.innerHTML = `<tr><th class="py-3.5 px-4">POS · EQUIPO</th><th class="py-3.5 px-3 text-center">RÉCORD</th><th class="py-3.5 px-3 text-center">PF/J</th><th class="py-3.5 px-3 text-center">PC/J</th><th class="py-3.5 px-3 text-center">OFF EPA</th><th class="py-3.5 px-3 text-center">DEF EPA</th><th class="py-3.5 px-3">QB TITULAR</th><th class="py-3.5 px-3 text-center">ELO</th><th class="py-3.5 px-4 text-right">PYTH %</th></tr>`;
+        body.innerHTML = teams.map((t, idx) => `
+          <tr class="hover:bg-white/[0.03] transition">
+            <td class="py-3 px-4"><div class="flex items-center gap-3"><span class="mono w-5 text-xs font-bold text-slate-500">${idx+1}</span><img src="${getLogo(t.abbr)}" class="h-6 w-6 object-contain"><span class="font-black text-white">${t.abbr}</span><span class="text-slate-400 hidden sm:inline">${t.name}</span></div></td>
+            <td class="mono py-3 px-3 text-center font-bold text-slate-200">${t.record}</td>
+            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.pf_pg}</span></td>
+            <td class="mono py-3 px-3 text-center"><span class="stat-pill rounded-full px-3 py-1 font-bold text-white">${t.pa_pg}</span></td>
+            <td class="mono py-3 px-3 text-center font-bold ${t.off_epa >= 0 ? 'text-neon' : 'text-rose-400'}">${t.off_epa >= 0 ? '+' : ''}${t.off_epa}</td>
+            <td class="mono py-3 px-3 text-center font-bold ${t.def_epa <= 0 ? 'text-neon' : 'text-rose-400'}">${t.def_epa >= 0 ? '+' : ''}${t.def_epa}</td>
+            <td class="py-3 px-3 text-xs font-semibold text-slate-300">${t.qb_name}</td>
+            <td class="mono py-3 px-3 text-center font-black text-neon-bright">${t.elo}</td>
+            <td class="mono py-3 px-4 text-right font-extrabold text-white">${t.pyth_pct}%</td>
+          </tr>
+        `).join("");
+      }
     }
   </script>
 </body>
