@@ -293,14 +293,14 @@
         <button onclick="runCustomSimulation()" id="btn-run-sim" class="lmp-btn-primary w-full rounded-2xl py-4 text-xs sm:text-sm font-black uppercase tracking-wider transition">EJECUTAR SIMULACIÓN MONTE CARLO</button>
       </section>
 
-      <!-- TAB 3: AUDITORÍA -->
-      <section id="view-auditoria" class="hidden space-y-6">
+      <!-- TAB 3: AUDITORÍA (FECHAS Y PARLAYS DESPLEGABLES) -->
+      <section id="view-auditoria" class="hidden space-y-5">
         <div class="lmp-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div id="audit-calibration-summary" class="mono text-xs text-slate-200"></div>
           <button onclick="triggerRecalibration()" id="btn-recal" class="rounded-full border border-neon bg-neon-soft px-4 py-1.5 text-[11px] font-extrabold text-neon-bright transition">Recalibrar Modelo</button>
         </div>
 
-        <div id="audit-blocks-container" class="space-y-8"></div>
+        <div id="audit-blocks-container" class="space-y-4"></div>
 
         <div class="lmp-panel rounded-2xl p-5">
           <h3 class="mono text-xs font-extrabold text-neon uppercase mb-3">BITÁCORA DE AUTO-CALIBRACIÓN Y REENTRENAMIENTO (LIGHTGBM + ELO)</h3>
@@ -763,7 +763,7 @@
       if (!body) return;
       const isHidden = body.classList.contains("hidden");
       body.classList.toggle("hidden", !isHidden);
-      arrow.textContent = isHidden ? "▴ OCULTAR" : "▾ DESPLEGAR";
+      if (arrow) arrow.textContent = isHidden ? "▴ OCULTAR" : "▾ DESPLEGAR";
     }
 
     function renderParlayCardHtml(parlay, drawerId, isOrange) {
@@ -1292,28 +1292,44 @@
       ).join("");
     }
 
-    function renderParlayAuditTicket(parlay, isOrange) {
+    function toggleAuditBlock(idx) {
+      const body = document.getElementById(`audit-blk-body-${idx}`);
+      const arrow = document.getElementById(`audit-blk-arrow-${idx}`);
+      if (!body) return;
+      const isHidden = body.classList.contains("hidden");
+      body.classList.toggle("hidden", !isHidden);
+      if (arrow) arrow.textContent = isHidden ? "▴ OCULTAR" : "▾ DESPLEGAR";
+    }
+
+    function renderParlayAuditTicket(parlay, isOrange, drawerId) {
       if (!parlay) return "";
       const accentText = isOrange ? "text-neon-orange" : "text-neon-bright";
       const panelClass = isOrange ? "parlay-orange-panel" : "parlay-safe-panel";
+      const pillBg = isOrange ? "bg-[#ff6d00]" : "bg-neon-solid";
       let statusBadge = `<span class="mono rounded-full bg-amber-500/20 border border-amber-400/40 px-3 py-0.5 text-[11px] font-extrabold text-amber-300">PENDIENTE (${parlay.hits})</span>`;
       if (parlay.status === "WIN") statusBadge = `<span class="mono rounded-full bg-emerald-500/20 border border-emerald-400/50 px-3 py-0.5 text-[11px] font-black text-emerald-400">PARLAY GANADO (${parlay.hits})</span>`;
       else if (parlay.status === "LOSS") statusBadge = `<span class="mono rounded-full bg-rose-500/20 border border-rose-400/50 px-3 py-0.5 text-[11px] font-black text-rose-400">✕ PARLAY FALLADO (${parlay.hits})</span>`;
 
       return `
-        <div class="${panelClass} rounded-2xl p-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5 mb-2.5">
+        <div class="${panelClass} rounded-2xl overflow-hidden">
+          <button onclick="toggleParlayDrawer('${drawerId}')" class="w-full px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:bg-white/[0.03] transition">
             <div>
-              <span class="text-xs font-black ${accentText} uppercase">${parlay.name}</span>
-              <div class="mono text-[10px] text-slate-300">Prob. Combinada: ${parlay.combined_prob}% · Momio Justo: ${parlay.fair_american}</div>
+              <div class="flex items-center gap-2">
+                <span class="rounded-full ${pillBg} px-2.5 py-0.5 text-[10px] font-black text-slate-950 uppercase">${parlay.count} PICKS</span>
+                <span class="text-xs font-black ${accentText} uppercase">${parlay.name}</span>
+              </div>
+              <div class="mono text-[10px] text-slate-300 mt-1">Prob. Combinada: ${parlay.combined_prob}% · Momio Justo: ${parlay.fair_american}</div>
             </div>
-            ${statusBadge}
-          </div>
-          <div>
+            <div class="flex items-center gap-3">
+              ${statusBadge}
+              <span id="${drawerId}-arrow" class="mono text-[11px] font-extrabold ${accentText}">▾ DESPLEGAR</span>
+            </div>
+          </button>
+          <div id="${drawerId}-body" class="hidden border-t border-white/10 px-4 py-3 bg-[#0b1220] space-y-1.5">
             ${parlay.legs.map(l => {
               const legIcon = l.status === "WIN" ? `<span class="text-emerald-400 font-black">✓ ${l.final_score}</span>` : l.status === "LOSS" ? `<span class="text-rose-400 font-black">✕ ${l.final_score}</span>` : `<span class="text-slate-300">⏳</span>`;
               return `
-                <div class="flex items-center justify-between text-xs py-1.5 border-b border-white/5 last:border-0">
+                <div onclick="triggerGameAnalysis('${l.away_team}', '${l.home_team}', null, false)" class="cursor-pointer flex items-center justify-between text-xs py-1.5 border-b border-white/5 last:border-0 hover:bg-white/[0.03] px-1 rounded">
                   <div class="flex items-center gap-2">
                     <img src="${l.home_logo}" class="h-4 w-4 object-contain">
                     <span class="font-bold text-white">${l.matchup}</span>
@@ -1332,14 +1348,22 @@
       const st = data.model_state;
       const isNhl = activeSport === "nhl";
       const isNba = activeSport === "nba";
-      const blocks = (isNhl || isNba) ? (data.audit_days || []) : (data.audit_weeks || []);
+      const rawBlocks = [...((isNhl || isNba) ? (data.audit_days || []) : (data.audit_weeks || []))];
+
+      const priorityOrder = (blk) => {
+        const tag = (blk.tag || blk.label || "").toUpperCase();
+        if (tag.includes("AUDITADA") || tag.includes("FINALIZADA")) return 0;
+        if (tag.includes("CURSO") || tag.includes("HOY")) return 1;
+        return 2;
+      };
+      const blocks = rawBlocks.sort((a, b) => priorityOrder(a) - priorityOrder(b));
 
       document.getElementById("audit-calibration-summary").textContent = isNba
         ? `${st.version} · Pesos Auto-Calibrados: ${Math.round(st.weight_efficiency * 100)}% Pace-ORtg / ${Math.round(st.weight_ml * 100)}% LightGBM · MAE: ${st.spread_mae} pts`
         : (isNhl ? `${st.version} · Pesos Auto-Calibrados: ${Math.round(st.weight_poisson * 100)}% xG-Poisson / ${Math.round(st.weight_ml * 100)}% LightGBM · MAE: ${st.goals_mae} goles`
                  : `${st.version} · Pesos Auto-Calibrados: ${Math.round(st.weight_structural * 100)}% EPA / ${Math.round(st.weight_ml * 100)}% LightGBM · MAE: ${st.spread_mae} pts`);
 
-      document.getElementById("audit-blocks-container").innerHTML = blocks.map(blk => {
+      document.getElementById("audit-blocks-container").innerHTML = blocks.map((blk, idx) => {
         const games = blk.games || [];
         const parlays = blk.parlays || {};
         const title = (isNhl || isNba) ? blk.label : `SEMANA ${blk.week}`;
@@ -1351,42 +1375,50 @@
           ? `<span class="mono text-xs font-extrabold text-emerald-400">${wins}/${finished} acertados (${pct}%)</span>`
           : `<span class="mono text-xs font-bold text-amber-400">${games.length} pronósticos listos</span>`;
 
+        const isOpen = idx === 0;
+
         return `
-          <div class="space-y-4">
-            <div class="lmp-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="rounded-2xl border border-white/10 bg-[#0d1424]/70 overflow-hidden">
+            <button onclick="toggleAuditBlock(${idx})" class="w-full lmp-card px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:bg-white/[0.03] transition">
               <div class="flex items-center gap-2.5">
                 <span class="rounded-full bg-neon-solid px-3.5 py-1 text-xs font-black text-slate-950 uppercase">${title}</span>
                 <span class="mono rounded-full border border-white/15 bg-white/5 px-3 py-0.5 text-[10px] font-bold text-slate-200">${tag}</span>
               </div>
-              ${headerRight}
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              ${renderParlayAuditTicket(parlays.confiable, false)}
-              ${renderParlayAuditTicket(parlays.arriesgado, true)}
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              ${games.map(g => {
-                const s = g.simulation;
-                const bp = g.best_pick;
-                const proj = isNhl ? `${s.proj_home_goals}-${s.proj_away_goals}` : `${s.proj_home_score}-${s.proj_away_score}`;
-                let borderC = "border-white/10";
-                let stTag = `<span class="mono text-[11px] font-extrabold text-amber-400">PENDIENTE</span>`;
-                if (g.audit_status === "WIN") { borderC = "border-emerald-500/45"; stTag = `<span class="mono text-[11px] font-extrabold text-emerald-400">✓ ACERTADO (${g.home_score}-${g.away_score})</span>`; }
-                else if (g.audit_status === "LOSS") { borderC = "border-rose-500/45"; stTag = `<span class="mono text-[11px] font-extrabold text-rose-400">✕ FALLADO (${g.home_score}-${g.away_score})</span>`; }
-                return `
-                  <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, false)" class="cursor-pointer rounded-2xl bg-[#101829] border ${borderC} p-4 hover:border-neon transition">
-                    <div class="flex items-center justify-between mb-3">
-                      <div class="flex items-center gap-2"><img src="${g.home_logo}" class="h-7 w-7 object-contain"><div><div class="text-xs font-black text-white">${g.home_team}</div><div class="mono text-[9px] text-slate-300">LOCAL</div></div></div>
-                      <div class="h-3 w-3 rounded-full border-2 border-neon"></div>
-                      <div class="flex items-center gap-2 text-right"><div><div class="text-xs font-black text-white">${g.away_team}</div><div class="mono text-[9px] text-slate-300">VISITA</div></div><img src="${g.away_logo}" class="h-7 w-7 object-contain"></div>
-                    </div>
-                    <div class="mono flex justify-between text-[10px] text-slate-300 mb-2.5"><span>${formatDayCompact(g.kickoff)}</span><span>Proy ${proj}</span></div>
-                    <div class="lmp-pick-box rounded-xl p-3">
-                      <div class="mono flex justify-between text-[10px] mb-1"><span class="font-extrabold text-neon">PICK (${bp.prob}%)</span><span class="text-slate-300">${g.status === 'post' ? 'FINAL' : 'PRE-JUEGO'}</span></div>
-                      <div class="flex items-center justify-between gap-2"><span class="text-xs font-black text-white">${bp.label}</span>${stTag}</div>
-                    </div>
-                  </div>`;
-              }).join("")}
+              <div class="flex items-center gap-3">
+                ${headerRight}
+                <span id="audit-blk-arrow-${idx}" class="mono text-[11px] font-extrabold text-neon-bright">${isOpen ? "▴ OCULTAR" : "▾ DESPLEGAR"}</span>
+              </div>
+            </button>
+
+            <div id="audit-blk-body-${idx}" class="${isOpen ? "" : "hidden"} p-4 space-y-4 border-t border-white/10">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                ${renderParlayAuditTicket(parlays.confiable, false, `audit-parlay-conf-${idx}`)}
+                ${renderParlayAuditTicket(parlays.arriesgado, true, `audit-parlay-arr-${idx}`)}
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${games.map(g => {
+                  const s = g.simulation;
+                  const bp = g.best_pick;
+                  const proj = isNhl ? `${s.proj_home_goals}-${s.proj_away_goals}` : `${s.proj_home_score}-${s.proj_away_score}`;
+                  let borderC = "border-white/10";
+                  let stTag = `<span class="mono text-[11px] font-extrabold text-amber-400">PENDIENTE</span>`;
+                  if (g.audit_status === "WIN") { borderC = "border-emerald-500/45"; stTag = `<span class="mono text-[11px] font-extrabold text-emerald-400">✓ ACERTADO (${g.home_score}-${g.away_score})</span>`; }
+                  else if (g.audit_status === "LOSS") { borderC = "border-rose-500/45"; stTag = `<span class="mono text-[11px] font-extrabold text-rose-400">✕ FALLADO (${g.home_score}-${g.away_score})</span>`; }
+                  return `
+                    <div onclick="triggerGameAnalysis('${g.away_team}', '${g.home_team}', null, false)" class="cursor-pointer rounded-2xl bg-[#101829] border ${borderC} p-4 hover:border-neon transition">
+                      <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2"><img src="${g.home_logo}" class="h-7 w-7 object-contain"><div><div class="text-xs font-black text-white">${g.home_team}</div><div class="mono text-[9px] text-slate-300">LOCAL</div></div></div>
+                        <div class="h-3 w-3 rounded-full border-2 border-neon"></div>
+                        <div class="flex items-center gap-2 text-right"><div><div class="text-xs font-black text-white">${g.away_team}</div><div class="mono text-[9px] text-slate-300">VISITA</div></div><img src="${g.away_logo}" class="h-7 w-7 object-contain"></div>
+                      </div>
+                      <div class="mono flex justify-between text-[10px] text-slate-300 mb-2.5"><span>${formatDayCompact(g.kickoff)}</span><span>Proy ${proj}</span></div>
+                      <div class="lmp-pick-box rounded-xl p-3">
+                        <div class="mono flex justify-between text-[10px] mb-1"><span class="font-extrabold text-neon">PICK (${bp.prob}%)</span><span class="text-slate-300">${g.status === 'post' ? 'FINAL' : 'PRE-JUEGO'}</span></div>
+                        <div class="flex items-center justify-between gap-2"><span class="text-xs font-black text-white">${bp.label}</span>${stTag}</div>
+                      </div>
+                    </div>`;
+                }).join("")}
+              </div>
             </div>
           </div>`;
       }).join("");
