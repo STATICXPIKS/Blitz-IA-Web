@@ -45,7 +45,7 @@
     .elite-glow { background: linear-gradient(90deg, var(--accent-grad-1), var(--accent-grad-2)); color: #030712; box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.65); }
     .gridiron-field { background: repeating-linear-gradient(90deg, #0b1526 0%, #0b1526 10%, #0f1d33 10%, #0f1d33 20%); }
     .ice-rink-field { background: radial-gradient(circle at center, rgba(16, 185, 129, 0.12) 0%, #0a1816 75%); }
-    .court-field { background: radial-gradient(circle at center, rgba(255, 109, 0, 0.12) 0%, #1a110a 75%); }
+    .court-field { background: radial-gradient(circle at center, rgba(255, 109, 0, 0.14) 0%, #1a110a 75%); }
   </style>
 </head>
 <body class="theme-nfl min-h-screen antialiased">
@@ -1102,13 +1102,29 @@
       if (activeSport === "nba") {
         document.getElementById("anim-header-label").textContent = "ANALIZANDO EN TIEMPO REAL · DUELA DUNK-IA";
         arena.innerHTML = `
-          <div class="w-14 h-full bg-orange-500/20 border-r-2 border-orange-400/70 flex flex-col items-center justify-center z-10"><span class="mono text-sm font-black text-neon-bright -rotate-90">${home}</span></div>
-          <div class="court-field relative flex-1 h-full flex items-center justify-center">
-            <div class="absolute inset-y-0 left-1/2 w-[2px] bg-orange-400/35"></div>
-            <div class="h-24 w-24 rounded-full border-2 border-orange-400/40"></div>
-            <div id="anim-puck" class="absolute transition-all duration-700 ease-in-out" style="transform: translateX(0px);"><div class="h-9 w-9 rounded-full bg-orange-500 border-2 border-amber-200 shadow-[0_0_18px_#ff6d00] flex items-center justify-center text-sm">🏀</div></div>
+          <div class="w-12 h-full bg-orange-600/30 border-r-2 border-orange-400 flex flex-col items-center justify-center z-10"><span class="mono text-xs font-black text-neon-bright -rotate-90">${home}</span></div>
+          <div class="court-field relative flex-1 h-full flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-y-0 left-1/2 w-[2px] bg-orange-400/50"></div>
+            <div class="h-20 w-20 rounded-full border-2 border-orange-400/50"></div>
+            <div class="h-7 w-7 rounded-full border border-orange-400/40 absolute"></div>
+
+            <div class="absolute left-0 inset-y-3 w-28 rounded-r-full border-2 border-l-0 border-orange-400/45 pointer-events-none"></div>
+            <div class="absolute left-0 top-1/2 -translate-y-1/2 h-16 w-20 bg-orange-500/20 border-2 border-l-0 border-orange-400/60"></div>
+            <div class="absolute left-[72px] top-1/2 -translate-y-1/2 h-16 w-16 rounded-full border border-dashed border-orange-400/45"></div>
+            <div class="absolute left-2 top-1/2 -translate-y-1/2 h-7 w-1 bg-white/80"></div>
+            <div class="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full border-2 border-orange-400"></div>
+
+            <div class="absolute right-0 inset-y-3 w-28 rounded-l-full border-2 border-r-0 border-orange-400/45 pointer-events-none"></div>
+            <div class="absolute right-0 top-1/2 -translate-y-1/2 h-16 w-20 bg-orange-500/20 border-2 border-r-0 border-orange-400/60"></div>
+            <div class="absolute right-[72px] top-1/2 -translate-y-1/2 h-16 w-16 rounded-full border border-dashed border-orange-400/45"></div>
+            <div class="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-1 bg-white/80"></div>
+            <div class="absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full border-2 border-orange-400"></div>
+
+            <div id="anim-puck" class="absolute z-20 transition-all duration-700 ease-in-out" style="transform: translateX(0px);">
+              <div class="h-8 w-8 rounded-full bg-orange-500 border-2 border-amber-200 shadow-[0_0_18px_#ff6d00] flex items-center justify-center text-sm">🏀</div>
+            </div>
           </div>
-          <div class="w-14 h-full bg-amber-500/20 border-l-2 border-orange-400/70 flex flex-col items-center justify-center z-10"><span class="mono text-sm font-black text-neon-bright rotate-90">${away}</span></div>`;
+          <div class="w-12 h-full bg-amber-600/30 border-l-2 border-orange-400 flex flex-col items-center justify-center z-10"><span class="mono text-xs font-black text-neon-bright rotate-90">${away}</span></div>`;
         steps = [
           `▸ Sincronizando temporadas 2025-26 + 2026-27 NBA & Emirates NBA Cup`,
           `▸ Rating Posesión por Posesión · ${home} (ORtg ${hObj.ortg} / DRtg ${hObj.drtg}) vs ${away} (ORtg ${aObj.ortg} / DRtg ${aObj.drtg})`,
@@ -1119,13 +1135,33 @@
       } else if (activeSport === "nhl") {
         document.getElementById("anim-header-label").textContent = "ANALIZANDO EN TIEMPO REAL · PISTA DE HIELO FROST-IA";
         arena.innerHTML = `
-          <div class="w-14 h-full bg-emerald-500/20 border-r-2 border-rose-500/70 flex flex-col items-center justify-center z-10"><span class="mono text-sm font-black text-neon-bright -rotate-90">${home}</span></div>
-          <div class="ice-rink-field relative flex-1 h-full flex items-center justify-center">
-            <div class="absolute inset-y-0 left-1/2 w-[2px] bg-rose-500/40"></div>
-            <div class="h-24 w-24 rounded-full border-2 border-emerald-400/35"></div>
-            <div id="anim-puck" class="absolute transition-all duration-700 ease-in-out" style="transform: translateX(0px);"><div class="h-6 w-10 rounded-full bg-slate-950 border-2 border-emerald-400 shadow-[0_0_16px_#10b981] flex items-center justify-center"><div class="h-1 w-6 rounded-full bg-emerald-400"></div></div></div>
+          <div class="w-12 h-full bg-emerald-600/25 border-r-2 border-rose-500 flex flex-col items-center justify-center z-10"><span class="mono text-xs font-black text-neon-bright -rotate-90">${home}</span></div>
+          <div class="ice-rink-field relative flex-1 h-full flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-y-0 left-1/2 w-[3px] bg-rose-500/70"></div>
+            <div class="h-20 w-20 rounded-full border-2 border-sky-400/45 flex items-center justify-center">
+              <div class="h-2 w-2 rounded-full bg-sky-400"></div>
+            </div>
+
+            <div class="absolute inset-y-0 left-[34%] w-[3px] bg-sky-500/65"></div>
+            <div class="absolute inset-y-0 right-[34%] w-[3px] bg-sky-500/65"></div>
+
+            <div class="absolute top-4 left-[14%] h-11 w-11 rounded-full border border-rose-500/55 flex items-center justify-center"><div class="h-1.5 w-1.5 rounded-full bg-rose-500"></div></div>
+            <div class="absolute bottom-4 left-[14%] h-11 w-11 rounded-full border border-rose-500/55 flex items-center justify-center"><div class="h-1.5 w-1.5 rounded-full bg-rose-500"></div></div>
+            <div class="absolute top-4 right-[14%] h-11 w-11 rounded-full border border-rose-500/55 flex items-center justify-center"><div class="h-1.5 w-1.5 rounded-full bg-rose-500"></div></div>
+            <div class="absolute bottom-4 right-[14%] h-11 w-11 rounded-full border border-rose-500/55 flex items-center justify-center"><div class="h-1.5 w-1.5 rounded-full bg-rose-500"></div></div>
+
+            <div class="absolute left-3 inset-y-0 w-[1.5px] bg-rose-500/45"></div>
+            <div class="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-5 rounded-r-full bg-sky-400/25 border border-rose-500/70"></div>
+            <div class="absolute right-3 inset-y-0 w-[1.5px] bg-rose-500/45"></div>
+            <div class="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-5 rounded-l-full bg-sky-400/25 border border-rose-500/70"></div>
+
+            <div id="anim-puck" class="absolute z-20 transition-all duration-700 ease-in-out" style="transform: translateX(0px);">
+              <div class="h-5 w-9 rounded-full bg-slate-950 border-2 border-emerald-400 shadow-[0_0_16px_#10b981] flex items-center justify-center">
+                <div class="h-1 w-5 rounded-full bg-emerald-400"></div>
+              </div>
+            </div>
           </div>
-          <div class="w-14 h-full bg-teal-500/20 border-l-2 border-rose-500/70 flex flex-col items-center justify-center z-10"><span class="mono text-sm font-black text-neon-bright rotate-90">${away}</span></div>`;
+          <div class="w-12 h-full bg-teal-600/25 border-l-2 border-rose-500 flex flex-col items-center justify-center z-10"><span class="mono text-xs font-black text-neon-bright rotate-90">${away}</span></div>`;
         steps = [
           `▸ Sincronizando temporadas 2025-26 + 2026-27 NHL`,
           `▸ Expected Goals (xG/J) · ${home} (${hObj.xgf_pg}/${hObj.xga_pg}) vs ${away} (${aObj.xgf_pg}/${aObj.xga_pg})`,
